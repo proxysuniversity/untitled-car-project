@@ -4687,7 +4687,7 @@
       });
 
       // --------------------------------------------------------------------------
-      // I2. MULTIPLAYER ROOMS & JOINABLE ROOM CODES SYSTEM (FIRESTORE + LOCAL SYNC)
+      // I2. MULTIPLAYER ROOMS & CROSS-DEVICE CHROMEBOOK SYNC (CLOUD + P2P RELAY)
       // --------------------------------------------------------------------------
       let currentRoomCode = "PUBLIC";
       let currentRoomName = "Public Lobby";
@@ -4703,7 +4703,7 @@
       const liveRoomsCatalog = new Map();
       const sessionPeerId = "peer_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36);
       let mpUserId = sessionPeerId;
-      let mpAppId = "default-app-id";
+      let mpAppId = "untitled-car-game-global-v1";
       let mpDb = null;
       let mpCarsCol = null;
       let mpRoomsCol = null;
@@ -4712,43 +4712,178 @@
       let mpGetDocFn = null;
       let mpDeleteDocFn = null;
       let mpBroadcastChannel = null;
+      let mpMqttClient = null;
+      let mpMqttConnected = false;
       let lastMpBroadcastMs = 0;
 
-      // Cross-Tab & Local Same-Device BroadcastChannel Bridge (Works with 0 cloud config too!)
+      const GLOBAL_MQTT_TOPIC = "untitled_car_game_live_v3/global_sync";
+
+      function handleIncomingRemoteMessage(msg) {
+        if (!msg || typeof msg !== "object") return;
+        if (msg.type === "CAR_STATE" && msg.id && msg.id !== mpUserId && msg.data) {
+          msg.data.updatedAt = Date.now();
+          allLiveCarsCache.set(msg.id, msg.data);
+          syncRoomRemoteCars();
+        } else if (msg.type === "CAR_LEAVE" && msg.id) {
+          allLiveCarsCache.delete(msg.id);
+          syncRoomRemoteCars();
+        } else if (msg.type === "ROOM_UPSERT" && msg.room && msg.room.code) {
+          msg.room.updatedAt = Date.now();
+          liveRoomsCatalog.set(msg.room.code.toUpperCase(), msg.room);
+          renderOpenRoomsList();
+        } else if (msg.type === "REQUEST_SYNC" && msg.senderId !== mpUserId) {
+          broadcastCarPresenceNow(false);
+          if (currentRoomCode !== "PUBLIC") {
+            publishMultiplayerPacket({
+              type: "ROOM_UPSERT",
+              room: {
+                code: currentRoomCode,
+                name: currentRoomName,
+                hostName: driverName,
+                isPrivate: Boolean(liveRoomsCatalog.get(currentRoomCode)?.isPrivate),
+                updatedAt: Date.now()
+              }
+            });
+          }
+        }
+      }
+
+      function publishMultiplayerPacket(packet) {
+        if (mpBroadcastChannel) {
+          try {
+            mpBroadcastChannel.postMessage(packet);
+          } catch (e) {}
+        }
+        if (mpMqttClient && mpMqttConnected) {
+          try {
+            mpMqttClient.publish(GLOBAL_MQTT_TOPIC, JSON.stringify(packet), { qos: 0 });
+          } catch (e) {}
+        }
+      }
+
+      // Cross-Tab BroadcastChannel Bridge
       try {
         if (typeof BroadcastChannel !== "undefined") {
           mpBroadcastChannel = new BroadcastChannel("untitled_car_game_mp_v1");
-          mpBroadcastChannel.onmessage = (ev) => {
-            const msg = ev.data;
-            if (!msg || typeof msg !== "object") return;
-            if (msg.type === "CAR_STATE" && msg.id && msg.id !== mpUserId) {
-              allLiveCarsCache.set(msg.id, msg.data);
-              syncRoomRemoteCars();
-            } else if (msg.type === "CAR_LEAVE" && msg.id) {
-              allLiveCarsCache.delete(msg.id);
-              syncRoomRemoteCars();
-            } else if (msg.type === "ROOM_UPSERT" && msg.room && msg.room.code) {
-              liveRoomsCatalog.set(msg.room.code.toUpperCase(), msg.room);
-              renderOpenRoomsList();
-            } else if (msg.type === "REQUEST_SYNC") {
-              broadcastCarPresenceNow(true);
-              if (currentRoomCode !== "PUBLIC") {
-                mpBroadcastChannel.postMessage({
-                  type: "ROOM_UPSERT",
-                  room: {
-                    code: currentRoomCode,
-                    name: currentRoomName,
-                    hostName: driverName,
-                    isPrivate: false,
-                    updatedAt: Date.now()
-                  }
-                });
-              }
-            }
-          };
-          mpBroadcastChannel.postMessage({ type: "REQUEST_SYNC" });
+          mpBroadcastChannel.onmessage = (ev) => handleIncomingRemoteMessage(ev.data);
         }
       } catch (e) {}
+
+      // Multi-CDN & Multi-Broker Cross-Device Relay (Works on School & Home Chromebooks!)
+      function initCrossDeviceRelay() {
+        const mqttCdns = [
+          "https://cdn.jsdelivr.net/npm/mqtt@4.3.7/dist/mqtt.min.js",
+          "https://unpkg.com/mqtt@4.3.7/dist/mqtt.min.js",
+          "https://cdnjs.cloudflare.com/ajax/libs/mqtt/4.3.7/mqtt.min.js"
+        ];
+        const brokers = [
+          "wss://broker.hivemq.com:8884/mqtt",
+          "wss://broker.emqx.io:8084/mqtt",
+          "wss://test.mosquitto.org:8081/mqtt"
+        ];
+        let cdnIdx = 0;
+        let brokerIdx = 0;
+
+        function connectToBroker() {
+          if (!window.mqtt) return;
+          const url = brokers[brokerIdx % brokers.length];
+          if (roomsConnStatus) {
+            roomsConnStatus.textContent = `Connecting to Relay Server #${(brokerIdx % brokers.length) + 1}...`;
+          }
+          try {
+            const client = window.mqtt.connect(url, {
+              clientId: "ucg_" + mpUserId.slice(-10) + "_" + Math.floor(Math.random() * 99999),
+              clean: true,
+              reconnectPeriod: 2000,
+              connectTimeout: 5500
+            });
+            mpMqttClient = client;
+
+            const failSafeTimer = setTimeout(() => {
+              if (!mpMqttConnected) {
+                try { client.end(true); } catch (e) {}
+                brokerIdx++;
+                connectToBroker();
+              }
+            }, 6000);
+
+            client.on("connect", () => {
+              clearTimeout(failSafeTimer);
+              mpMqttConnected = true;
+              if (roomsConnStatus) {
+                roomsConnStatus.textContent = `Online Cross-Device Connected • ID ${mpUserId.slice(-5).toUpperCase()}`;
+                roomsConnStatus.style.color = "#86efac";
+              }
+              client.subscribe(GLOBAL_MQTT_TOPIC, () => {
+                publishMultiplayerPacket({ type: "REQUEST_SYNC", senderId: mpUserId });
+                broadcastCarPresenceNow(false);
+                if (currentRoomCode !== "PUBLIC") {
+                  publishMultiplayerPacket({
+                    type: "ROOM_UPSERT",
+                    room: {
+                      code: currentRoomCode,
+                      name: currentRoomName,
+                      hostName: driverName,
+                      isPrivate: Boolean(liveRoomsCatalog.get(currentRoomCode)?.isPrivate),
+                      updatedAt: Date.now()
+                    }
+                  });
+                }
+              });
+            });
+
+            client.on("message", (_topic, payloadBuf) => {
+              try {
+                const parsed = JSON.parse(payloadBuf.toString());
+                handleIncomingRemoteMessage(parsed);
+              } catch (e) {}
+            });
+
+            client.on("error", () => {
+              if (!mpMqttConnected) {
+                clearTimeout(failSafeTimer);
+                try { client.end(true); } catch (e) {}
+                brokerIdx++;
+                connectToBroker();
+              }
+            });
+
+            client.on("offline", () => {
+              mpMqttConnected = false;
+              if (roomsConnStatus) {
+                roomsConnStatus.textContent = "Reconnecting to Cross-Device Relay...";
+                roomsConnStatus.style.color = "#fde047";
+              }
+            });
+          } catch (e) {
+            brokerIdx++;
+            setTimeout(connectToBroker, 1000);
+          }
+        }
+
+        function tryLoadMqttScript() {
+          if (window.mqtt) {
+            connectToBroker();
+            return;
+          }
+          if (cdnIdx >= mqttCdns.length) {
+            if (roomsConnStatus) {
+              roomsConnStatus.textContent = "Relay Script Blocked on Network (Using Local/Cloud)";
+            }
+            return;
+          }
+          const s = document.createElement("script");
+          s.src = mqttCdns[cdnIdx++];
+          s.async = true;
+          s.onload = () => connectToBroker();
+          s.onerror = () => tryLoadMqttScript();
+          document.head.appendChild(s);
+        }
+
+        tryLoadMqttScript();
+      }
+
+      initCrossDeviceRelay();
 
       function generateRoomCode() {
         const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -4996,11 +5131,7 @@
           updatedAt: Date.now()
         };
 
-        if (mpBroadcastChannel) {
-          try {
-            mpBroadcastChannel.postMessage({ type: "CAR_STATE", id: mpUserId, data: payload });
-          } catch (e) {}
-        }
+        publishMultiplayerPacket({ type: "CAR_STATE", id: mpUserId, data: payload });
 
         if (mpUserId && mpCarsCol && mpDocFn && mpSetDocFn) {
           mpSetDocFn(mpDocFn(mpCarsCol, mpUserId), payload).catch(() => {});
@@ -5030,12 +5161,7 @@
         liveRoomsCatalog.set(newCode, roomData);
         renderOpenRoomsList();
         broadcastCarPresenceNow(false);
-
-        if (mpBroadcastChannel) {
-          try {
-            mpBroadcastChannel.postMessage({ type: "ROOM_UPSERT", room: roomData });
-          } catch (e) {}
-        }
+        publishMultiplayerPacket({ type: "ROOM_UPSERT", room: roomData });
 
         if (mpRoomsCol && mpDocFn && mpSetDocFn) {
           try {
@@ -5198,13 +5324,16 @@
       async function initOnlineMultiplayer() {
         try {
           if (typeof __firebase_config === "undefined") {
-            if (roomsConnStatus) roomsConnStatus.textContent = "Live Cross-Tab & Local Lobby Sync Active";
+            if (roomsConnStatus && !mpMqttConnected) {
+              roomsConnStatus.textContent = "Connecting to Cross-Device Relay...";
+            }
             renderOpenRoomsList();
             broadcastCarPresenceNow(false);
             return;
           }
           const firebaseConfig = JSON.parse(__firebase_config);
-          mpAppId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+          // Use a shared public namespace so separate Chromebooks always share the exact same room directory
+          mpAppId = "untitled-car-game-global-v1";
 
           const [appMod, authMod, fsMod] = await Promise.all([
             import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
@@ -5238,7 +5367,7 @@
           mpRoomsCol = fsMod.collection(mpDb, "artifacts", mpAppId, "public", "data", "multiplayer_rooms");
 
           if (roomsConnStatus) {
-            roomsConnStatus.textContent = `Cloud Multiplayer Online • ID ${mpUserId.slice(-6).toUpperCase()}`;
+            roomsConnStatus.textContent = `Cross-Device Multiplayer Online • ID ${mpUserId.slice(-5).toUpperCase()}`;
           }
 
           fsMod.onSnapshot(
@@ -5267,11 +5396,7 @@
           broadcastCarPresenceNow(false);
 
           window.addEventListener("beforeunload", () => {
-            if (mpBroadcastChannel) {
-              try {
-                mpBroadcastChannel.postMessage({ type: "CAR_LEAVE", id: mpUserId });
-              } catch (e) {}
-            }
+            publishMultiplayerPacket({ type: "CAR_LEAVE", id: mpUserId });
             if (mpUserId && mpCarsCol && mpDocFn && mpDeleteDocFn) {
               try {
                 mpDeleteDocFn(mpDocFn(mpCarsCol, mpUserId));
@@ -5279,7 +5404,9 @@
             }
           });
         } catch (err) {
-          if (roomsConnStatus) roomsConnStatus.textContent = "Cross-Tab & Local Lobby Sync Active";
+          if (roomsConnStatus && !mpMqttConnected) {
+            roomsConnStatus.textContent = "Cross-Device Relay Active";
+          }
           renderOpenRoomsList();
           broadcastCarPresenceNow(false);
         }
