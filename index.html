@@ -139,7 +139,51 @@
       pointer-events: none !important;
     }
 
-    /* Top-Right Image Race Button (Appears right when game starts) */
+    /* Top-Right Rooms Button & Race Image Button */
+    #rooms-open-btn {
+      position: fixed;
+      top: 18px;
+      right: 214px;
+      z-index: 70;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      height: 46px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: rgba(11, 16, 29, 0.86);
+      border: 1.5px solid rgba(56, 189, 248, 0.52);
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      pointer-events: auto;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    #rooms-open-btn:hover {
+      transform: scale(1.05);
+      background: rgba(15, 23, 42, 0.96);
+      border-color: #7dd3fc;
+    }
+
+    #rooms-open-btn:active {
+      transform: scale(0.95);
+    }
+
+    .room-live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      flex-shrink: 0;
+    }
+
     #race-image-btn {
       position: fixed;
       top: 14px;
@@ -170,6 +214,202 @@
       max-width: 42vw;
       object-fit: contain;
       pointer-events: none;
+    }
+
+    /* Multiplayer Rooms & Room Codes Modal */
+    #rooms-modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(5, 8, 17, 0.74);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      pointer-events: auto;
+    }
+
+    #rooms-modal-overlay.active {
+      display: flex;
+    }
+
+    .rooms-modal-card {
+      width: min(94vw, 520px);
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 24px;
+      border-radius: 22px;
+      background: rgba(11, 16, 29, 0.96);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      color: #f8fafc;
+    }
+
+    .rooms-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .rooms-title {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .rooms-close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(30, 41, 59, 0.85);
+      color: #f8fafc;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .rooms-close-btn:hover {
+      background: rgba(239, 68, 68, 0.85);
+    }
+
+    .active-room-banner {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(2, 132, 199, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .active-room-code {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      color: #fde047;
+    }
+
+    .rooms-section {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .rooms-section-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .rooms-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .room-input {
+      flex: 1;
+      min-width: 140px;
+      padding: 10px 13px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(15, 23, 42, 0.9);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .room-input:focus {
+      border-color: #38bdf8;
+    }
+
+    .room-code-input {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .room-action-btn {
+      padding: 10px 16px;
+      border-radius: 11px;
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      background: #0284c7;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .room-action-btn:hover {
+      filter: brightness(1.1);
+    }
+
+    .room-action-btn.secondary {
+      background: rgba(30, 41, 59, 0.9);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .room-action-btn.gold {
+      background: #d97706;
+      border-color: #fbbf24;
+    }
+
+    .room-toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .open-rooms-list {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 190px;
+      overflow-y: auto;
+    }
+
+    .open-room-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     #top-right-controls {
@@ -434,7 +674,7 @@
       transform: scale(1.015);
     }
 
-    /* Clean Driving Mode: Hide extra HUD chips except top-left 3D Logo, top-right Race button, and Rocket League Song Toast */
+    /* Clean Driving Mode: Hide extra HUD chips except top-left 3D Logo, top-right Race & Rooms buttons, and Rocket League Song Toast */
     #ui-root.logo-only-mode #top-right-controls,
     #ui-root.logo-only-mode #touch-controls,
     #ui-root.logo-only-mode #start-overlay,
@@ -991,6 +1231,12 @@
       #race-image-btn img {
         height: 44px;
       }
+      #rooms-open-btn {
+        right: 162px;
+        height: 40px;
+        padding: 0 12px;
+        font-size: 11px;
+      }
     }
 
     .touch-cluster {
@@ -1066,6 +1312,72 @@
     </div>
   </div>
 
+  <!-- Multiplayer Rooms & Room Codes Modal -->
+  <div id="rooms-modal-overlay">
+    <div class="rooms-modal-card">
+      <div class="rooms-header">
+        <div>
+          <div class="rooms-title">🌐 MULTIPLAYER ROOMS</div>
+          <div id="rooms-conn-status" style="font-size:11px; color:#94a3b8; margin-top:2px;">Connecting to live room servers...</div>
+        </div>
+        <button id="rooms-close-btn" type="button" class="rooms-close-btn" title="Close">✕</button>
+      </div>
+
+      <!-- Current Room Status & Shareable Code -->
+      <div class="active-room-banner">
+        <div>
+          <div style="font-size:10px; font-weight:800; letter-spacing:0.12em; color:#94a3b8;">CURRENT ROOM</div>
+          <div id="current-room-name" style="font-size:14px; font-weight:800; color:#ffffff;">Public Lobby</div>
+          <div style="display:flex; align-items:center; gap:8px; margin-top:2px;">
+            <span style="font-size:11px; color:#bae6fd;">CODE:</span>
+            <span id="current-room-code" class="active-room-code">PUBLIC</span>
+            <span id="current-room-drivers" style="font-size:11px; color:#86efac; font-weight:800;">• 1 DRIVER</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button id="copy-room-code-btn" type="button" class="room-action-btn secondary">COPY CODE</button>
+          <button id="leave-to-public-btn" type="button" class="room-action-btn secondary" style="display:none;">LEAVE ROOM</button>
+        </div>
+      </div>
+
+      <!-- Driver Name -->
+      <div class="rooms-section">
+        <span class="rooms-section-label">YOUR DRIVER NAME</span>
+        <div class="rooms-row">
+          <input id="driver-name-input" type="text" maxlength="16" class="room-input" placeholder="Enter your driver name..." />
+          <button id="save-driver-name-btn" type="button" class="room-action-btn secondary">SET NAME</button>
+        </div>
+      </div>
+
+      <!-- Create Room with Generated Code -->
+      <div class="rooms-section">
+        <span class="rooms-section-label">CREATE A NEW ROOM</span>
+        <div class="rooms-row">
+          <input id="create-room-name-input" type="text" maxlength="22" class="room-input" placeholder="Room name (e.g. Drift Night)" />
+          <button id="room-privacy-toggle" type="button" class="room-toggle-pill" data-private="false">🔓 PUBLIC</button>
+          <button id="create-room-btn" type="button" class="room-action-btn gold">CREATE ROOM</button>
+        </div>
+      </div>
+
+      <!-- Join by 6-Character Room Code -->
+      <div class="rooms-section">
+        <span class="rooms-section-label">JOIN ROOM BY CODE</span>
+        <div class="rooms-row">
+          <input id="join-room-code-input" type="text" maxlength="8" class="room-input room-code-input" placeholder="ENTER CODE (E.G. GT492X)" />
+          <button id="join-room-code-btn" type="button" class="room-action-btn">JOIN CODE</button>
+        </div>
+      </div>
+
+      <!-- Live Public Rooms List -->
+      <div class="rooms-section">
+        <span class="rooms-section-label">LIVE PUBLIC ROOMS</span>
+        <div id="open-rooms-list" class="open-rooms-list">
+          <div style="font-size:12px; color:#94a3b8; text-align:center; padding:10px;">Loading active rooms...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Live 1st-Place Leader Jumbotron Zoom Banner -->
   <div id="jumbotron-zoom-banner" title="Click to Exit Jumbotron Zoom">
     <span class="jumbotron-live-dot"></span>
@@ -1085,7 +1397,12 @@
       <canvas id="hud-logo-canvas" width="360" height="180"></canvas>
     </div>
 
-    <!-- Top-Right Race Image Button (Appears right when the game starts) -->
+    <!-- Top-Right Rooms & Race Image Buttons (Appear right when the game starts) -->
+    <button id="rooms-open-btn" type="button" title="Create or Join Multiplayer Rooms">
+      <span class="room-live-dot"></span>
+      <span id="rooms-btn-label">ROOMS • PUBLIC</span>
+    </button>
+
     <button id="race-image-btn" type="button" title="Start Circuit Race">
       <img
         src="https://proxysuniversity.github.io/untitled-car-project/racebutton.png"
@@ -1488,7 +1805,7 @@
     // ==========================================================================
     function initGame() {
       // --------------------------------------------------------------------------
-      // A. PING-PONG MARQUEE & MINI AUDIO DECK (4 SONGS)
+      // A. PING-PONG MARQUEE & MINI AUDIO DECK (6 SONGS)
       // --------------------------------------------------------------------------
       const SONGS = [
         {
@@ -1526,7 +1843,7 @@
           tagline: "(composed by Steve Lacy)",
           url: "https://proxysuniversity.github.io/untitled-car-project/(composed%20by%20Steve%20Lacy)%20oh%20yeah.mp3",
           thumbnail: "https://proxysuniversity.github.io/untitled-car-project/Oh%20yeah.png"
-        },
+        }
       ];
 
       class PingPongMarquee {
@@ -1825,7 +2142,7 @@
       }
 
       // --------------------------------------------------------------------------
-      // B. REAL CROSSFADED CAR DRIVING & ACCELERATION SFX (LOUDER THAN MUSIC)
+      // B. REAL CROSSFADED CAR DRIVING & ACCELERATION SFX
       // --------------------------------------------------------------------------
       class CarDrivingSFX {
         constructor() {
@@ -1992,7 +2309,6 @@
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, 512, 512);
 
-        // Bright sun glow and soft daytime clouds
         const sunGrad = ctx.createRadialGradient(380, 120, 8, 380, 120, 95);
         sunGrad.addColorStop(0, "rgba(255, 253, 230, 1)");
         sunGrad.addColorStop(0.3, "rgba(254, 240, 138, 0.7)");
@@ -2235,7 +2551,6 @@
             introFallbackTimeout = setTimeout(finishIntro, 3500);
           }
         });
-        // Guarantee intro transitions out even if audio autoplay is blocked by browser
         introFallbackTimeout = setTimeout(finishIntro, 4200);
 
         function handleIntroKeydown(e) {
@@ -2762,16 +3077,13 @@
         { x: 120, z: 95, w: 16, len: 22, height: 3.8, dirZ: 1, dirX: 0 },
         { x: 120, z: 139, w: 16, len: 22, height: 3.8, dirZ: -1, dirX: 0 },
         { x: 120, z: 117, w: 16, len: 22, height: 3.8, dirZ: 0, dirX: 0 },
-        // High Mega Stunt Launch Ramps & Sky Bridges
         { x: -65, z: 95, w: 20, len: 36, height: 14.5, dirZ: 1, dirX: 0 },
         { x: -65, z: 135, w: 20, len: 44, height: 14.5, dirZ: 0, dirX: 0 },
         { x: -65, z: 175, w: 20, len: 36, height: 14.5, dirZ: -1, dirX: 0 },
         { x: 65, z: -65, w: 20, len: 38, height: 16.5, dirZ: 1, dirX: 0 },
         { x: 65, z: -24, w: 20, len: 44, height: 16.5, dirZ: 0, dirX: 0 },
         { x: 65, z: 18, w: 20, len: 38, height: 16.5, dirZ: -1, dirX: 0 },
-        // Ultra-High Sky Jump Kicker (South-West Mega Kicker)
         { x: -175, z: -155, w: 22, len: 42, height: 22.0, dirZ: 1, dirX: 0 },
-        // Outer World Stunt Park Ramps (North, South, East, West Outskirts)
         { x: 0, z: 290, w: 24, len: 44, height: 19.0, dirZ: 1, dirX: 0 },
         { x: 0, z: 334, w: 24, len: 44, height: 19.0, dirZ: 0, dirX: 0 },
         { x: 0, z: 378, w: 24, len: 44, height: 19.0, dirZ: -1, dirX: 0 },
@@ -2795,7 +3107,6 @@
       addSolidBox(freeRoamGroup, 120, 1.7, 139, 16, 0.8, 22, 0x1e293b, 0.22, 0, 0, 0x10b981);
       addSolidBox(freeRoamGroup, 120, 3.8, 117, 16, 0.8, 22, 0x0f172a, 0, 0, 0, 0xa855f7);
 
-      // Visual Meshes & Support Pillars for High Mega Stunt Ramps
       function buildVisualHighRamp(rx, rz, rw, rlen, rheight, dirZ, accentHex) {
         const slopeAngle = Math.atan2(rheight, rlen);
         const hypLen = Math.hypot(rlen, rheight);
@@ -2813,7 +3124,6 @@
           0,
           accentHex
         );
-        // Glowing side rails
         [-1, 1].forEach((side) => {
           addSolidBox(
             freeRoamGroup,
@@ -2830,7 +3140,6 @@
             accentHex
           );
         });
-        // Support Columns under elevated platforms / tops
         if (dirZ === 0) {
           [-1, 1].forEach((sx) => {
             [-0.35, 0.35].forEach((sz) => {
@@ -2881,7 +3190,6 @@
 
       buildVisualHighRamp(-175, -155, 22, 42, 22.0, 1, 0x10b981);
 
-      // Outer World Stunt Park Ramps
       buildVisualHighRamp(0, 290, 24, 44, 19.0, 1, 0x38bdf8);
       buildVisualHighRamp(0, 334, 24, 44, 19.0, 0, 0xfacc15);
       buildVisualHighRamp(0, 378, 24, 44, 19.0, -1, 0x38bdf8);
@@ -2896,7 +3204,6 @@
 
       buildVisualHighRamp(110, -290, 26, 48, 24.0, 1, 0xa855f7);
 
-      // Giant 360-Degree Vertical Stunt Loops (with Helical Lateral Offset so Entry & Exit Never Collide)
       const arenaLoops = [
         { x: 0, z: 165, radius: 19, width: 15, lateralShift: 15, color: 0x38bdf8, accent: 0xa855f7 },
         { x: 145, z: -20, radius: 22, width: 16, lateralShift: 16, color: 0xfacc15, accent: 0xec4899 },
@@ -2942,7 +3249,6 @@
           });
         }
 
-        // Loop A-Frame Support Arches
         [-1, 1].forEach((side) => {
           addSolidBox(
             freeRoamGroup,
@@ -3040,7 +3346,6 @@
         arenaStaticColliders.push({ x: bx, z: bz, r: 1.65 });
       });
 
-      // Glowing Turbo Boost Pads (Instant Speed Burst + Full NOS Recharge)
       const boostPads = [
         { x: 0, z: 12, yaw: 0, cooldown: 0 },
         { x: 0, z: 125, yaw: 0, cooldown: 0 },
@@ -3065,7 +3370,6 @@
         pad.mesh = padBase;
       });
 
-      // Spinning Sweeper Arm Obstacles (Knock Cars & Props Aside!)
       const spinnerObstacles = [
         { x: -35, z: 55, radius: 13.5, speed: 1.85, angle: 0, color: 0xef4444 },
         { x: 42, z: 115, radius: 15.0, speed: -2.1, angle: 1.1, color: 0xf59e0b },
@@ -3086,7 +3390,6 @@
         arenaStaticColliders.push({ x: sp.x, z: sp.z, r: 1.8 });
       });
 
-      // Mid-Air Neon Stunt Rings (Drive/Jump Through for Air Boost!)
       const stuntRings = [
         { x: 0, y: 8.5, z: 65, radius: 7.5, color: 0x38bdf8, cooldown: 0 },
         { x: -65, y: 20.5, z: 135, radius: 8.5, color: 0xa855f7, cooldown: 0 },
@@ -3175,7 +3478,6 @@
         spawnDynamicProp("cone", -180 + i * 5.2, 0.65, 75 + Math.cos(i * 0.7) * 14, 0.52, 1.3, 0xfacc15, 0.35);
       }
 
-      // Giant Bowling Pin Formations (10-Pin Triangles to Smash Through!)
       function spawnBowlingTriangle(cx, cz, scale = 1.0) {
         const spacing = 2.6 * scale;
         let rowIdx = 0;
@@ -3195,14 +3497,12 @@
       spawnBowlingTriangle(-15, -245, 1.25);
       spawnBowlingTriangle(220, -45, 1.15);
 
-      // Massive Domino Slab Walls (Chain-Reaction Toppling Barriers!)
       for (let i = 0; i < 16; i++) {
         spawnDynamicProp("box", 28 + i * 2.4, 2.1, -48, 0.55, 4.2, i % 2 === 0 ? 0x38bdf8 : 0xfacc15, 0.75);
         spawnDynamicProp("box", -28 - i * 2.4, 2.1, 108, 0.55, 4.2, i % 2 === 0 ? 0xec4899 : 0xa855f7, 0.75);
         spawnDynamicProp("box", 180 + i * 2.6, 2.2, 110, 0.55, 4.4, i % 2 === 0 ? 0x10b981 : 0xf59e0b, 0.75);
       }
 
-      // Extra Multi-Tier Crate Pyramids & Barrel Clusters Across the Proving Ground
       const extraPyramidCenters = [
         [-45, -75], [52, 22], [-145, 32], [115, -165], [-210, -35], [235, 120], [35, 225], [-95, 220]
       ];
@@ -3224,7 +3524,6 @@
         }
       });
 
-      // Giant Bouncing Physics Balls Scattered Everywhere
       spawnDynamicProp("sphere", 18, 2.8, -18, 2.8, 5.6, 0xec4899, 2.2);
       spawnDynamicProp("sphere", -24, 3.2, 42, 3.2, 6.4, 0x06b6d4, 2.6);
       spawnDynamicProp("sphere", 155, 3.4, -110, 3.4, 6.8, 0xf59e0b, 2.5);
@@ -3266,7 +3565,6 @@
       const raceWallSegments = [];
       const BOT_PATHWAYS = [[], [], [], []];
 
-      // Live 1st-Place Leader Camera Jumbotron Billboard Objects
       let leaderJumbotronScreenMesh = null;
       const leaderJumbotronFocusPos = new THREE.Vector3();
       const leaderJumbotronCamPos = new THREE.Vector3();
@@ -3394,7 +3692,6 @@
             curbR.position.copy(mid).addScaledVector(norm, TRACK_WIDTH * 0.5 + 0.48);
             raceTrackGroup.add(curbR);
 
-            // Continuous tall zero-gap barrier walls so cars never clip out
             const wallOffset = TRACK_WIDTH * 0.5 + 1.25;
             const wL = mid.clone().addScaledVector(norm, -wallOffset);
             const wR = mid.clone().addScaledVector(norm, wallOffset);
@@ -3416,7 +3713,6 @@
         roadMesh.receiveShadow = true;
         raceTrackGroup.add(roadMesh);
 
-        // Visualize the 4 AI racing pathway guide lines subtly on the asphalt
         const pathColors = [0x38bdf8, 0xfacc15, 0x10b981, 0xc084fc];
         BOT_PATHWAYS.forEach((pathPts, bIdx) => {
           const lineMat = new THREE.MeshBasicMaterial({
@@ -3450,15 +3746,14 @@
         addSolidBox(raceTrackGroup, startPt.x + 13, 4.0, startPt.z, 1.2, 8.0, 1.2, 0x0f172a, 0, 0, 0, 0xf59e0b);
         addSolidBox(raceTrackGroup, startPt.x, 7.6, startPt.z, TRACK_WIDTH + 3, 1.3, 1.2, 0x0f172a, 0, 0, 0, 0xf59e0b);
 
-        // Trackside Image Billboards Around the Circuit
         const billboardUrls = [
           "https://proxysuniversity.github.io/untitled-car-project/ad2.png",
-          "https://proxysuniversity.github.io/untitled-car-project/ad4.jpeg",
-          "https://proxysuniversity.github.io/untitled-car-project/ad5.jpeg",
+          "https://proxysuniversity.github.io/untitled-car-project/ad4.png",
+          "https://proxysuniversity.github.io/untitled-car-project/ad5.png",
           "https://proxysuniversity.github.io/untitled-car-project/ad6.png",
           "https://proxysuniversity.github.io/untitled-car-project/ad7.png",
           "https://proxysuniversity.github.io/untitled-car-project/ad6.png",
-          "https://proxysuniversity.github.io/untitled-car-project/ad5.jpeg"
+          "https://proxysuniversity.github.io/untitled-car-project/ad5.png"
         ];
 
         const billboardSpots = [
@@ -3474,7 +3769,6 @@
         billboardSpots.forEach((spot, bIdx) => {
           const centerPt = raceCenterSamples[spot.idx % raceCenterSamples.length];
           const norm = raceNormals[spot.idx % raceNormals.length];
-          const tang = raceTangents[spot.idx % raceTangents.length];
 
           const bx = centerPt.x + norm.x * (spot.side * spot.dist);
           const bz = centerPt.z + norm.z * (spot.side * spot.dist);
@@ -3484,7 +3778,6 @@
           boardGroup.position.set(bx, 0, bz);
           boardGroup.rotation.y = faceYaw;
 
-          // Support steel legs & frame
           addSolidBox(boardGroup, -5.2, 4.2, -0.35, 0.55, 8.4, 0.55, 0x1e293b, 0, 0, 0, 0x000000);
           addSolidBox(boardGroup, 5.2, 4.2, -0.35, 0.55, 8.4, 0.55, 0x1e293b, 0, 0, 0, 0x000000);
           addSolidBox(boardGroup, 0, 6.2, -0.18, 13.2, 6.6, 0.45, 0x0f172a, 0, 0, 0, 0x38bdf8);
@@ -3506,7 +3799,6 @@
           raceTrackGroup.add(boardGroup);
         });
 
-        // Giant Interactive Live 1st-Place Camera Jumbotron Billboard (Clickable!)
         const jumboIdx = 18;
         const jCenter = raceCenterSamples[jumboIdx % raceCenterSamples.length];
         const jNorm = raceNormals[jumboIdx % raceNormals.length];
@@ -3521,12 +3813,10 @@
         jumboGroup.position.set(jx, 0, jz);
         jumboGroup.rotation.y = jFaceYaw;
 
-        // Heavy steel support legs & glowing red-accented bezel frame
         addSolidBox(jumboGroup, -7.8, 5.8, -0.45, 0.85, 11.6, 0.85, 0x0f172a, 0, 0, 0, 0x000000);
         addSolidBox(jumboGroup, 7.8, 5.8, -0.45, 0.85, 11.6, 0.85, 0x0f172a, 0, 0, 0, 0x000000);
         addSolidBox(jumboGroup, 0, 8.2, -0.25, 18.6, 9.8, 0.6, 0x090d16, 0, 0, 0, 0xef4444);
 
-        // Live Broadcast Header Plate above the Screen
         const hdrCanvas = document.createElement("canvas");
         hdrCanvas.width = 512;
         hdrCanvas.height = 64;
@@ -3550,7 +3840,6 @@
         hdrMesh.position.set(0, 13.8, 0.1);
         jumboGroup.add(hdrMesh);
 
-        // Live Render-Target Camera Screen Mesh (Clickable)
         const jumboScreenMat = new THREE.MeshBasicMaterial({
           color: 0xffffff,
           map: leaderRenderTarget.texture,
@@ -3563,7 +3852,6 @@
         leaderJumbotronScreenMesh.position.set(0, 8.2, 0.14);
         jumboGroup.add(leaderJumbotronScreenMesh);
 
-        // Compute world-space look & zoomed camera anchor directly in front of the screen
         const outDirX = Math.sin(jFaceYaw);
         const outDirZ = Math.cos(jFaceYaw);
         leaderJumbotronFocusPos.set(jx + outDirX * 0.2, 8.2, jz + outDirZ * 0.2);
@@ -3697,13 +3985,31 @@
       }
 
       // --------------------------------------------------------------------------
-      // I. UI CONTROLS, TOP-RIGHT RACE IMAGE BUTTON & 3-2-1 CAR CAMERA SHOWCASE
+      // I. UI CONTROLS, ROOMS MENU & 3-2-1 CAR CAMERA SHOWCASE
       // --------------------------------------------------------------------------
       const uiRoot = document.getElementById("ui-root");
       const startOverlay = document.getElementById("start-overlay");
       const startBtn = document.getElementById("start-btn");
       const hideUiBtn = document.getElementById("hide-ui-btn");
       const showUiBtn = document.getElementById("show-ui-btn");
+      const roomsOpenBtn = document.getElementById("rooms-open-btn");
+      const roomsBtnLabel = document.getElementById("rooms-btn-label");
+      const roomsModalOverlay = document.getElementById("rooms-modal-overlay");
+      const roomsCloseBtn = document.getElementById("rooms-close-btn");
+      const roomsConnStatus = document.getElementById("rooms-conn-status");
+      const currentRoomNameEl = document.getElementById("current-room-name");
+      const currentRoomCodeEl = document.getElementById("current-room-code");
+      const currentRoomDriversEl = document.getElementById("current-room-drivers");
+      const copyRoomCodeBtn = document.getElementById("copy-room-code-btn");
+      const leaveToPublicBtn = document.getElementById("leave-to-public-btn");
+      const driverNameInput = document.getElementById("driver-name-input");
+      const saveDriverNameBtn = document.getElementById("save-driver-name-btn");
+      const createRoomNameInput = document.getElementById("create-room-name-input");
+      const roomPrivacyToggle = document.getElementById("room-privacy-toggle");
+      const createRoomBtn = document.getElementById("create-room-btn");
+      const joinRoomCodeInput = document.getElementById("join-room-code-input");
+      const joinRoomCodeBtn = document.getElementById("join-room-code-btn");
+      const openRoomsListEl = document.getElementById("open-rooms-list");
       const raceImageBtn = document.getElementById("race-image-btn");
       const raceModeBtn = document.getElementById("race-mode-btn");
       const freeCamBtn = document.getElementById("freecam-btn");
@@ -3753,6 +4059,7 @@
       let logoOnlyMode = true;
       let isRaceMode = false;
       let isGamePaused = false;
+      let isRoomsModalOpen = false;
       let cameraMode = 0;
       let isFreeCam = false;
       let isJumbotronZoomed = false;
@@ -3792,7 +4099,6 @@
         return `${mins}:${rem < 10 ? "0" : ""}${rem.toFixed(1)}`;
       }
 
-      // Render Rocket League Style Circular Segmented Nitro Gauge
       let lastRenderedNitro = -1;
       let lastRenderedBoostState = null;
       function renderRLNitroGauge(nitroVal, isBoostingNow) {
@@ -3817,7 +4123,6 @@
         const cy = h * 0.5;
         ctx.clearRect(0, 0, w, h);
 
-        // 1. Soft dark circular radial vignette backdrop
         const bgGrad = ctx.createRadialGradient(cx, cy, 18, cx, cy, 134);
         bgGrad.addColorStop(0.0, "rgba(18, 13, 7, 0.84)");
         bgGrad.addColorStop(0.62, "rgba(14, 10, 5, 0.72)");
@@ -3828,7 +4133,6 @@
         ctx.arc(cx, cy, 134, 0, Math.PI * 2);
         ctx.fill();
 
-        // 2. Subtle amber-gold hexagonal wireframe overlay (Soccer-ball / RL boost pattern)
         ctx.save();
         ctx.beginPath();
         ctx.arc(cx, cy, 118, 0, Math.PI * 2);
@@ -3847,7 +4151,6 @@
           if (i === 0) ctx.moveTo(hx, hy);
           else ctx.lineTo(hx, hy);
 
-          // Radial spokes extending out from each vertex
           ctx.moveTo(hx, hy);
           ctx.lineTo(cx + Math.cos(ang) * (hexR + 58), cy + Math.sin(ang) * (hexR + 58));
           if (i < 5) {
@@ -3861,7 +4164,6 @@
         ctx.stroke();
         ctx.restore();
 
-        // 3. Segmented curved boost bar on the left-to-bottom arc
         const startAng = Math.PI * 0.52;
         const endAng = Math.PI * 1.32;
         const totalSpan = endAng - startAng;
@@ -3873,7 +4175,6 @@
         const outerR = 115;
         const filledRatio = clamped / 100;
 
-        // Dark outer housing track behind the segments
         ctx.save();
         ctx.beginPath();
         ctx.arc(cx, cy, outerR + 3, startAng - 0.025, endAng + 0.025, false);
@@ -3886,7 +4187,6 @@
         ctx.stroke();
         ctx.restore();
 
-        // Individual glowing orange-gold trapezoidal segments
         for (let i = 0; i < totalSegs; i++) {
           const a0 = startAng + i * (segArc + gapAng);
           const a1 = a0 + segArc;
@@ -3920,7 +4220,6 @@
           }
         }
 
-        // 4. Crisp white inner bevel border with midpoint notch (matching Rocket League gauge)
         const trimR = innerR - 4;
         const midAng = (startAng + endAng) * 0.5;
         ctx.save();
@@ -3928,7 +4227,6 @@
         ctx.lineWidth = 3.2;
         ctx.lineCap = "round";
 
-        // Lower half of inner white arc + bottom cap
         ctx.beginPath();
         ctx.moveTo(
           cx + Math.cos(startAng - 0.015) * (outerR + 2),
@@ -3941,14 +4239,12 @@
         ctx.arc(cx, cy, trimR, startAng - 0.015, midAng - 0.025, false);
         ctx.stroke();
 
-        // Subtle center tick notch
         ctx.beginPath();
         ctx.moveTo(cx + Math.cos(midAng) * (trimR - 4), cy + Math.sin(midAng) * (trimR - 4));
         ctx.lineTo(cx + Math.cos(midAng) * (outerR + 1), cy + Math.sin(midAng) * (outerR + 1));
         ctx.lineWidth = 2.4;
         ctx.stroke();
 
-        // Upper half of inner white arc + top cap
         ctx.beginPath();
         ctx.lineWidth = 3.2;
         ctx.arc(cx, cy, trimR, midAng + 0.025, endAng + 0.015, false);
@@ -3959,7 +4255,6 @@
         ctx.stroke();
         ctx.restore();
 
-        // 5. Hollow wide futuristic neon numeric readout (e.g. "57", "100", "0")
         const numText = String(intVal);
         ctx.save();
         ctx.translate(cx + 8, cy + 4);
@@ -3987,7 +4282,6 @@
         ctx.restore();
       }
 
-      // Draw initial 100% nitro state immediately
       renderRLNitroGauge(100, false);
 
       function dismissStartPrompt() {
@@ -3997,6 +4291,7 @@
           logoOnlyMode = true;
           uiRoot.classList.add("logo-only-mode");
           showUiBtn.style.display = "none";
+          if (roomsOpenBtn) roomsOpenBtn.style.display = "inline-flex";
           if (raceImageBtn) raceImageBtn.style.display = "block";
           sfx.unlock();
           radio.play();
@@ -4379,16 +4674,569 @@
         resetPlayerCar();
       });
 
+      let playerPaintHex = "#dc2626";
       document.querySelectorAll(".paint-swatch").forEach((sw) => {
         sw.addEventListener("click", (e) => {
           e.stopPropagation();
           if (isGamePaused) return;
-          const hex = sw.getAttribute("data-color");
-          playerCarVisuals.paintMat.color.set(hex);
+          playerPaintHex = sw.getAttribute("data-color");
+          playerCarVisuals.paintMat.color.set(playerPaintHex);
           document.querySelectorAll(".paint-swatch").forEach((s) => s.classList.remove("active"));
           sw.classList.add("active");
         });
       });
+
+      // --------------------------------------------------------------------------
+      // I2. MULTIPLAYER ROOMS & JOINABLE ROOM CODES SYSTEM (FIRESTORE + LOCAL SYNC)
+      // --------------------------------------------------------------------------
+      let currentRoomCode = "PUBLIC";
+      let currentRoomName = "Public Lobby";
+      let driverName = "DRIVER";
+      try {
+        const savedName = window.localStorage.getItem("untitled_car_driver_name_v1");
+        if (savedName && savedName.trim()) driverName = savedName.trim().slice(0, 16);
+      } catch (e) {}
+      if (driverNameInput) driverNameInput.value = driverName;
+
+      const remotePlayers = new Map();
+      const allLiveCarsCache = new Map();
+      const liveRoomsCatalog = new Map();
+      let mpUserId = null;
+      let mpAppId = "default-app-id";
+      let mpDb = null;
+      let mpCarsCol = null;
+      let mpRoomsCol = null;
+      let mpDocFn = null;
+      let mpSetDocFn = null;
+      let mpGetDocFn = null;
+      let mpDeleteDocFn = null;
+      let lastMpBroadcastMs = 0;
+
+      function generateRoomCode() {
+        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        let code = "";
+        for (let i = 0; i < 6; i++) {
+          code += chars[Math.floor(Math.random() * chars.length)];
+        }
+        return code;
+      }
+
+      function createPlayerNameTag(labelText) {
+        const c = document.createElement("canvas");
+        c.width = 512;
+        c.height = 96;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "rgba(10, 15, 28, 0.84)";
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(24, 14, 464, 68, 34);
+        else ctx.rect(24, 14, 464, 68);
+        ctx.fill();
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 4;
+        ctx.stroke();
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "900 30px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(labelText, 256, 49);
+
+        const tex = new THREE.CanvasTexture(c);
+        const mesh = new THREE.Mesh(
+          new THREE.PlaneGeometry(3.4, 0.64),
+          new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide })
+        );
+        mesh.position.set(0, 1.85, 0);
+        return mesh;
+      }
+
+      function clearRemotePlayerMeshes() {
+        remotePlayers.forEach((rp) => {
+          scene.remove(rp.visuals.root);
+        });
+        remotePlayers.clear();
+      }
+
+      function updateRoomHudIndicators() {
+        const countInRoom = 1 + remotePlayers.size;
+        if (roomsBtnLabel) {
+          roomsBtnLabel.textContent = currentRoomCode === "PUBLIC"
+            ? `PUBLIC (${countInRoom})`
+            : `ROOM ${currentRoomCode} (${countInRoom})`;
+        }
+        if (currentRoomNameEl) currentRoomNameEl.textContent = currentRoomName;
+        if (currentRoomCodeEl) currentRoomCodeEl.textContent = currentRoomCode;
+        if (currentRoomDriversEl) {
+          currentRoomDriversEl.textContent = `• ${countInRoom} DRIVER${countInRoom === 1 ? "" : "S"}`;
+        }
+        if (leaveToPublicBtn) {
+          leaveToPublicBtn.style.display = currentRoomCode === "PUBLIC" ? "none" : "inline-block";
+        }
+      }
+
+      function renderOpenRoomsList() {
+        if (!openRoomsListEl) return;
+        const nowMs = Date.now();
+        const activeRooms = [];
+
+        // Count players per room from live cars cache
+        const roomPlayerCounts = new Map();
+        roomPlayerCounts.set(currentRoomCode, (roomPlayerCounts.get(currentRoomCode) || 0) + 1);
+        allLiveCarsCache.forEach((d, id) => {
+          if (id === mpUserId) return;
+          if (d.updatedAt && nowMs - d.updatedAt > 15000) return;
+          const rc = (d.roomCode || "PUBLIC").toUpperCase();
+          roomPlayerCounts.set(rc, (roomPlayerCounts.get(rc) || 0) + 1);
+        });
+
+        activeRooms.push({
+          code: "PUBLIC",
+          name: "Public Open World Lobby",
+          hostName: "Server",
+          players: roomPlayerCounts.get("PUBLIC") || 1,
+          isPrivate: false
+        });
+
+        liveRoomsCatalog.forEach((r, code) => {
+          if (code === "PUBLIC") return;
+          if (r.isPrivate && code !== currentRoomCode) return;
+          const pCount = roomPlayerCounts.get(code) || 0;
+          if (pCount === 0 && r.updatedAt && nowMs - r.updatedAt > 60000) return;
+          activeRooms.push({
+            code,
+            name: r.name || `Room ${code}`,
+            hostName: r.hostName || "Driver",
+            players: Math.max(pCount, code === currentRoomCode ? 1 : 0),
+            isPrivate: Boolean(r.isPrivate)
+          });
+        });
+
+        openRoomsListEl.innerHTML = "";
+        activeRooms.forEach((rm) => {
+          const row = document.createElement("div");
+          row.className = "open-room-item";
+          const isHere = rm.code === currentRoomCode;
+          row.innerHTML = `
+            <div>
+              <div style="font-size:13px; font-weight:800; color:#f8fafc;">${rm.name}</div>
+              <div style="font-size:11px; color:#94a3b8;">
+                CODE: <strong style="color:#fde047; letter-spacing:0.1em;">${rm.code}</strong> • ${rm.players} DRIVER${rm.players === 1 ? "" : "S"}
+              </div>
+            </div>
+          `;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = isHere ? "room-action-btn secondary" : "room-action-btn";
+          btn.textContent = isHere ? "ACTIVE" : "JOIN";
+          btn.disabled = isHere;
+          if (!isHere) {
+            btn.addEventListener("click", (e) => {
+              e.stopPropagation();
+              joinRoomByCode(rm.code, rm.name);
+            });
+          }
+          row.appendChild(btn);
+          openRoomsListEl.appendChild(row);
+        });
+      }
+
+      function syncRoomRemoteCars() {
+        const nowMs = Date.now();
+        const activeIds = new Set();
+
+        allLiveCarsCache.forEach((d, id) => {
+          if (id === mpUserId) return;
+          if (!d || (d.updatedAt && nowMs - d.updatedAt > 15000)) return;
+          const carRoom = (d.roomCode || "PUBLIC").toUpperCase();
+          if (carRoom !== currentRoomCode) return;
+
+          activeIds.add(id);
+          let rp = remotePlayers.get(id);
+          const displayLabel = (d.name && String(d.name).trim())
+            ? String(d.name).trim().toUpperCase().slice(0, 16)
+            : `DRIVER ${id.slice(0, 5).toUpperCase()}`;
+
+          if (!rp) {
+            const visuals = createGTSupercar(d.color || "#0284c7", null);
+            const rFlameMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0 });
+            const rFlameL = new THREE.Mesh(flameGeo, rFlameMat);
+            rFlameL.position.set(-0.48, 0.17, -2.78);
+            const rFlameR = rFlameL.clone();
+            rFlameR.position.x = 0.48;
+            visuals.root.add(rFlameL, rFlameR);
+
+            const tagMesh = createPlayerNameTag(displayLabel);
+            visuals.root.add(tagMesh);
+            scene.add(visuals.root);
+
+            rp = {
+              id,
+              label: displayLabel,
+              visuals,
+              tagMesh,
+              flameMat: rFlameMat,
+              x: Number(d.x) || 0,
+              y: Number(d.y) || 0,
+              z: Number(d.z) || 0,
+              yaw: Number(d.yaw) || 0,
+              targetX: Number(d.x) || 0,
+              targetY: Number(d.y) || 0,
+              targetZ: Number(d.z) || 0,
+              targetYaw: Number(d.yaw) || 0,
+              speed: Number(d.speed) || 0,
+              boosting: Boolean(d.boosting),
+              color: d.color || "#0284c7",
+              wheelSpin: 0
+            };
+            remotePlayers.set(id, rp);
+            showToast(`🚗 ${displayLabel} JOINED ROOM!`);
+          }
+
+          if (rp.label !== displayLabel) {
+            rp.label = displayLabel;
+            rp.visuals.root.remove(rp.tagMesh);
+            rp.tagMesh = createPlayerNameTag(displayLabel);
+            rp.visuals.root.add(rp.tagMesh);
+          }
+
+          rp.targetX = Number(d.x) || 0;
+          rp.targetY = Number(d.y) || 0;
+          rp.targetZ = Number(d.z) || 0;
+          rp.targetYaw = Number(d.yaw) || 0;
+          rp.speed = Number(d.speed) || 0;
+          rp.boosting = Boolean(d.boosting);
+          if (d.color && d.color !== rp.color) {
+            rp.color = d.color;
+            rp.visuals.paintMat.color.set(d.color);
+          }
+        });
+
+        for (const [id, rp] of remotePlayers.entries()) {
+          if (!activeIds.has(id)) {
+            scene.remove(rp.visuals.root);
+            remotePlayers.delete(id);
+          }
+        }
+        updateRoomHudIndicators();
+        renderOpenRoomsList();
+      }
+
+      async function createNewRoom() {
+        const rawName = createRoomNameInput ? createRoomNameInput.value.trim() : "";
+        const isPrivate = roomPrivacyToggle && roomPrivacyToggle.getAttribute("data-private") === "true";
+        const newCode = generateRoomCode();
+        const roomTitle = rawName || `${driverName}'s Room`;
+
+        currentRoomCode = newCode;
+        currentRoomName = roomTitle;
+        clearRemotePlayerMeshes();
+        updateRoomHudIndicators();
+
+        if (mpRoomsCol && mpDocFn && mpSetDocFn) {
+          try {
+            await mpSetDocFn(mpDocFn(mpRoomsCol, newCode), {
+              code: newCode,
+              name: roomTitle,
+              hostId: mpUserId || "local",
+              hostName: driverName,
+              isPrivate,
+              updatedAt: Date.now()
+            });
+          } catch (e) {}
+        }
+
+        liveRoomsCatalog.set(newCode, {
+          code: newCode,
+          name: roomTitle,
+          hostName: driverName,
+          isPrivate,
+          updatedAt: Date.now()
+        });
+        renderOpenRoomsList();
+        showToast(`✅ ROOM CREATED! CODE: ${newCode}`);
+      }
+
+      async function joinRoomByCode(rawCode, fallbackName = null) {
+        const code = String(rawCode || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+        if (!code) {
+          showToast("⚠️ ENTER A ROOM CODE");
+          return;
+        }
+        if (code === "PUBLIC") {
+          currentRoomCode = "PUBLIC";
+          currentRoomName = "Public Lobby";
+          clearRemotePlayerMeshes();
+          syncRoomRemoteCars();
+          showToast("🌐 JOINED PUBLIC LOBBY");
+          return;
+        }
+
+        let resolvedName = fallbackName || `Room ${code}`;
+        if (mpRoomsCol && mpDocFn && mpGetDocFn) {
+          try {
+            const snap = await mpGetDocFn(mpDocFn(mpRoomsCol, code));
+            if (snap && snap.exists()) {
+              const data = snap.data();
+              if (data && data.name) resolvedName = data.name;
+            } else {
+              // Create room record if someone joins a custom code directly
+              await mpSetDocFn(mpDocFn(mpRoomsCol, code), {
+                code,
+                name: resolvedName,
+                hostId: mpUserId || "local",
+                hostName: driverName,
+                isPrivate: false,
+                updatedAt: Date.now()
+              });
+            }
+          } catch (e) {}
+        }
+
+        currentRoomCode = code;
+        currentRoomName = resolvedName;
+        clearRemotePlayerMeshes();
+        syncRoomRemoteCars();
+        showToast(`🚀 JOINED ${resolvedName} (${code})`);
+      }
+
+      function openRoomsModal() {
+        if (isGamePaused) return;
+        dismissStartPrompt();
+        isRoomsModalOpen = true;
+        renderOpenRoomsList();
+        if (roomsModalOverlay) roomsModalOverlay.classList.add("active");
+      }
+
+      function closeRoomsModal() {
+        isRoomsModalOpen = false;
+        if (roomsModalOverlay) roomsModalOverlay.classList.remove("active");
+      }
+
+      if (roomsOpenBtn) {
+        roomsOpenBtn.addEventListener("pointerdown", (e) => e.stopPropagation());
+        roomsOpenBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openRoomsModal();
+        });
+      }
+
+      if (roomsCloseBtn) {
+        roomsCloseBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          closeRoomsModal();
+        });
+      }
+
+      if (roomsModalOverlay) {
+        roomsModalOverlay.addEventListener("click", (e) => {
+          if (e.target === roomsModalOverlay) closeRoomsModal();
+        });
+      }
+
+      if (roomPrivacyToggle) {
+        roomPrivacyToggle.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const cur = roomPrivacyToggle.getAttribute("data-private") === "true";
+          const next = !cur;
+          roomPrivacyToggle.setAttribute("data-private", String(next));
+          roomPrivacyToggle.textContent = next ? "🔒 PRIVATE" : "🔓 PUBLIC";
+        });
+      }
+
+      if (createRoomBtn) {
+        createRoomBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          createNewRoom();
+        });
+      }
+
+      if (joinRoomCodeBtn) {
+        joinRoomCodeBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          joinRoomByCode(joinRoomCodeInput ? joinRoomCodeInput.value : "");
+        });
+      }
+
+      if (leaveToPublicBtn) {
+        leaveToPublicBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          joinRoomByCode("PUBLIC", "Public Lobby");
+        });
+      }
+
+      if (saveDriverNameBtn) {
+        saveDriverNameBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const val = driverNameInput ? driverNameInput.value.trim() : "";
+          driverName = val ? val.slice(0, 16) : "DRIVER";
+          if (driverNameInput) driverNameInput.value = driverName;
+          try {
+            window.localStorage.setItem("untitled_car_driver_name_v1", driverName);
+          } catch (err) {}
+          showToast(`🪪 NAME SET: ${driverName.toUpperCase()}`);
+        });
+      }
+
+      if (copyRoomCodeBtn) {
+        copyRoomCodeBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const ta = document.createElement("textarea");
+          ta.value = currentRoomCode;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand("copy");
+            showToast(`📋 COPIED CODE: ${currentRoomCode}`);
+          } catch (err) {
+            showToast(`CODE: ${currentRoomCode}`);
+          }
+          document.body.removeChild(ta);
+        });
+      }
+
+      async function initOnlineMultiplayer() {
+        try {
+          if (typeof __firebase_config === "undefined") {
+            if (roomsConnStatus) roomsConnStatus.textContent = "Offline / Local Room Mode Ready";
+            renderOpenRoomsList();
+            return;
+          }
+          const firebaseConfig = JSON.parse(__firebase_config);
+          mpAppId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+
+          const [appMod, authMod, fsMod] = await Promise.all([
+            import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+            import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"),
+            import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+          ]);
+
+          const app = appMod.initializeApp(firebaseConfig);
+          const auth = authMod.getAuth(app);
+          mpDb = fsMod.getFirestore(app);
+
+          if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+            await authMod.signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await authMod.signInAnonymously(auth);
+          }
+
+          if (!auth.currentUser) return;
+          mpUserId = auth.currentUser.uid;
+          if (driverName === "DRIVER") {
+            driverName = `DRIVER-${mpUserId.slice(0, 4).toUpperCase()}`;
+            if (driverNameInput) driverNameInput.value = driverName;
+          }
+
+          mpDocFn = fsMod.doc;
+          mpSetDocFn = fsMod.setDoc;
+          mpGetDocFn = fsMod.getDoc;
+          mpDeleteDocFn = fsMod.deleteDoc;
+          mpCarsCol = fsMod.collection(mpDb, "artifacts", mpAppId, "public", "data", "multiplayer_cars");
+          mpRoomsCol = fsMod.collection(mpDb, "artifacts", mpAppId, "public", "data", "multiplayer_rooms");
+
+          if (roomsConnStatus) {
+            roomsConnStatus.textContent = `Connected • ID ${mpUserId.slice(0, 6).toUpperCase()}`;
+          }
+
+          fsMod.onSnapshot(
+            mpRoomsCol,
+            (snap) => {
+              liveRoomsCatalog.clear();
+              snap.forEach((docSnap) => {
+                liveRoomsCatalog.set(docSnap.id.toUpperCase(), docSnap.data());
+              });
+              renderOpenRoomsList();
+            },
+            () => {}
+          );
+
+          fsMod.onSnapshot(
+            mpCarsCol,
+            (snapshot) => {
+              allLiveCarsCache.clear();
+              snapshot.forEach((docSnap) => {
+                allLiveCarsCache.set(docSnap.id, docSnap.data());
+              });
+              syncRoomRemoteCars();
+            },
+            () => {}
+          );
+
+          window.addEventListener("beforeunload", () => {
+            if (mpUserId && mpCarsCol && mpDocFn && mpDeleteDocFn) {
+              try {
+                mpDeleteDocFn(mpDocFn(mpCarsCol, mpUserId));
+              } catch (e) {}
+            }
+          });
+        } catch (err) {
+          if (roomsConnStatus) roomsConnStatus.textContent = "Local Room Mode Ready";
+          renderOpenRoomsList();
+        }
+      }
+
+      initOnlineMultiplayer();
+
+      function stepRemotePlayers(dt, isBoostingNow) {
+        const nowMs = performance.now();
+        if (mpUserId && mpCarsCol && mpDocFn && mpSetDocFn && nowMs - lastMpBroadcastMs >= 90) {
+          lastMpBroadcastMs = nowMs;
+          mpSetDocFn(mpDocFn(mpCarsCol, mpUserId), {
+            name: driverName,
+            roomCode: currentRoomCode,
+            x: Number(playerState.x.toFixed(2)),
+            y: Number(playerState.y.toFixed(2)),
+            z: Number(playerState.z.toFixed(2)),
+            yaw: Number(playerState.yaw.toFixed(3)),
+            speed: Math.round(Math.hypot(playerState.vx, playerState.vz) * 2.55),
+            boosting: Boolean(isBoostingNow),
+            color: playerPaintHex,
+            mode: isRaceMode ? "race" : "arena",
+            updatedAt: Date.now()
+          }).catch(() => {});
+        }
+
+        const lerpAlpha = Math.min(1, 14 * dt);
+        remotePlayers.forEach((rp) => {
+          rp.x += (rp.targetX - rp.x) * lerpAlpha;
+          rp.y += (rp.targetY - rp.y) * lerpAlpha;
+          rp.z += (rp.targetZ - rp.z) * lerpAlpha;
+
+          let yawDiff = rp.targetYaw - rp.yaw;
+          while (yawDiff > Math.PI) yawDiff -= Math.PI * 2;
+          while (yawDiff < -Math.PI) yawDiff += Math.PI * 2;
+          rp.yaw += yawDiff * lerpAlpha;
+
+          rp.visuals.root.position.set(rp.x, rp.y, rp.z);
+          rp.visuals.root.rotation.y = rp.yaw;
+          rp.flameMat.opacity = rp.boosting ? 0.9 : 0;
+
+          rp.wheelSpin += ((rp.speed / 2.55) / 0.44) * dt;
+          for (let w = 0; w < 4; w++) {
+            rp.visuals.wheelSpinners[w].rotation.x = rp.wheelSpin;
+          }
+
+          if (rp.tagMesh) {
+            rp.tagMesh.lookAt(camera.position);
+          }
+
+          const dx = playerState.x - rp.x;
+          const dz = playerState.z - rp.z;
+          const minDist = 2.75;
+          const dSq = dx * dx + dz * dz;
+          if (dSq < minDist * minDist && dSq > 0.0001 && Math.abs(playerState.y - rp.y) < 1.8) {
+            const d = Math.sqrt(dSq);
+            const nx = dx / d;
+            const nz = dz / d;
+            playerState.x = rp.x + nx * minDist;
+            playerState.z = rp.z + nz * minDist;
+            playerState.vx += nx * 12;
+            playerState.vz += nz * 12;
+          }
+        });
+      }
 
       // Keyboard & Touch Controls
       const input = {
@@ -4405,6 +5253,11 @@
       };
       const startKeys = new Set(["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space", "Enter"]);
       let lastSpaceTapTime = 0;
+
+      function isTypingInField() {
+        const ae = document.activeElement;
+        return ae && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA");
+      }
 
       function toggleGamePause() {
         isGamePaused = !isGamePaused;
@@ -4449,6 +5302,20 @@
 
       window.addEventListener("keydown", (e) => {
         if (introCtrl.isBlocking()) return;
+        if (isTypingInField()) {
+          if (e.code === "Escape") {
+            document.activeElement.blur();
+            closeRoomsModal();
+          }
+          return;
+        }
+        if (isRoomsModalOpen) {
+          if (e.code === "Escape") {
+            closeRoomsModal();
+            e.preventDefault();
+          }
+          return;
+        }
         if (e.code === "Escape" && isJumbotronZoomed && !isGamePaused) {
           if (!e.repeat) {
             isJumbotronZoomed = false;
@@ -4459,98 +5326,46 @@
           return;
         }
         if (e.code === "Enter" || e.code === "Escape") {
-          if (!e.repeat) {
-            if (!gameStarted) {
-              dismissStartPrompt();
-            } else {
-              toggleGamePause();
-            }
-          }
+          if (!e.repeat) toggleGamePause();
           e.preventDefault();
           return;
         }
-        if (e.code === "KeyK" && !e.repeat) {
-          toggleFreeCam();
+        if (isGamePaused) {
+          e.preventDefault();
           return;
         }
-        if (e.code === "KeyH" && !e.repeat) {
-          toggleHUD();
-          return;
-        }
-        if (e.code === "KeyL" && !e.repeat) {
-          toggleAllUI();
-          return;
-        }
-        if (isGamePaused && !isFreeCam) return;
-        if (startKeys.has(e.code) && !isGamePaused) {
-          dismissStartPrompt();
-        }
-        if (e.code === "Space" && !isGamePaused) {
+
+        if (startKeys.has(e.code)) dismissStartPrompt();
+        if (["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.code)) e.preventDefault();
+
+        if (e.code === "KeyW") input.forward = true;
+        if (e.code === "KeyS") input.backward = true;
+        if (e.code === "KeyA") input.left = true;
+        if (e.code === "KeyD") input.right = true;
+        if (e.code === "ArrowUp") input.camUp = true;
+        if (e.code === "ArrowDown") input.camDown = true;
+        if (e.code === "ArrowLeft") input.camLeft = true;
+        if (e.code === "ArrowRight") input.camRight = true;
+        if (e.code === "ShiftLeft" || e.code === "ShiftRight") input.boost = true;
+
+        if (e.code === "Space") {
           if (!e.repeat) {
             const now = performance.now();
-            if (now - lastSpaceTapTime <= 360) {
-              lastSpaceTapTime = 0;
+            if (now - lastSpaceTapTime < 340) {
               radio.loadTrack(radio.getNextShuffledIndex(), true, true);
+              lastSpaceTapTime = 0;
             } else {
               lastSpaceTapTime = now;
             }
           }
           input.drift = true;
-          if (gameStarted) e.preventDefault();
         }
-        if (e.code === "KeyW") input.forward = true;
-        if (e.code === "KeyS") input.backward = true;
-        if (e.code === "KeyA") input.left = true;
-        if (e.code === "KeyD") input.right = true;
-        if (e.code === "ArrowUp") {
-          if (isFreeCam) {
-            input.camUp = true;
-            e.preventDefault();
-          } else {
-            input.forward = true;
-          }
-        }
-        if (e.code === "ArrowDown") {
-          if (isFreeCam) {
-            input.camDown = true;
-            e.preventDefault();
-          } else {
-            input.backward = true;
-          }
-        }
-        if (e.code === "ArrowLeft") {
-          if (isFreeCam) {
-            input.camLeft = true;
-            e.preventDefault();
-          } else {
-            input.left = true;
-          }
-        }
-        if (e.code === "ArrowRight") {
-          if (isFreeCam) {
-            input.camRight = true;
-            e.preventDefault();
-          } else {
-            input.right = true;
-          }
-        }
-        if (e.code === "ShiftLeft" || e.code === "ShiftRight") input.boost = true;
-        if (isGamePaused) return;
-        if (e.code === "KeyR") resetPlayerCar();
-        if (e.code === "KeyC") {
-          if (isJumbotronZoomed) {
-            isJumbotronZoomed = false;
-            if (jumbotronZoomBanner) jumbotronZoomBanner.classList.remove("active");
-          }
-          if (isFreeCam) {
-            isFreeCam = false;
-            freeCamBtn.classList.remove("active");
-            freeCamBtn.textContent = "FREE CAM (K)";
-          }
-          cameraMode = (cameraMode + 1) % 2;
-          camBtn.textContent = cameraMode === 0 ? "CAM: CHASE" : "CAM: HOOD";
-          camOrbitYaw = 0;
-        }
+
+        if (e.code === "KeyK" && !e.repeat) toggleFreeCam();
+        if (e.code === "KeyH" && !e.repeat) toggleHUD();
+        if (e.code === "KeyL" && !e.repeat) toggleAllUI();
+        if (e.code === "KeyR" && !e.repeat) resetPlayerCar();
+        if (e.code === "KeyC" && !e.repeat) camBtn.click();
       });
 
       window.addEventListener("keyup", (e) => {
@@ -4558,39 +5373,24 @@
         if (e.code === "KeyS") input.backward = false;
         if (e.code === "KeyA") input.left = false;
         if (e.code === "KeyD") input.right = false;
-        if (e.code === "ArrowUp") {
-          input.forward = false;
-          input.camUp = false;
-        }
-        if (e.code === "ArrowDown") {
-          input.backward = false;
-          input.camDown = false;
-        }
-        if (e.code === "ArrowLeft") {
-          input.left = false;
-          input.camLeft = false;
-        }
-        if (e.code === "ArrowRight") {
-          input.right = false;
-          input.camRight = false;
-        }
+        if (e.code === "ArrowUp") input.camUp = false;
+        if (e.code === "ArrowDown") input.camDown = false;
+        if (e.code === "ArrowLeft") input.camLeft = false;
+        if (e.code === "ArrowRight") input.camRight = false;
         if (e.code === "Space") input.drift = false;
         if (e.code === "ShiftLeft" || e.code === "ShiftRight") input.boost = false;
       });
 
-      function bindTouch(id, prop) {
+      function bindTouch(id, key) {
         const el = document.getElementById(id);
         if (!el) return;
-        el.addEventListener("touchstart", (e) => {
-          e.preventDefault();
-          if (introCtrl.isBlocking()) return;
-          dismissStartPrompt();
-          input[prop] = true;
-        }, { passive: false });
-        el.addEventListener("touchend", (e) => {
-          e.preventDefault();
-          input[prop] = false;
-        }, { passive: false });
+        const on = (e) => { e.preventDefault(); dismissStartPrompt(); input[key] = true; };
+        const off = (e) => { e.preventDefault(); input[key] = false; };
+        el.addEventListener("touchstart", on, { passive: false });
+        el.addEventListener("touchend", off, { passive: false });
+        el.addEventListener("mousedown", on);
+        el.addEventListener("mouseup", off);
+        el.addEventListener("mouseleave", off);
       }
       bindTouch("t-left", "left");
       bindTouch("t-right", "right");
@@ -4599,341 +5399,334 @@
       bindTouch("t-drift", "drift");
       bindTouch("t-nos", "boost");
 
-      const jumbotronRaycaster = new THREE.Raycaster();
-      const jumbotronPointerNDC = new THREE.Vector2();
+      const screenRaycaster = new THREE.Raycaster();
+      const pointerNdc = new THREE.Vector2();
 
-      canvas.addEventListener("mousedown", (e) => {
+      function tryClickJumbotronScreen(clientX, clientY) {
+        if (!isRaceMode || !leaderJumbotronScreenMesh || raceCountdownFrozen) return false;
+        pointerNdc.x = (clientX / window.innerWidth) * 2 - 1;
+        pointerNdc.y = -(clientY / window.innerHeight) * 2 + 1;
+        screenRaycaster.setFromCamera(pointerNdc, camera);
+        const hits = screenRaycaster.intersectObject(leaderJumbotronScreenMesh, false);
+        if (hits && hits.length > 0) {
+          isFreeCam = false;
+          if (freeCamBtn) {
+            freeCamBtn.classList.remove("active");
+            freeCamBtn.textContent = "FREE CAM (K)";
+          }
+          isJumbotronZoomed = !isJumbotronZoomed;
+          if (isJumbotronZoomed) {
+            if (jumbotronZoomBanner) jumbotronZoomBanner.classList.add("active");
+            showToast(`📺 LIVE CAM: ${currentLeaderRacer.name}`);
+          } else {
+            if (jumbotronZoomBanner) jumbotronZoomBanner.classList.remove("active");
+            showToast("🚗 RETURNED TO CAR CAMERA");
+          }
+          return true;
+        }
+        return false;
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        if (introCtrl.isBlocking() || isGamePaused || isRoomsModalOpen) return;
+        dismissStartPrompt();
         isMouseDragging = true;
         mouseDownX = e.clientX;
         mouseDownY = e.clientY;
         lastMouseX = e.clientX;
         lastMouseY = e.clientY;
       });
-      window.addEventListener("mouseup", (e) => {
-        const dragDist = Math.hypot(e.clientX - mouseDownX, e.clientY - mouseDownY);
-        isMouseDragging = false;
-        if (isGamePaused || dragDist > 6 || !isRaceMode || !leaderJumbotronScreenMesh) return;
 
-        try {
-          const rect = canvas.getBoundingClientRect();
-          if (!rect || rect.width <= 0 || rect.height <= 0) return;
-          jumbotronPointerNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-          jumbotronPointerNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-          jumbotronRaycaster.setFromCamera(jumbotronPointerNDC, camera);
-          const hits = jumbotronRaycaster.intersectObject
-            ? jumbotronRaycaster.intersectObject(leaderJumbotronScreenMesh, false)
-            : jumbotronRaycaster.intersectObjects([leaderJumbotronScreenMesh], false);
-          if (hits && hits.length > 0) {
-            isJumbotronZoomed = !isJumbotronZoomed;
-            if (isJumbotronZoomed) {
-              if (jumbotronZoomBanner) jumbotronZoomBanner.classList.add("active");
-              showToast("📺 ZOOMED IN ON LEADER BILLBOARD");
-            } else {
-              if (jumbotronZoomBanner) jumbotronZoomBanner.classList.remove("active");
-              showToast("🚗 RETURNED TO CAR CAMERA");
-            }
-          }
-        } catch (err) {}
-      });
-      window.addEventListener("mousemove", (e) => {
-        if (!isMouseDragging) return;
+      window.addEventListener("pointermove", (e) => {
+        if (isGamePaused || isRoomsModalOpen || !isMouseDragging) return;
         const dx = e.clientX - lastMouseX;
         const dy = e.clientY - lastMouseY;
         lastMouseX = e.clientX;
         lastMouseY = e.clientY;
         if (isFreeCam) {
           freeCamYaw -= dx * 0.0055;
-          freeCamPitch = Math.max(-1.42, Math.min(1.42, freeCamPitch - dy * 0.005));
-        } else if (!isGamePaused) {
-          camOrbitYaw -= dx * 0.006;
-          camOrbitPitch = Math.max(0.06, Math.min(0.85, camOrbitPitch + dy * 0.005));
+          freeCamPitch = Math.max(-1.45, Math.min(1.45, freeCamPitch - dy * 0.0055));
+        } else {
+          camOrbitYaw -= dx * 0.0065;
+          camOrbitPitch = Math.max(0.06, Math.min(0.85, camOrbitPitch + dy * 0.0045));
         }
       });
 
-      window.addEventListener("resize", () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
+      window.addEventListener("pointerup", (e) => {
+        if (isMouseDragging && !isGamePaused && !isRoomsModalOpen) {
+          const moveDist = Math.hypot(e.clientX - mouseDownX, e.clientY - mouseDownY);
+          if (moveDist < 7) {
+            tryClickJumbotronScreen(e.clientX, e.clientY);
+          }
+        }
+        isMouseDragging = false;
       });
 
       // --------------------------------------------------------------------------
-      // J. 60 FPS VEHICLE PHYSICS & COLLISION SOLVER
+      // J. CAR PHYSICS, ARENA RAMPS, PROP COLLISIONS & SMART AI PATHWAY RACING
       // --------------------------------------------------------------------------
-      function computeRampElevation(px, pz) {
-        if (isRaceMode) return 0;
-        let maxY = 0;
+      function sampleArenaHeight(x, z) {
+        let h = 0;
+        let slopeZ = 0;
+        let slopeX = 0;
         for (let i = 0; i < arenaRamps.length; i++) {
           const r = arenaRamps[i];
-          if (Math.abs(px - r.x) < r.w * 0.5 && Math.abs(pz - r.z) < r.len * 0.5) {
-            if (r.dirZ === 0) {
-              maxY = Math.max(maxY, r.height);
-            } else {
+          if (Math.abs(x - r.x) <= r.w * 0.5 && Math.abs(z - r.z) <= r.len * 0.5) {
+            if (r.dirZ !== 0) {
               const t = r.dirZ > 0
-                ? (pz - (r.z - r.len * 0.5)) / r.len
-                : ((r.z + r.len * 0.5) - pz) / r.len;
-              maxY = Math.max(maxY, Math.max(0, Math.min(1, t)) * r.height);
+                ? (z - (r.z - r.len * 0.5)) / r.len
+                : ((r.z + r.len * 0.5) - z) / r.len;
+              const clamped = Math.max(0, Math.min(1, t));
+              const rampH = clamped * r.height;
+              if (rampH > h) {
+                h = rampH;
+                slopeZ = r.dirZ * (r.height / r.len);
+                slopeX = 0;
+              }
+            } else if (r.dirX !== 0) {
+              const t = r.dirX > 0
+                ? (x - (r.x - r.w * 0.5)) / r.w
+                : ((r.x + r.w * 0.5) - x) / r.w;
+              const clamped = Math.max(0, Math.min(1, t));
+              const rampH = clamped * r.height;
+              if (rampH > h) {
+                h = rampH;
+                slopeX = r.dirX * (r.height / r.w);
+                slopeZ = 0;
+              }
+            } else if (r.height > h) {
+              h = r.height;
+              slopeX = 0;
+              slopeZ = 0;
             }
           }
         }
-        return maxY;
+        return { h, slopeX, slopeZ };
       }
 
       function stepPlayerPhysics(dt) {
-        if (isRaceMode && raceCountdownFrozen) {
-          playerState.vx = 0;
-          playerState.vy = 0;
-          playerState.vz = 0;
-          playerState.yawRate = 0;
-          flameMat.opacity = 0;
-          speedValEl.textContent = "0";
-          gearValEl.textContent = "HOLD";
-          nosFillEl.style.width = `${playerState.nitro.toFixed(0)}%`;
-          renderRLNitroGauge(playerState.nitro, false);
+        if (raceCountdownFrozen) {
           sfx.update(0, false, false, false);
-          return { speedKmh: 0, lateralSpeed: 0, isBoosting: false, isDrifting: false };
-        }
-
-        const ctrl = isFreeCam
-          ? { forward: false, backward: false, left: false, right: false, drift: false, boost: false }
-          : input;
-
-        const fwdX = Math.sin(playerState.yaw);
-        const fwdZ = Math.cos(playerState.yaw);
-        const rightX = Math.cos(playerState.yaw);
-        const rightZ = -Math.sin(playerState.yaw);
-
-        let forwardSpeed = playerState.vx * fwdX + playerState.vz * fwdZ;
-        let lateralSpeed = playerState.vx * rightX + playerState.vz * rightZ;
-        const totalSpeed = Math.hypot(playerState.vx, playerState.vz);
-        const speedKmh = Math.round(totalSpeed * 3.6);
-
-        const wantsBoost = ctrl.boost && (ctrl.forward || totalSpeed > 5);
-        const isBoosting = wantsBoost && playerState.nitro > 0.5;
-        if (isBoosting) {
-          playerState.nitro = Math.max(0, playerState.nitro - dt * 28.0);
-          flameMat.opacity = 0.78 + Math.random() * 0.22;
-          flameL.scale.set(1, 0.85 + Math.random() * 0.45, 1);
-          flameR.scale.set(1, 0.85 + Math.random() * 0.45, 1);
-        } else {
-          if (!ctrl.boost) {
-            playerState.nitro = Math.min(100, playerState.nitro + dt * 12.5);
+          if (speedValEl) speedValEl.textContent = "0";
+          if (gearValEl) gearValEl.textContent = "N";
+          if (nosFillEl) {
+            nosFillEl.style.width = `${playerState.nitro.toFixed(0)}%`;
+            nosFillEl.style.backgroundColor = "#38bdf8";
           }
-          flameMat.opacity = Math.max(0, flameMat.opacity - dt * 8);
-        }
-
-        nosFillEl.style.width = `${playerState.nitro.toFixed(0)}%`;
-        nosFillEl.style.backgroundColor = playerState.nitro < 20 ? "#f87171" : "#38bdf8";
-        renderRLNitroGauge(playerState.nitro, isBoosting);
-
-        const steerInput = (ctrl.left ? 1 : 0) - (ctrl.right ? 1 : 0);
-        const speedSteerScale = Math.max(0.45, 1.0 - Math.min(totalSpeed / 65, 0.52));
-        const targetSteer = steerInput * 0.48 * speedSteerScale;
-        playerState.steerAngle += (targetSteer - playerState.steerAngle) * Math.min(1, dt * 12);
-
-        const accelPower = isBoosting ? 58.0 : 38.0;
-        const maxTopSpeed = isBoosting ? 58.0 : 44.0;
-        let pitchTarget = 0;
-
-        if (ctrl.forward) {
-          forwardSpeed += accelPower * dt;
-          if (forwardSpeed > maxTopSpeed) {
-            forwardSpeed += (maxTopSpeed - forwardSpeed) * Math.min(1, dt * 4);
-          }
-          pitchTarget = -0.025;
-          gearValEl.textContent = speedKmh > 125 ? "S+" : speedKmh > 70 ? "D3" : "D";
-        } else if (ctrl.backward) {
-          if (forwardSpeed > 1.5) {
-            forwardSpeed -= 52.0 * dt;
-            pitchTarget = 0.032;
-            gearValEl.textContent = "BRK";
-          } else {
-            forwardSpeed = Math.max(-18.0, forwardSpeed - 24.0 * dt);
-            gearValEl.textContent = "R";
-          }
-        } else {
-          forwardSpeed *= Math.pow(0.55, dt);
-          gearValEl.textContent = totalSpeed < 1 ? "N" : "D";
-        }
-
-        const isDrifting = (ctrl.drift && totalSpeed > 5.5) || (Math.abs(lateralSpeed) > 4.2 && totalSpeed > 8.0);
-        if (ctrl.drift && totalSpeed > 4.5) {
-          lateralSpeed *= Math.pow(0.18, dt);
-          const dirSign = forwardSpeed >= -0.2 ? 1 : -1;
-          const desiredYawRate = steerInput * 2.55 * dirSign;
-          playerState.yawRate += (desiredYawRate - playerState.yawRate) * Math.min(1, dt * 8.5);
-          if (ctrl.forward && forwardSpeed > 4) {
-            forwardSpeed += 6.5 * dt;
-          }
-        } else {
-          lateralSpeed *= Math.pow(0.0012, dt);
-          const dirSign = forwardSpeed >= -0.2 ? 1 : -1;
-          const turnGrip = Math.min(1, totalSpeed / 7.5);
-          const desiredYawRate = steerInput * 2.05 * turnGrip * dirSign;
-          playerState.yawRate += (desiredYawRate - playerState.yawRate) * Math.min(1, dt * 10);
-        }
-
-        if (playerState.grounded) {
-          playerState.yaw += playerState.yawRate * dt;
-        }
-
-        const nFwdX = Math.sin(playerState.yaw);
-        const nFwdZ = Math.cos(playerState.yaw);
-        const nRightX = Math.cos(playerState.yaw);
-        const nRightZ = -Math.sin(playerState.yaw);
-
-        playerState.vx = nFwdX * forwardSpeed + nRightX * lateralSpeed;
-        playerState.vz = nFwdZ * forwardSpeed + nRightZ * lateralSpeed;
-
-        const prevY = playerState.y;
-        playerState.x += playerState.vx * dt;
-        playerState.z += playerState.vz * dt;
-
-        const floorY = computeRampElevation(playerState.x, playerState.z);
-
-        // Check 360-Degree Stunt Loop Entry & Helical Loop Traversal (Free Roam Arena)
-        if (!isRaceMode && !playerState.activeLoop && playerState.grounded && totalSpeed > 18.0) {
-          for (let i = 0; i < arenaLoops.length; i++) {
-            const lp = arenaLoops[i];
-            const entryX = lp.x - lp.lateralShift * 0.5;
-            const exitX = lp.x + lp.lateralShift * 0.5;
-            if (Math.abs(playerState.z - lp.z) < 5.5 && forwardSpeed > 18.0) {
-              if (Math.abs(playerState.x - entryX) < lp.width * 0.5 && Math.cos(playerState.yaw) > 0.55) {
-                playerState.activeLoop = lp;
-                playerState.loopTheta = 0.04;
-                playerState.loopDir = 1;
-                playerState.loopLateralOffset = playerState.x - entryX;
-                showToast("🌀 360° STUNT LOOP!");
-                break;
-              } else if (Math.abs(playerState.x - exitX) < lp.width * 0.5 && Math.cos(playerState.yaw) < -0.55) {
-                playerState.activeLoop = lp;
-                playerState.loopTheta = 0.04;
-                playerState.loopDir = -1;
-                playerState.loopLateralOffset = playerState.x - exitX;
-                showToast("🌀 REVERSE 360° LOOP!");
-                break;
-              }
-            }
-          }
+          renderRLNitroGauge(playerState.nitro, false);
+          flameMat.opacity = 0;
+          return { speedKmh: 0, isBoosting: false };
         }
 
         if (playerState.activeLoop) {
           const lp = playerState.activeLoop;
-          const loopSpeed = Math.max(32.0, Math.abs(forwardSpeed));
-          playerState.loopTheta += (loopSpeed / lp.radius) * dt;
+          const forwardDir = new THREE.Vector3(Math.sin(playerState.yaw), 0, Math.cos(playerState.yaw));
+          const horizVel = new THREE.Vector3(playerState.vx, 0, playerState.vz);
+          const fwdSpeed = Math.max(36, Math.abs(horizVel.dot(forwardDir)));
 
-          if (playerState.loopTheta >= Math.PI * 2) {
-            // Clean exit out the other side of the helical loop
-            const uEnd = playerState.loopDir > 0 ? 1 : 0;
-            playerState.x = lp.x - lp.lateralShift * 0.5 + uEnd * lp.lateralShift + playerState.loopLateralOffset;
-            playerState.y = 0;
-            playerState.z = lp.z + playerState.loopDir * 5.6;
-            playerState.yaw = playerState.loopDir > 0 ? 0 : Math.PI;
-            playerState.vx = Math.sin(playerState.yaw) * loopSpeed;
-            playerState.vz = Math.cos(playerState.yaw) * loopSpeed;
-            playerState.vy = 0;
-            playerState.grounded = true;
-            playerState.activeLoop = null;
-            playerCarVisuals.root.rotation.set(0, playerState.yaw, 0);
-            showToast("🔥 LOOP CLEARED!");
-          } else {
-            const th = playerState.loopTheta;
-            const dir = playerState.loopDir;
-            const u = dir > 0 ? th / (Math.PI * 2) : 1 - th / (Math.PI * 2);
-            playerState.loopLateralOffset = THREE.MathUtils.clamp(
-              playerState.loopLateralOffset - steerInput * dt * 7.5,
-              -lp.width * 0.36,
-              lp.width * 0.36
-            );
-            // Keep car tires riding flush on the inner surface of the loop track (0.55m deck offset)
-            const innerR = lp.radius - 0.55;
-            playerState.x = lp.x - lp.lateralShift * 0.5 + u * lp.lateralShift + playerState.loopLateralOffset;
-            playerState.y = lp.radius - innerR * Math.cos(th);
-            playerState.z = lp.z + dir * innerR * Math.sin(th);
-            playerState.yaw = dir > 0 ? 0 : Math.PI;
-            playerState.vx = 0;
-            playerState.vy = 0;
-            playerState.vz = dir * loopSpeed * Math.cos(th);
-            playerState.grounded = true;
+          const thetaStep = ((fwdSpeed * dt) / lp.radius) * playerState.loopDir;
+          playerState.loopTheta += thetaStep;
 
-            // Orient car cleanly along the loop's tangent & inward normal without Euler gimbal spin
-            const tangY = Math.sin(th);
-            const tangZ = dir * Math.cos(th);
-            const normY = Math.cos(th);
-            const normZ = -dir * Math.sin(th);
-            playerCarVisuals.root.position.set(playerState.x, playerState.y, playerState.z);
-            playerCarVisuals.root.up.set(0, normY, normZ);
-            playerCarVisuals.root.lookAt(
-              playerState.x,
-              playerState.y + tangY * 5.0,
-              playerState.z + tangZ * 5.0
-            );
+          const u = Math.max(0, Math.min(1, Math.abs(playerState.loopTheta) / (Math.PI * 2)));
+          const loopCenterX = lp.x - lp.lateralShift * 0.5 + u * lp.lateralShift;
 
-            playerState.wheelSpin += loopSpeed * dt * 2.25;
-            for (let i = 0; i < 4; i++) {
-              playerCarVisuals.wheelSpinners[i].rotation.x = playerState.wheelSpin;
-            }
-            speedValEl.textContent = Math.round(loopSpeed * 3.6);
-            sfx.update(Math.round(loopSpeed * 3.6), false, isBoosting, true);
-            return { speedKmh: Math.round(loopSpeed * 3.6), lateralSpeed: 0, isBoosting, isDrifting: false, inLoop: true, loopTheta: th, loopDir: dir };
-          }
-        }
+          const steerInput = (input.left ? 1 : 0) - (input.right ? 1 : 0);
+          playerState.loopLateralOffset = Math.max(
+            -(lp.width * 0.5 - 1.5),
+            Math.min(lp.width * 0.5 - 1.5, playerState.loopLateralOffset - steerInput * 6.5 * dt)
+          );
 
-        if (playerState.grounded && floorY > prevY + 0.01) {
-          playerState.vy = Math.max(playerState.vy, (floorY - prevY) / Math.max(dt, 0.008));
-        }
+          playerState.x = loopCenterX + playerState.loopLateralOffset;
+          playerState.y = lp.radius * (1 - Math.cos(playerState.loopTheta));
+          playerState.z = lp.z + lp.radius * Math.sin(playerState.loopTheta);
 
-        playerState.vy -= 26.0 * dt;
-        playerState.y += playerState.vy * dt;
+          const tangY = lp.radius * Math.sin(playerState.loopTheta) * playerState.loopDir;
+          const tangZ = lp.radius * Math.cos(playerState.loopTheta) * playerState.loopDir;
+          const tangNorm = Math.hypot(tangY, tangZ) || 1;
+          const unitTangY = tangY / tangNorm;
+          const unitTangZ = tangZ / tangNorm;
 
-        if (playerState.y <= floorY) {
-          if (!playerState.grounded && playerState.airTime > 0.55) {
-            showToast(`BIG AIR! ${playerState.airTime.toFixed(1)}s`);
-          }
-          playerState.y = floorY;
-          playerState.vy = 0;
+          playerState.vx = 0;
+          playerState.vy = unitTangY * fwdSpeed;
+          playerState.vz = unitTangZ * fwdSpeed;
+          playerState.yaw = playerState.loopDir > 0 ? 0 : Math.PI;
           playerState.grounded = true;
-          playerState.airTime = 0;
-        } else {
-          playerState.grounded = false;
-          playerState.airTime += dt;
+
+          const pitchAngle = -Math.atan2(unitTangY, Math.abs(unitTangZ));
+          playerCarVisuals.root.position.set(playerState.x, playerState.y, playerState.z);
+          playerCarVisuals.root.rotation.set(pitchAngle, playerState.yaw, 0);
+
+          playerState.wheelSpin += (fwdSpeed / 0.44) * dt;
+          for (let w = 0; w < 4; w++) {
+            playerCarVisuals.wheelSpinners[w].rotation.x = playerState.wheelSpin;
+          }
+
+          if (Math.abs(playerState.loopTheta) >= Math.PI * 2) {
+            playerState.activeLoop = null;
+            playerState.loopTheta = 0;
+            playerState.y = 0;
+            playerState.vy = 0;
+            playerState.vz = playerState.loopDir * fwdSpeed;
+            playerCarVisuals.root.rotation.set(0, playerState.yaw, 0);
+            playerState.nitro = Math.min(100, playerState.nitro + 30);
+            showToast("🔄 360° LOOP COMPLETED! +30 NOS");
+          }
+
+          const loopKmh = Math.round(fwdSpeed * 2.55);
+          if (speedValEl) speedValEl.textContent = String(loopKmh);
+          if (gearValEl) gearValEl.textContent = "S";
+          if (nosFillEl) {
+            nosFillEl.style.width = `${playerState.nitro.toFixed(0)}%`;
+            nosFillEl.style.backgroundColor = "#38bdf8";
+          }
+          renderRLNitroGauge(playerState.nitro, input.boost);
+          sfx.update(loopKmh, false, input.boost, true);
+          return { speedKmh: loopKmh, isBoosting: input.boost };
         }
 
-        // Keep infinite ground & sky dome centered under the player when exploring beyond the arena
-        groundMesh.position.x = Math.round(playerState.x / 200) * 200;
-        groundMesh.position.z = Math.round(playerState.z / 200) * 200;
-        skyMesh.position.set(playerState.x, 0, playerState.z);
+        const forwardDir = new THREE.Vector3(Math.sin(playerState.yaw), 0, Math.cos(playerState.yaw));
+        const rightDir = new THREE.Vector3(Math.cos(playerState.yaw), 0, -Math.sin(playerState.yaw));
+        const horizVel = new THREE.Vector3(playerState.vx, 0, playerState.vz);
+
+        let forwardSpeed = horizVel.dot(forwardDir);
+        let lateralSpeed = horizVel.dot(rightDir);
+
+        const isBoosting = input.boost && playerState.nitro > 1 && (input.forward || forwardSpeed > 4);
+        if (isBoosting) {
+          playerState.nitro = Math.max(0, playerState.nitro - 25 * dt);
+        } else {
+          playerState.nitro = Math.min(100, playerState.nitro + (input.drift ? 16 : 9) * dt);
+        }
+
+        const topForward = isBoosting ? 66.0 : 48.0;
+        const accelForce = isBoosting ? 42.0 : 28.5;
+        const reverseForce = 22.0;
+
+        if (input.forward) {
+          forwardSpeed += accelForce * dt;
+        } else if (input.backward) {
+          if (forwardSpeed > 2.5) forwardSpeed -= 38.0 * dt;
+          else forwardSpeed -= reverseForce * dt;
+        } else {
+          forwardSpeed *= Math.pow(0.45, dt);
+        }
+
+        forwardSpeed = Math.max(-18.0, Math.min(topForward, forwardSpeed));
+
+        const steerInput = (input.left ? 1 : 0) - (input.right ? 1 : 0);
+        const speedNorm = Math.min(Math.abs(forwardSpeed) / 22.0, 1.0);
+        const highSpeedDamp = 1.0 - Math.min(Math.abs(forwardSpeed) / 95.0, 0.36);
+        const reverseSign = forwardSpeed >= -0.3 ? 1 : -1;
+
+        const isDrifting = input.drift && Math.abs(forwardSpeed) > 10.0 && playerState.grounded;
+        const maxTurnRate = (isDrifting ? 2.65 : 2.10) * speedNorm * highSpeedDamp;
+        const targetYawRate = steerInput * maxTurnRate * reverseSign;
+
+        playerState.yawRate += (targetYawRate - playerState.yawRate) * Math.min(1, 13.0 * dt);
+        playerState.yaw += playerState.yawRate * dt;
+
+        const grip = isDrifting ? 2.5 : 10.5;
+        lateralSpeed *= Math.exp(-grip * dt);
+
+        if (isDrifting) {
+          lateralSpeed -= steerInput * Math.abs(forwardSpeed) * 0.52 * dt;
+        }
+
+        const newForward = new THREE.Vector3(Math.sin(playerState.yaw), 0, Math.cos(playerState.yaw));
+        const newRight = new THREE.Vector3(Math.cos(playerState.yaw), 0, -Math.sin(playerState.yaw));
+        playerState.vx = newForward.x * forwardSpeed + newRight.x * lateralSpeed;
+        playerState.vz = newForward.z * forwardSpeed + newRight.z * lateralSpeed;
+
+        playerState.x += playerState.vx * dt;
+        playerState.z += playerState.vz * dt;
+
+        if (isRaceMode) {
+          enforceTrackBounds(playerState, false);
+        }
+
+        const groundInfo = isRaceMode ? { h: 0, slopeX: 0, slopeZ: 0 } : sampleArenaHeight(playerState.x, playerState.z);
+        const floorY = groundInfo.h;
+
+        if (!playerState.grounded || playerState.y > floorY + 0.06) {
+          playerState.vy -= 24.0 * dt;
+          playerState.y += playerState.vy * dt;
+          playerState.airTime += dt;
+          if (playerState.y <= floorY) {
+            playerState.y = floorY;
+            playerState.vy = 0;
+            playerState.grounded = true;
+            if (playerState.airTime > 0.55) {
+              showToast(`✈️ AIR TIME ${playerState.airTime.toFixed(1)}S`);
+            }
+            playerState.airTime = 0;
+          } else {
+            playerState.grounded = false;
+          }
+        } else {
+          const prevY = playerState.y;
+          playerState.y = floorY;
+          const rampClimbVy = (floorY - prevY) / Math.max(dt, 0.001);
+          const slopeLaunchVy = playerState.vx * groundInfo.slopeX + playerState.vz * groundInfo.slopeZ;
+          playerState.vy = Math.max(rampClimbVy, slopeLaunchVy, 0);
+          playerState.grounded = true;
+        }
 
         if (!isRaceMode) {
-          // Update & Check Turbo Boost Pads
+          for (let i = 0; i < arenaLoops.length; i++) {
+            const lp = arenaLoops[i];
+            const entryX = lp.x - lp.lateralShift * 0.5;
+            if (
+              playerState.grounded &&
+              playerState.y < 1.5 &&
+              Math.abs(playerState.z - lp.z) < 3.4 &&
+              Math.abs(playerState.x - entryX) < lp.width * 0.48 &&
+              Math.abs(playerState.vz) > 26.0
+            ) {
+              playerState.activeLoop = lp;
+              playerState.loopDir = playerState.vz >= 0 ? 1 : -1;
+              playerState.loopTheta = 0.04 * playerState.loopDir;
+              playerState.loopLateralOffset = playerState.x - entryX;
+              showToast("🌀 ENTERING 360° LOOP!");
+              break;
+            }
+          }
+
+          for (let i = 0; i < arenaStaticColliders.length; i++) {
+            const c = arenaStaticColliders[i];
+            const dx = playerState.x - c.x;
+            const dz = playerState.z - c.z;
+            const minD = c.r + 1.35;
+            const dSq = dx * dx + dz * dz;
+            if (dSq < minD * minD && dSq > 0.0001 && playerState.y < 3.2) {
+              const d = Math.sqrt(dSq);
+              const nx = dx / d;
+              const nz = dz / d;
+              playerState.x = c.x + nx * minD;
+              playerState.z = c.z + nz * minD;
+              playerState.vx *= 0.65;
+              playerState.vz *= 0.65;
+            }
+          }
+
           for (let i = 0; i < boostPads.length; i++) {
             const pad = boostPads[i];
-            if (pad.cooldown > 0) pad.cooldown -= dt;
-            if (pad.cooldown <= 0 && playerState.y < 1.8 && Math.abs(playerState.x - pad.x) < 4.2 && Math.abs(playerState.z - pad.z) < 6.0) {
-              pad.cooldown = 1.4;
+            if (pad.cooldown > 0) pad.cooldown = Math.max(0, pad.cooldown - dt);
+            if (
+              pad.cooldown <= 0 &&
+              playerState.y < 2.2 &&
+              Math.abs(playerState.x - pad.x) < 4.2 &&
+              Math.abs(playerState.z - pad.z) < 6.0
+            ) {
+              pad.cooldown = 1.6;
               playerState.nitro = 100;
-              playerState.vx += nFwdX * 24.0;
-              playerState.vz += nFwdZ * 24.0;
-              showToast("⚡ TURBO BOOST PAD! NOS FULL!");
+              const fwdX = Math.sin(playerState.yaw);
+              const fwdZ = Math.cos(playerState.yaw);
+              playerState.vx += fwdX * 22.0;
+              playerState.vz += fwdZ * 22.0;
+              showToast("⚡ TURBO PAD! FULL NOS + BOOST!");
             }
           }
 
-          // Update & Check Mid-Air Neon Stunt Rings
-          for (let i = 0; i < stuntRings.length; i++) {
-            const ring = stuntRings[i];
-            if (ring.cooldown > 0) ring.cooldown -= dt;
-            if (ring.mesh) ring.mesh.rotation.z += dt * 1.4;
-            const dRing = Math.hypot(playerState.x - ring.x, playerState.y - ring.y, playerState.z - ring.z);
-            if (ring.cooldown <= 0 && dRing < ring.radius) {
-              ring.cooldown = 2.0;
-              playerState.nitro = 100;
-              playerState.vx += nFwdX * 18.0;
-              playerState.vz += nFwdZ * 18.0;
-              playerState.vy += 4.5;
-              showToast("💫 STUNT RING CLEARED! +BOOST!");
-            }
-          }
-
-          // Update & Collide Spinning Sweeper Arms
           for (let i = 0; i < spinnerObstacles.length; i++) {
             const sp = spinnerObstacles[i];
             sp.angle += sp.speed * dt;
@@ -4942,42 +5735,40 @@
             if (playerState.y < 2.6) {
               const cosA = Math.cos(-sp.angle);
               const sinA = Math.sin(-sp.angle);
-              const relX = playerState.x - sp.x;
-              const relZ = playerState.z - sp.z;
-              const localX = relX * cosA - relZ * sinA;
-              const localZ = relX * sinA + relZ * cosA;
+              const rx = playerState.x - sp.x;
+              const rz = playerState.z - sp.z;
+              const localX = rx * cosA - rz * sinA;
+              const localZ = rx * sinA + rz * cosA;
 
-              if (Math.abs(localX) < sp.radius + 1.1 && Math.abs(localZ) < 1.85) {
-                const pushDir = localZ >= 0 ? 1 : -1;
-                const worldPushX = -Math.sin(sp.angle) * pushDir;
-                const worldPushZ = Math.cos(sp.angle) * pushDir;
-                playerState.x += worldPushX * (1.85 - Math.abs(localZ) + 0.4);
-                playerState.z += worldPushZ * (1.85 - Math.abs(localZ) + 0.4);
-                const tipSpeed = Math.abs(sp.speed) * Math.abs(localX) * 0.85;
-                playerState.vx += worldPushX * Math.max(14, tipSpeed);
-                playerState.vz += worldPushZ * Math.max(14, tipSpeed);
-                playerState.vy = Math.max(playerState.vy, 5.5);
-                showToast("💥 SWEEPER HIT!");
+              if (Math.abs(localX) <= sp.radius + 1.1 && Math.abs(localZ) <= 2.15) {
+                const pushSignZ = localZ >= 0 ? 1 : -1;
+                const worldPushX = pushSignZ * Math.sin(sp.angle);
+                const worldPushZ = pushSignZ * Math.cos(sp.angle);
+                const tipSpeed = Math.abs(sp.speed) * Math.max(5.0, Math.abs(localX));
+                playerState.x += worldPushX * 1.45;
+                playerState.z += worldPushZ * 1.45;
+                playerState.vx += worldPushX * tipSpeed * 0.95;
+                playerState.vz += worldPushZ * tipSpeed * 0.95;
+                playerState.yawRate += sp.speed * 1.8;
+                showToast("💥 SWEPT BY SPINNER BAR!");
               }
             }
           }
 
-          for (let i = 0; i < arenaStaticColliders.length; i++) {
-            const c = arenaStaticColliders[i];
-            const dx = playerState.x - c.x;
-            const dz = playerState.z - c.z;
-            const dist = Math.hypot(dx, dz);
-            const minDist = c.r + 1.45;
-            if (dist < minDist && dist > 0.001) {
-              const nx = dx / dist;
-              const nz = dz / dist;
-              playerState.x = c.x + nx * minDist;
-              playerState.z = c.z + nz * minDist;
-              const vn = playerState.vx * nx + playerState.vz * nz;
-              if (vn < 0) {
-                playerState.vx -= 1.45 * vn * nx;
-                playerState.vz -= 1.45 * vn * nz;
-              }
+          for (let i = 0; i < stuntRings.length; i++) {
+            const ring = stuntRings[i];
+            if (ring.cooldown > 0) ring.cooldown = Math.max(0, ring.cooldown - dt);
+            if (ring.mesh) ring.mesh.rotation.z += dt * 1.4;
+            const dRing = Math.hypot(playerState.x - ring.x, playerState.y - ring.y, playerState.z - ring.z);
+            if (ring.cooldown <= 0 && dRing < ring.radius + 1.6) {
+              ring.cooldown = 3.0;
+              playerState.nitro = 100;
+              const fwdX = Math.sin(playerState.yaw);
+              const fwdZ = Math.cos(playerState.yaw);
+              playerState.vx += fwdX * 18.0;
+              playerState.vz += fwdZ * 18.0;
+              playerState.vy += 4.5;
+              showToast("🔥 STUNT RING CLEARED! +100 NOS!");
             }
           }
 
@@ -4985,318 +5776,306 @@
             const p = dynamicProps[i];
             const dx = p.x - playerState.x;
             const dz = p.z - playerState.z;
-            const dist = Math.hypot(dx, dz);
-            const minDist = p.radius + 1.45;
+            const dy = Math.abs(p.y - (playerState.y + 0.7));
+            const minD = p.radius + 1.45;
+            const dSq = dx * dx + dz * dz;
 
-            if (dist < minDist && dist > 0.001 && Math.abs(p.y - playerState.y) < 3.2) {
-              const nx = dx / dist;
-              const nz = dz / dist;
-              const overlap = minDist - dist;
-              p.x += nx * overlap * 0.85;
-              p.z += nz * overlap * 0.85;
-              playerState.x -= nx * overlap * 0.15;
-              playerState.z -= nz * overlap * 0.15;
+            if (dSq < minD * minD && dSq > 0.0001 && dy < p.halfH + 1.1) {
+              const d = Math.sqrt(dSq);
+              const nx = dx / d;
+              const nz = dz / d;
+              const carSpd = Math.hypot(playerState.vx, playerState.vz);
+              const push = Math.max(12, carSpd * 1.45) / p.mass;
 
-              const impactSpeed = Math.max(6, totalSpeed * 1.15);
-              const massRatio = 1.6 / (p.mass + 0.6);
-              p.vx += nx * impactSpeed * massRatio;
-              p.vz += nz * impactSpeed * massRatio;
-              p.vy = Math.max(p.vy, Math.min(8.5, totalSpeed * 0.22 * massRatio));
-              p.rxVel = (Math.random() - 0.5) * 8;
-              p.rzVel = (Math.random() - 0.5) * 8;
+              p.x += nx * (minD - d + 0.08);
+              p.z += nz * (minD - d + 0.08);
+              p.vx += nx * push + playerState.vx * 0.45;
+              p.vz += nz * push + playerState.vz * 0.45;
+              p.vy = Math.max(p.vy, Math.min(12, carSpd * 0.24));
+              p.rxVel = (Math.random() - 0.5) * 9;
+              p.rzVel = (Math.random() - 0.5) * 9;
 
-              playerState.vx *= 0.92;
-              playerState.vz *= 0.92;
+              playerState.vx *= 0.94;
+              playerState.vz *= 0.94;
             }
 
-            // Sweeper arms also launch nearby dynamic props flying across the arena
-            for (let s = 0; s < spinnerObstacles.length; s++) {
-              const sp = spinnerObstacles[s];
-              if (p.y < 3.2) {
-                const cosA = Math.cos(-sp.angle);
-                const sinA = Math.sin(-sp.angle);
-                const relX = p.x - sp.x;
-                const relZ = p.z - sp.z;
-                const localX = relX * cosA - relZ * sinA;
-                const localZ = relX * sinA + relZ * cosA;
-                if (Math.abs(localX) < sp.radius + p.radius && Math.abs(localZ) < p.radius + 0.9) {
-                  const pushDir = localZ >= 0 ? 1 : -1;
-                  const wx = -Math.sin(sp.angle) * pushDir;
-                  const wz = Math.cos(sp.angle) * pushDir;
-                  p.vx += wx * 18;
-                  p.vz += wz * 18;
-                  p.vy = Math.max(p.vy, 7.5);
+            if (Math.abs(p.vx) > 0.02 || Math.abs(p.vz) > 0.02 || p.y > p.halfH + 0.01) {
+              p.x += p.vx * dt;
+              p.z += p.vz * dt;
+              p.vy -= 22.0 * dt;
+              p.y += p.vy * dt;
+
+              if (p.y <= p.halfH) {
+                p.y = p.halfH;
+                if (p.type === "sphere" && p.vy < -2.0) {
+                  p.vy = -p.vy * 0.62;
+                } else {
+                  p.vy = 0;
                 }
+                p.vx *= Math.exp(-2.8 * dt);
+                p.vz *= Math.exp(-2.8 * dt);
+                p.rxVel *= 0.9;
+                p.rzVel *= 0.9;
+              }
+
+              p.mesh.position.set(p.x, p.y, p.z);
+              if (p.type === "sphere") {
+                p.mesh.rotation.x += (p.vz / p.radius) * dt;
+                p.mesh.rotation.z -= (p.vx / p.radius) * dt;
+              } else {
+                p.mesh.rotation.x += p.rxVel * dt;
+                p.mesh.rotation.z += p.rzVel * dt;
               }
             }
-
-            p.x += p.vx * dt;
-            p.z += p.vz * dt;
-            p.vy -= 22.0 * dt;
-            p.y += p.vy * dt;
-
-            if (p.y <= p.halfH) {
-              p.y = p.halfH;
-              if (p.vy < -1.5) p.vy = -p.vy * (p.type === "sphere" ? 0.62 : 0.25);
-              else p.vy = 0;
-              p.vx *= Math.pow(0.18, dt);
-              p.vz *= Math.pow(0.18, dt);
-              p.rxVel *= Math.pow(0.12, dt);
-              p.rzVel *= Math.pow(0.12, dt);
-            }
-
-            p.mesh.position.set(p.x, p.y, p.z);
-            if (p.type === "sphere") {
-              p.mesh.rotation.x += p.vz * dt * 0.4;
-              p.mesh.rotation.z -= p.vx * dt * 0.4;
-            } else {
-              p.mesh.rotation.x += p.rxVel * dt;
-              p.mesh.rotation.z += p.rzVel * dt;
-            }
           }
-        } else {
-          // Strict No-Clip Track Containment in Race Mode
-          enforceTrackBounds(playerState, false);
         }
 
-        // Sync Player Car Visuals, Suspension Roll/Pitch & Alloy Wheels
-        playerCarVisuals.root.up.set(0, 1, 0);
+        const targetSteer = steerInput * 0.44;
+        playerState.steerAngle += (targetSteer - playerState.steerAngle) * Math.min(1, 14 * dt);
+        playerState.wheelSpin += (forwardSpeed / 0.44) * dt;
+
+        for (let w = 0; w < 4; w++) {
+          if (w < 2) playerCarVisuals.wheelPivots[w].rotation.y = playerState.steerAngle;
+          playerCarVisuals.wheelSpinners[w].rotation.x = playerState.wheelSpin;
+        }
+
+        const targetRoll = THREE.MathUtils.clamp(-lateralSpeed * 0.012 + steerInput * speedNorm * 0.032, -0.10, 0.10);
+        const targetPitch = THREE.MathUtils.clamp((input.forward ? -0.02 : 0) + (input.backward ? 0.025 : 0), -0.05, 0.05);
+        playerState.bodyRoll += (targetRoll - playerState.bodyRoll) * Math.min(1, 10 * dt);
+        playerState.bodyPitch += (targetPitch - playerState.bodyPitch) * Math.min(1, 10 * dt);
+
         playerCarVisuals.root.position.set(playerState.x, playerState.y, playerState.z);
-        playerCarVisuals.root.rotation.set(0, playerState.yaw, 0);
-
-        const targetRoll = THREE.MathUtils.clamp(-lateralSpeed * 0.012, -0.09, 0.09);
-        playerState.bodyRoll += (targetRoll - playerState.bodyRoll) * Math.min(1, dt * 10);
-        playerState.bodyPitch += (pitchTarget - playerState.bodyPitch) * Math.min(1, dt * 10);
-
+        playerCarVisuals.root.rotation.y = playerState.yaw;
         playerCarVisuals.mainBody.rotation.z = playerState.bodyRoll;
-        playerCarVisuals.cabinGlass.rotation.z = playerState.bodyRoll;
-        playerCarVisuals.roofPanel.rotation.z = playerState.bodyRoll;
         playerCarVisuals.mainBody.rotation.x = playerState.bodyPitch;
+        playerCarVisuals.cabinGlass.rotation.z = playerState.bodyRoll;
+        playerCarVisuals.cabinGlass.rotation.x = playerState.bodyPitch;
+        playerCarVisuals.roofPanel.rotation.z = playerState.bodyRoll;
+        playerCarVisuals.roofPanel.rotation.x = playerState.bodyPitch;
 
-        playerState.wheelSpin += forwardSpeed * dt * 2.25;
-        playerCarVisuals.wheelPivots[0].rotation.y = playerState.steerAngle;
-        playerCarVisuals.wheelPivots[1].rotation.y = playerState.steerAngle;
-        for (let i = 0; i < 4; i++) {
-          playerCarVisuals.wheelSpinners[i].rotation.x = playerState.wheelSpin;
+        playerCarVisuals.tailLightMat.color.setHex(input.backward ? 0xff2a2a : 0x991b1b);
+
+        if (isBoosting) {
+          flameMat.opacity = 0.85 + Math.random() * 0.15;
+          const s = 0.85 + Math.random() * 0.45;
+          flameL.scale.set(1, 1, s);
+          flameR.scale.set(1, 1, s);
+        } else {
+          flameMat.opacity = 0;
         }
 
-        playerCarVisuals.tailLightMat.color.setHex(ctrl.drift || ctrl.backward ? 0xff1e1e : 0x991b1b);
-
-        if (playerState.grounded && isDrifting && speedKmh > 18) {
-          const rearLeftX = playerState.x - nFwdX * 1.38 - nRightX * 0.98;
-          const rearLeftZ = playerState.z - nFwdZ * 1.38 - nRightZ * 0.98;
-          const rearRightX = playerState.x - nFwdX * 1.38 + nRightX * 0.98;
-          const rearRightZ = playerState.z - nFwdZ * 1.38 + nRightZ * 0.98;
-
-          emitSkid(rearLeftX, rearLeftZ, playerState.yaw);
-          emitSkid(rearRightX, rearRightZ, playerState.yaw);
-
-          if (Math.random() < 0.65) {
-            emitSmoke(rearLeftX, playerState.y, rearLeftZ, 1.1);
-            emitSmoke(rearRightX, playerState.y, rearRightZ, 1.1);
-          }
+        if ((isDrifting || Math.abs(lateralSpeed) > 6.2) && playerState.grounded) {
+          const sinY = Math.sin(playerState.yaw);
+          const cosY = Math.cos(playerState.yaw);
+          [-0.95, 0.95].forEach((sideX) => {
+            const wx = playerState.x + cosY * sideX - sinY * 1.45;
+            const wz = playerState.z - sinY * sideX - cosY * 1.45;
+            emitSmoke(wx, playerState.y, wz, 1.15);
+            if (playerState.y < 0.12) emitSkid(wx, wz, playerState.yaw);
+          });
         }
 
-        speedValEl.textContent = speedKmh;
-        sfx.update(speedKmh, isDrifting, isBoosting, ctrl.forward || ctrl.backward);
+        const speedKmh = Math.round(Math.hypot(playerState.vx, playerState.vz) * 2.55);
+        if (speedValEl) speedValEl.textContent = String(speedKmh);
+        if (gearValEl) gearValEl.textContent = forwardSpeed < -1 ? "R" : speedKmh < 4 ? "N" : "D";
+        if (nosFillEl) {
+          nosFillEl.style.width = `${playerState.nitro.toFixed(0)}%`;
+          nosFillEl.style.backgroundColor = isBoosting ? "#f59e0b" : "#38bdf8";
+        }
+        renderRLNitroGauge(playerState.nitro, isBoosting);
 
-        return { speedKmh, lateralSpeed, isBoosting, isDrifting };
+        sfx.update(speedKmh, isDrifting, isBoosting, input.forward || input.backward);
+        return { speedKmh, isBoosting };
       }
 
-      // --------------------------------------------------------------------------
-      // K. 4 FAST AI RACE BOTS FOLLOWING DEDICATED SPLINE RACING PATHWAYS
-      // --------------------------------------------------------------------------
       function stepAIBots(dt) {
         if (!isRaceMode) return;
 
-        if (raceCountdownFrozen) {
-          aiBots.forEach((bot) => {
-            bot.vx = 0;
-            bot.vz = 0;
-            bot.isBoosting = false;
-            bot.flameMat.opacity = 0;
-            bot.visuals.root.position.set(bot.x, 0, bot.z);
-            bot.visuals.root.rotation.y = bot.yaw;
-          });
-          return;
-        }
-
-        if (!playerFinishedRace) {
-          raceElapsedSec += dt;
-          if (liveTimeVal) liveTimeVal.textContent = formatRaceClock(raceElapsedSec);
-        }
-
-        aiBots.forEach((bot, idx) => {
-          const activePath = BOT_PATHWAYS[bot.activePathIdx];
-          const pathLen = activePath.length;
-
-          // Advance spline sample pointer along bot's racing line
-          const curNode = activePath[bot.pathSampleIdx];
-          if (Math.hypot(curNode.x - bot.x, curNode.z - bot.z) < 11.5) {
-            bot.pathSampleIdx = (bot.pathSampleIdx + 1) % pathLen;
-          }
-
-          // Look ahead 3 spline nodes for smooth high-speed apex cornering
-          const lookNode = activePath[(bot.pathSampleIdx + 3) % pathLen];
-          const farNode = activePath[(bot.pathSampleIdx + 7) % pathLen];
-
-          // Track coarse waypoint index for accurate lap counting
-          const targetWp = TRACK_WAYPOINTS[bot.wpIndex];
-          if (Math.hypot(targetWp.x - bot.x, targetWp.z - bot.z) < 20.0) {
-            bot.wpIndex = (bot.wpIndex + 1) % TRACK_WAYPOINTS.length;
-            if (bot.wpIndex === 1) {
-              bot.lap++;
-              if (bot.lap > TOTAL_LAPS && !raceFinished) {
-                raceFinished = true;
-                showToast(`🏁 ${bot.spec.name} WINS THE RACE!`);
-              }
-            }
-          }
-
-          const bFwdX = Math.sin(bot.yaw);
-          const bFwdZ = Math.cos(bot.yaw);
-          const bRightX = Math.cos(bot.yaw);
-          const bRightZ = -Math.sin(bot.yaw);
-
-          // Overtake pathway switching if another car is directly ahead on the same line
-          let blockedAhead = false;
-          let avoidSteer = 0;
-          const peers = [{ x: playerState.x, z: playerState.z }];
-          aiBots.forEach((other, oIdx) => {
-            if (oIdx !== idx) peers.push({ x: other.x, z: other.z });
-          });
-
-          peers.forEach((peer) => {
-            const dx = peer.x - bot.x;
-            const dz = peer.z - bot.z;
-            const d = Math.hypot(dx, dz);
-            if (d > 0.5 && d < 12.5) {
-              const along = dx * bFwdX + dz * bFwdZ;
-              const side = dx * bRightX + dz * bRightZ;
-              if (along > 1.5 && Math.abs(side) < 3.4) {
-                blockedAhead = true;
-                avoidSteer += side >= 0 ? 0.55 : -0.55;
-              }
-            }
-          });
-
-          if (blockedAhead) {
-            bot.activePathIdx = (bot.activePathIdx + 1) % BOT_PATHWAYS.length;
-          }
-
-          const desiredYaw = Math.atan2(lookNode.x - bot.x, lookNode.z - bot.z);
-          let diff = desiredYaw - bot.yaw;
-          while (diff > Math.PI) diff -= Math.PI * 2;
-          while (diff < -Math.PI) diff += Math.PI * 2;
-
-          // Upcoming corner angle check so bots brake slightly before sharp hairpins & boost on straights
-          const farYaw = Math.atan2(farNode.x - bot.x, farNode.z - bot.z);
-          let cornerAngle = farYaw - bot.yaw;
-          while (cornerAngle > Math.PI) cornerAngle -= Math.PI * 2;
-          while (cornerAngle < -Math.PI) cornerAngle += Math.PI * 2;
-
-          const steerCmd = THREE.MathUtils.clamp(diff * 2.4 + avoidSteer, -1, 1);
-          bot.yaw += steerCmd * 2.55 * dt;
-
-          // Intelligent AI Nitro Boost on straightaways
-          const isStraight = Math.abs(cornerAngle) < 0.24 && Math.abs(diff) < 0.2;
-          if (isStraight && bot.nitro > 35) {
-            bot.isBoosting = true;
-          } else if (bot.nitro < 8 || Math.abs(cornerAngle) > 0.42) {
-            bot.isBoosting = false;
-          }
-
-          if (bot.isBoosting) {
-            bot.nitro = Math.max(0, bot.nitro - dt * 26.0);
-            bot.flameMat.opacity = 0.78 + Math.random() * 0.22;
-            bot.flameL.scale.set(1, 0.85 + Math.random() * 0.45, 1);
-            bot.flameR.scale.set(1, 0.85 + Math.random() * 0.45, 1);
-          } else {
-            bot.nitro = Math.min(100, bot.nitro + dt * 13.5);
-            bot.flameMat.opacity = Math.max(0, bot.flameMat.opacity - dt * 8);
-          }
-
-          const cornerSlowdown = Math.max(0.76, 1.0 - Math.abs(cornerAngle) * 0.34);
-          const boostBonus = bot.isBoosting ? 11.5 : 0;
-          const targetVel = bot.spec.baseSpeed * cornerSlowdown + boostBonus;
-
-          let curForward = bot.vx * Math.sin(bot.yaw) + bot.vz * Math.cos(bot.yaw);
-          curForward += (targetVel - curForward) * Math.min(1, dt * 4.2);
-
-          bot.vx = Math.sin(bot.yaw) * curForward;
-          bot.vz = Math.cos(bot.yaw) * curForward;
-          bot.x += bot.vx * dt;
-          bot.z += bot.vz * dt;
-
-          // Keep AI bots strictly inside the track barriers (zero wall clipping)
-          enforceTrackBounds(bot, true);
-
-          bot.wheelSpin += curForward * dt * 2.25;
-          bot.visuals.root.position.set(bot.x, 0, bot.z);
-          bot.visuals.root.rotation.y = bot.yaw;
-          bot.visuals.wheelPivots[0].rotation.y = steerCmd * 0.36;
-          bot.visuals.wheelPivots[1].rotation.y = steerCmd * 0.36;
-          for (let w = 0; w < 4; w++) {
-            bot.visuals.wheelSpinners[w].rotation.x = bot.wheelSpin;
-          }
-        });
-
-        // Car-to-Car Physics Collisions (Player <-> AI & AI <-> AI)
-        const allCars = [
-          { obj: playerState, isPlayer: true },
-          ...aiBots.map((b) => ({ obj: b, isPlayer: false }))
-        ];
-
-        for (let i = 0; i < allCars.length; i++) {
-          for (let j = i + 1; j < allCars.length; j++) {
-            const a = allCars[i].obj;
-            const b = allCars[j].obj;
-            const dx = b.x - a.x;
-            const dz = b.z - a.z;
-            const dist = Math.hypot(dx, dz);
-            const minSep = 2.55;
-            if (dist < minSep && dist > 0.001) {
-              const nx = dx / dist;
-              const nz = dz / dist;
-              const push = (minSep - dist) * 0.52;
-              a.x -= nx * push;
-              a.z -= nz * push;
-              b.x += nx * push;
-              b.z += nz * push;
-
-              const rvx = b.vx - a.vx;
-              const rvz = b.vz - a.vz;
-              const sepVel = rvx * nx + rvz * nz;
-              if (sepVel < 0) {
-                const imp = -sepVel * 0.65;
-                a.vx -= nx * imp;
-                a.vz -= nz * imp;
-                b.vx += nx * imp;
-                b.vz += nz * imp;
-              }
-            }
-          }
-        }
-
-        const pWp = TRACK_WAYPOINTS[playerNextWp];
-        if (Math.hypot(pWp.x - playerState.x, pWp.z - playerState.z) < 22.0) {
-          playerNextWp = (playerNextWp + 1) % TRACK_WAYPOINTS.length;
-          if (playerNextWp === 1) {
+        const playerWp = TRACK_WAYPOINTS[playerNextWp % TRACK_WAYPOINTS.length];
+        if (Math.hypot(playerState.x - playerWp.x, playerState.z - playerWp.z) < 22) {
+          playerNextWp++;
+          if (playerNextWp >= TRACK_WAYPOINTS.length) {
+            playerNextWp = 0;
             playerLap++;
             if (playerLap > TOTAL_LAPS && !playerFinishedRace) {
               playerFinishedRace = true;
               raceFinished = true;
+              showToast("🏁 FINISH LINE CROSSED!");
+            } else if (!playerFinishedRace) {
+              showToast(`🏁 LAP ${playerLap}/${TOTAL_LAPS}`);
             }
           }
         }
 
-        const calcProgress = (lap, wpIdx, x, z) => {
-          const effWp = wpIdx === 0 ? TRACK_WAYPOINTS.length : wpIdx;
-          const nextPt = TRACK_WAYPOINTS[wpIdx];
-          const distToNext = Math.hypot(nextPt.x - x, nextPt.z - z);
-          return lap * 10000 + effWp * 500 - distToNext;
-        };
+        if (raceCountdownFrozen) {
+          const racersInit = [
+            { name: "YOU", isPlayer: true, score: playerLap * 10000 + playerNextWp * 500 },
+            ...aiBots.map((b) => ({ name: b.spec.name, isPlayer: false, score: b.lap * 10000 + b.wpIndex * 500 }))
+          ];
+          racersInit.sort((a, b) => b.score - a.score);
+          const rankInit = racersInit.findIndex((r) => r.isPlayer) + 1;
+          racePosText.textContent = `POS ${rankInit}/5`;
+          raceLapText.textContent = `LAP ${Math.min(playerLap, TOTAL_LAPS)}/${TOTAL_LAPS}`;
+          if (livePlaceVal) livePlaceVal.textContent = formatOrdinalPlace(rankInit);
+          if (liveLapVal) liveLapVal.textContent = `${Math.min(playerLap, TOTAL_LAPS)}/${TOTAL_LAPS}`;
+          if (liveTimeVal) liveTimeVal.textContent = "0:00.0";
+          return;
+        }
 
+        if (!raceFinished) {
+          raceElapsedSec += dt;
+        }
+
+        aiBots.forEach((bot) => {
+          const pathPts = BOT_PATHWAYS[bot.activePathIdx];
+          const nSamples = pathPts.length;
+
+          const curSample = pathPts[bot.pathSampleIdx];
+          if (Math.hypot(bot.x - curSample.x, bot.z - curSample.z) < 12.5) {
+            bot.pathSampleIdx = (bot.pathSampleIdx + 1) % nSamples;
+          }
+
+          const lookAheadIdx = (bot.pathSampleIdx + 7) % nSamples;
+          const farAheadIdx = (bot.pathSampleIdx + 18) % nSamples;
+          const targetPt = pathPts[lookAheadIdx];
+          const farPt = pathPts[farAheadIdx];
+
+          let blockedAhead = false;
+          const fwdX = Math.sin(bot.yaw);
+          const fwdZ = Math.cos(bot.yaw);
+
+          const checkObstacle = (ox, oz) => {
+            const dx = ox - bot.x;
+            const dz = oz - bot.z;
+            const dist = Math.hypot(dx, dz);
+            if (dist > 1.0 && dist < 15.0) {
+              const forwardDot = (dx * fwdX + dz * fwdZ) / dist;
+              if (forwardDot > 0.86) blockedAhead = true;
+            }
+          };
+
+          checkObstacle(playerState.x, playerState.z);
+          for (let j = 0; j < aiBots.length; j++) {
+            if (aiBots[j] !== bot) checkObstacle(aiBots[j].x, aiBots[j].z);
+          }
+
+          if (blockedAhead) {
+            bot.activePathIdx = (bot.activePathIdx + 1) % BOT_PATHWAYS.length;
+            bot.pathSampleIdx = findClosestPathSampleIndex(BOT_PATHWAYS[bot.activePathIdx], bot.x, bot.z);
+          }
+
+          const desiredYaw = Math.atan2(targetPt.x - bot.x, targetPt.z - bot.z);
+          let diff = desiredYaw - bot.yaw;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+
+          let farDiff = Math.atan2(farPt.x - bot.x, farPt.z - bot.z) - bot.yaw;
+          while (farDiff > Math.PI) farDiff -= Math.PI * 2;
+          while (farDiff < -Math.PI) farDiff += Math.PI * 2;
+
+          const turnMag = Math.max(Math.abs(diff), Math.abs(farDiff) * 0.72);
+          const isStraight = turnMag < 0.16;
+
+          if (isStraight && bot.nitro > 28 && !blockedAhead) {
+            bot.isBoosting = true;
+          } else if (bot.nitro <= 4 || turnMag > 0.34) {
+            bot.isBoosting = false;
+          }
+
+          if (bot.isBoosting) {
+            bot.nitro = Math.max(0, bot.nitro - 20 * dt);
+          } else {
+            bot.nitro = Math.min(100, bot.nitro + 12 * dt);
+          }
+
+          const cornerFactor = Math.max(0.68, 1.0 - turnMag * 0.55);
+          const boostBonus = bot.isBoosting ? 13.5 : 0;
+          const targetSpeed = (bot.spec.baseSpeed + boostBonus) * cornerFactor;
+
+          const curSpeed = Math.hypot(bot.vx, bot.vz);
+          const nextSpeed = curSpeed + (targetSpeed - curSpeed) * Math.min(1, 5.2 * dt);
+
+          bot.yaw += Math.max(-3.8, Math.min(3.8, diff * 6.8)) * dt;
+          bot.vx = Math.sin(bot.yaw) * nextSpeed;
+          bot.vz = Math.cos(bot.yaw) * nextSpeed;
+          bot.x += bot.vx * dt;
+          bot.z += bot.vz * dt;
+
+          enforceTrackBounds(bot, true);
+
+          const wp = TRACK_WAYPOINTS[bot.wpIndex % TRACK_WAYPOINTS.length];
+          if (Math.hypot(bot.x - wp.x, bot.z - wp.z) < 22) {
+            bot.wpIndex++;
+            if (bot.wpIndex >= TRACK_WAYPOINTS.length) {
+              bot.wpIndex = 0;
+              bot.lap++;
+            }
+          }
+
+          bot.visuals.root.position.set(bot.x, 0, bot.z);
+          bot.visuals.root.rotation.y = bot.yaw;
+          bot.wheelSpin += (nextSpeed / 0.44) * dt;
+          for (let w = 0; w < 4; w++) {
+            if (w < 2) bot.visuals.wheelPivots[w].rotation.y = Math.max(-0.4, Math.min(0.4, diff * 1.4));
+            bot.visuals.wheelSpinners[w].rotation.x = bot.wheelSpin;
+          }
+
+          if (bot.isBoosting) {
+            bot.flameMat.opacity = 0.88 + Math.random() * 0.12;
+            const fScale = 0.9 + Math.random() * 0.4;
+            bot.flameL.scale.set(1, 1, fScale);
+            bot.flameR.scale.set(1, 1, fScale);
+          } else {
+            bot.flameMat.opacity = 0;
+          }
+
+          const dx = playerState.x - bot.x;
+          const dz = playerState.z - bot.z;
+          const minDist = 2.75;
+          const dSq = dx * dx + dz * dz;
+          if (dSq < minDist * minDist && dSq > 0.0001) {
+            const d = Math.sqrt(dSq);
+            const nx = dx / d;
+            const nz = dz / d;
+            const overlap = (minDist - d) * 0.5;
+            playerState.x += nx * overlap;
+            playerState.z += nz * overlap;
+            bot.x -= nx * overlap;
+            bot.z -= nz * overlap;
+            playerState.vx += nx * 13;
+            playerState.vz += nz * 13;
+            bot.vx -= nx * 11;
+            bot.vz -= nz * 11;
+            enforceTrackBounds(playerState, false);
+            enforceTrackBounds(bot, true);
+          }
+        });
+
+        for (let i = 0; i < aiBots.length; i++) {
+          for (let j = i + 1; j < aiBots.length; j++) {
+            const a = aiBots[i];
+            const b = aiBots[j];
+            const dx = a.x - b.x;
+            const dz = a.z - b.z;
+            const minDist = 2.7;
+            const dSq = dx * dx + dz * dz;
+            if (dSq < minDist * minDist && dSq > 0.0001) {
+              const d = Math.sqrt(dSq);
+              const nx = dx / d;
+              const nz = dz / d;
+              const overlap = (minDist - d) * 0.5;
+              a.x += nx * overlap;
+              a.z += nz * overlap;
+              b.x -= nx * overlap;
+              b.z -= nz * overlap;
+              enforceTrackBounds(a, true);
+              enforceTrackBounds(b, true);
+            }
+          }
+        }
+
+        const nextPlayerWpVec = TRACK_WAYPOINTS[playerNextWp % TRACK_WAYPOINTS.length];
+        const playerDistRem = Math.hypot(playerState.x - nextPlayerWpVec.x, playerState.z - nextPlayerWpVec.z);
         const racers = [
           {
             name: "YOU (GT SUPERCAR)",
@@ -5305,332 +6084,313 @@
             y: playerState.y,
             z: playerState.z,
             yaw: playerState.yaw,
-            prog: calcProgress(playerLap, playerNextWp, playerState.x, playerState.z)
+            score: playerLap * 10000 + playerNextWp * 500 - playerDistRem
           },
-          ...aiBots.map((b) => ({
-            name: `#${b.spec.num} ${b.spec.name}`,
-            isPlayer: false,
-            x: b.x,
-            y: 0,
-            z: b.z,
-            yaw: b.yaw,
-            prog: calcProgress(b.lap, b.wpIndex, b.x, b.z)
-          }))
+          ...aiBots.map((b) => {
+            const bWpVec = TRACK_WAYPOINTS[b.wpIndex % TRACK_WAYPOINTS.length];
+            const bDistRem = Math.hypot(b.x - bWpVec.x, b.z - bWpVec.z);
+            return {
+              name: `${b.spec.name} (#${b.spec.num})`,
+              isPlayer: false,
+              x: b.x,
+              y: 0,
+              z: b.z,
+              yaw: b.yaw,
+              score: b.lap * 10000 + b.wpIndex * 500 - bDistRem
+            };
+          })
         ];
-        racers.sort((a, b) => b.prog - a.prog);
+        racers.sort((a, b) => b.score - a.score);
         currentLeaderRacer = racers[0];
-        if (jumbotronBannerText && currentLeaderRacer) {
+        if (isJumbotronZoomed && jumbotronBannerText) {
           jumbotronBannerText.textContent = `LIVE CAM: 1ST PLACE (${currentLeaderRacer.name}) • CLICK TO EXIT ZOOM`;
         }
-
         const rank = racers.findIndex((r) => r.isPlayer) + 1;
-        const displayLap = Math.min(playerLap, TOTAL_LAPS);
+        const clampedLap = Math.min(playerLap, TOTAL_LAPS);
         racePosText.textContent = `POS ${rank}/5`;
-        raceLapText.textContent = `LAP ${displayLap}/${TOTAL_LAPS}`;
+        raceLapText.textContent = `LAP ${clampedLap}/${TOTAL_LAPS}`;
 
         if (livePlaceVal) livePlaceVal.textContent = formatOrdinalPlace(rank);
-        if (liveLapVal) liveLapVal.textContent = `${displayLap}/${TOTAL_LAPS}`;
+        if (liveLapVal) liveLapVal.textContent = `${clampedLap}/${TOTAL_LAPS}`;
+        if (liveTimeVal) liveTimeVal.textContent = formatRaceClock(raceElapsedSec);
 
-        if (playerFinishedRace && raceFinishOverlay && !raceFinishOverlay.classList.contains("active")) {
-          const placeText = formatOrdinalPlace(rank);
+        if (raceFinished && raceFinishOverlay && !raceFinishOverlay.classList.contains("active")) {
+          raceFinishOverlay.classList.add("active");
           if (raceFinishTitle) {
-            raceFinishTitle.textContent = rank === 1 ? "🏆 1ST PLACE VICTORY!" : `${placeText} PLACE!`;
+            raceFinishTitle.textContent = `${formatOrdinalPlace(rank)} PLACE!`;
           }
           if (raceFinishSubtitle) {
             raceFinishSubtitle.textContent = `FINAL TIME: ${formatRaceClock(raceElapsedSec)}`;
           }
           if (raceStandingsList) {
             raceStandingsList.innerHTML = racers
-              .map(
-                (r, idx) =>
-                  `<div class="standing-row ${r.isPlayer ? "is-player" : ""}">
-                    <span>${formatOrdinalPlace(idx + 1)} • ${r.name}</span>
-                    <span>${r.isPlayer ? formatRaceClock(raceElapsedSec) : "FINISHED"}</span>
-                  </div>`
-              )
+              .map((r, idx) => `
+                <div class="standing-row${r.isPlayer ? " is-player" : ""}">
+                  <span>#${idx + 1} ${r.name}</span>
+                  <span>${r.isPlayer ? formatRaceClock(raceElapsedSec) : "FINISHED"}</span>
+                </div>
+              `)
               .join("");
           }
-          raceFinishOverlay.classList.add("active");
-          showToast(`🏁 FINISHED ${placeText} PLACE!`);
-        }
-      }
-
-      // --------------------------------------------------------------------------
-      // L. DYNAMIC CHASE / HOOD / FREE CAM / SHOWCASE CAMERA RIG & PARTICLE UPDATES
-      // --------------------------------------------------------------------------
-      const camCurrentPos = new THREE.Vector3(0, 5.5, -10.5);
-      const camCurrentLook = new THREE.Vector3(0, 1.3, 4.0);
-
-      function updateCameraRig(dt, telemetry) {
-        if (isFreeCam) {
-          const yawSpeed = 2.0;
-          if (input.camLeft) freeCamYaw += yawSpeed * dt;
-          if (input.camRight) freeCamYaw -= yawSpeed * dt;
-
-          const moveSpeed = (input.boost ? 56.0 : 28.0) * dt;
-          const cosPitch = Math.cos(freeCamPitch);
-          const lookDirX = Math.sin(freeCamYaw) * cosPitch;
-          const lookDirY = Math.sin(freeCamPitch);
-          const lookDirZ = Math.cos(freeCamYaw) * cosPitch;
-          const rightX = Math.cos(freeCamYaw);
-          const rightZ = -Math.sin(freeCamYaw);
-
-          if (input.forward) {
-            freeCamPos.x += lookDirX * moveSpeed;
-            freeCamPos.y += lookDirY * moveSpeed;
-            freeCamPos.z += lookDirZ * moveSpeed;
-          }
-          if (input.backward) {
-            freeCamPos.x -= lookDirX * moveSpeed;
-            freeCamPos.y -= lookDirY * moveSpeed;
-            freeCamPos.z -= lookDirZ * moveSpeed;
-          }
-          if (input.left) {
-            freeCamPos.x += rightX * moveSpeed;
-            freeCamPos.z += rightZ * moveSpeed;
-          }
-          if (input.right) {
-            freeCamPos.x -= rightX * moveSpeed;
-            freeCamPos.z -= rightZ * moveSpeed;
-          }
-
-          const vertSpeed = (input.boost ? 28.0 : 14.0) * dt;
-          if (input.camUp) freeCamPos.y += vertSpeed;
-          if (input.camDown) freeCamPos.y -= vertSpeed;
-
-          freeCamPos.y = Math.max(0.8, Math.min(600, freeCamPos.y));
-
-          camera.position.copy(freeCamPos);
-          camera.lookAt(
-            freeCamPos.x + lookDirX * 15,
-            freeCamPos.y + lookDirY * 15,
-            freeCamPos.z + lookDirZ * 15
-          );
-          return;
-        }
-
-        if (isRaceMode && isJumbotronZoomed && leaderJumbotronScreenMesh) {
-          const smooth = 1 - Math.exp(-9.0 * dt);
-          camCurrentPos.x += (leaderJumbotronCamPos.x - camCurrentPos.x) * smooth;
-          camCurrentPos.y += (leaderJumbotronCamPos.y - camCurrentPos.y) * smooth;
-          camCurrentPos.z += (leaderJumbotronCamPos.z - camCurrentPos.z) * smooth;
-
-          camCurrentLook.x += (leaderJumbotronFocusPos.x - camCurrentLook.x) * smooth;
-          camCurrentLook.y += (leaderJumbotronFocusPos.y - camCurrentLook.y) * smooth;
-          camCurrentLook.z += (leaderJumbotronFocusPos.z - camCurrentLook.z) * smooth;
-
-          camera.position.copy(camCurrentPos);
-          camera.lookAt(camCurrentLook);
-          if (Math.abs(camera.fov - 44) > 0.05) {
-            camera.fov += (44 - camera.fov) * Math.min(1, dt * 8);
-            camera.updateProjectionMatrix();
-          }
-          return;
-        }
-
-        const fwdX = Math.sin(playerState.yaw);
-        const fwdZ = Math.cos(playerState.yaw);
-
-        if (isRaceMode && raceCountdownFrozen) {
-          const focusBot = countdownFocusIndex < aiBots.length ? aiBots[countdownFocusIndex] : null;
-          const targetX = focusBot ? focusBot.x : playerState.x;
-          const targetZ = focusBot ? focusBot.z : playerState.z;
-          const orbitPan = Math.sin(performance.now() * 0.0018) * 2.2;
-
-          const desiredCamX = targetX + orbitPan;
-          const desiredCamY = 2.65;
-          const desiredCamZ = targetZ + 6.4;
-
-          const smooth = 1 - Math.exp(-7.5 * dt);
-          camCurrentPos.x += (desiredCamX - camCurrentPos.x) * smooth;
-          camCurrentPos.y += (desiredCamY - camCurrentPos.y) * smooth;
-          camCurrentPos.z += (desiredCamZ - camCurrentPos.z) * smooth;
-
-          camCurrentLook.x += (targetX - camCurrentLook.x) * smooth;
-          camCurrentLook.y += (0.85 - camCurrentLook.y) * smooth;
-          camCurrentLook.z += (targetZ - camCurrentLook.z) * smooth;
-
-          camera.position.copy(camCurrentPos);
-          camera.lookAt(camCurrentLook);
-          return;
-        }
-
-        if (!isMouseDragging && Math.abs(camOrbitYaw) > 0.001) {
-          camOrbitYaw *= Math.pow(0.08, dt);
-        }
-
-        if (cameraMode === 1) {
-          const hoodX = playerState.x + fwdX * 0.45;
-          const hoodY = playerState.y + 1.24;
-          const hoodZ = playerState.z + fwdZ * 0.45;
-          camera.position.set(hoodX, hoodY, hoodZ);
-          camera.lookAt(hoodX + fwdX * 25, hoodY - 0.15, hoodZ + fwdZ * 25);
-        } else if (telemetry && telemetry.inLoop) {
-          // Smooth loop-following camera that stays clear of the loop ceiling while keeping the car centered
-          const th = telemetry.loopTheta;
-          const dir = telemetry.loopDir;
-          const tangY = Math.sin(th);
-          const tangZ = dir * Math.cos(th);
-          const normY = Math.cos(th);
-          const normZ = -dir * Math.sin(th);
-
-          const desiredCamX = playerState.x;
-          const desiredCamY = playerState.y - tangY * 8.2 + normY * 3.1;
-          const desiredCamZ = playerState.z - tangZ * 8.2 + normZ * 3.1;
-
-          const desiredLookX = playerState.x;
-          const desiredLookY = playerState.y + tangY * 3.2 + normY * 0.7;
-          const desiredLookZ = playerState.z + tangZ * 3.2 + normZ * 0.7;
-
-          const smooth = 1 - Math.exp(-12.0 * dt);
-          camCurrentPos.x += (desiredCamX - camCurrentPos.x) * smooth;
-          camCurrentPos.y += (desiredCamY - camCurrentPos.y) * smooth;
-          camCurrentPos.z += (desiredCamZ - camCurrentPos.z) * smooth;
-
-          camCurrentLook.x += (desiredLookX - camCurrentLook.x) * smooth;
-          camCurrentLook.y += (desiredLookY - camCurrentLook.y) * smooth;
-          camCurrentLook.z += (desiredLookZ - camCurrentLook.z) * smooth;
-
-          camera.position.copy(camCurrentPos);
-          camera.lookAt(camCurrentLook);
-        } else {
-          const totalYaw = playerState.yaw + camOrbitYaw;
-          const dist = 7.4 + (telemetry.speedKmh / 210) * 1.6;
-          const height = 2.75 + Math.sin(camOrbitPitch) * 1.4;
-
-          const desiredCamX = playerState.x - Math.sin(totalYaw) * dist;
-          const desiredCamY = playerState.y + height;
-          const desiredCamZ = playerState.z - Math.cos(totalYaw) * dist;
-
-          const desiredLookX = playerState.x + fwdX * 4.5;
-          const desiredLookY = playerState.y + 1.15;
-          const desiredLookZ = playerState.z + fwdZ * 4.5;
-
-          const smooth = 1 - Math.exp(-11.0 * dt);
-          camCurrentPos.x += (desiredCamX - camCurrentPos.x) * smooth;
-          camCurrentPos.y += (desiredCamY - camCurrentPos.y) * smooth;
-          camCurrentPos.z += (desiredCamZ - camCurrentPos.z) * smooth;
-
-          camCurrentLook.x += (desiredLookX - camCurrentLook.x) * smooth;
-          camCurrentLook.y += (desiredLookY - camCurrentLook.y) * smooth;
-          camCurrentLook.z += (desiredLookZ - camCurrentLook.z) * smooth;
-
-          camera.position.copy(camCurrentPos);
-          camera.lookAt(camCurrentLook);
-        }
-
-        const targetFov = 61 + (telemetry.speedKmh / 210) * 13 + (telemetry.isBoosting ? 5 : 0);
-        if (Math.abs(camera.fov - targetFov) > 0.05) {
-          camera.fov += (targetFov - camera.fov) * Math.min(1, dt * 8);
-          camera.updateProjectionMatrix();
         }
       }
 
       function renderLeaderJumbotronFeed(dt) {
-        if (!isRaceMode || !leaderJumbotronScreenMesh || typeof renderer.setRenderTarget !== "function") return;
-        try {
-          const leader = currentLeaderRacer || playerState;
-          const lYaw = leader.yaw || 0;
-          const lFwdX = Math.sin(lYaw);
-          const lFwdZ = Math.cos(lYaw);
-          const lSideX = Math.cos(lYaw);
-          const lSideZ = -Math.sin(lYaw);
+        if (!isRaceMode || !leaderJumbotronScreenMesh) return;
+        const lr = currentLeaderRacer;
+        const sinY = Math.sin(lr.yaw);
+        const cosY = Math.cos(lr.yaw);
 
-          const targetCamX = leader.x - lFwdX * 7.8 + lSideX * 2.2;
-          const targetCamY = (leader.y || 0) + 3.1;
-          const targetCamZ = leader.z - lFwdZ * 7.8 + lSideZ * 2.2;
+        const desiredCamX = lr.x - sinY * 11.5;
+        const desiredCamY = (lr.y || 0) + 4.8;
+        const desiredCamZ = lr.z - cosY * 11.5;
 
-          const smooth = 1 - Math.exp(-11.0 * dt);
-          leaderCamCurrentPos.x += (targetCamX - leaderCamCurrentPos.x) * smooth;
-          leaderCamCurrentPos.y += (targetCamY - leaderCamCurrentPos.y) * smooth;
-          leaderCamCurrentPos.z += (targetCamZ - leaderCamCurrentPos.z) * smooth;
+        const desiredLookX = lr.x + sinY * 12.0;
+        const desiredLookY = (lr.y || 0) + 1.3;
+        const desiredLookZ = lr.z + cosY * 12.0;
 
-          leaderCamCurrentLook.x += (leader.x + lFwdX * 5.0 - leaderCamCurrentLook.x) * smooth;
-          leaderCamCurrentLook.y += ((leader.y || 0) + 1.05 - leaderCamCurrentLook.y) * smooth;
-          leaderCamCurrentLook.z += (leader.z + lFwdZ * 5.0 - leaderCamCurrentLook.z) * smooth;
+        const smooth = Math.min(1, 8.5 * dt);
+        leaderCamCurrentPos.x += (desiredCamX - leaderCamCurrentPos.x) * smooth;
+        leaderCamCurrentPos.y += (desiredCamY - leaderCamCurrentPos.y) * smooth;
+        leaderCamCurrentPos.z += (desiredCamZ - leaderCamCurrentPos.z) * smooth;
 
-          leaderBroadcastCamera.position.copy(leaderCamCurrentPos);
-          leaderBroadcastCamera.lookAt(leaderCamCurrentLook);
+        leaderCamCurrentLook.x += (desiredLookX - leaderCamCurrentLook.x) * smooth;
+        leaderCamCurrentLook.y += (desiredLookY - leaderCamCurrentLook.y) * smooth;
+        leaderCamCurrentLook.z += (desiredLookZ - leaderCamCurrentLook.z) * smooth;
 
-          leaderJumbotronScreenMesh.visible = false;
-          renderer.setRenderTarget(leaderRenderTarget);
-          renderer.render(scene, leaderBroadcastCamera);
-          renderer.setRenderTarget(null);
-          leaderJumbotronScreenMesh.visible = true;
-        } catch (err) {
-          leaderJumbotronScreenMesh.visible = true;
-          if (typeof renderer.setRenderTarget === "function") {
-            renderer.setRenderTarget(null);
-          }
-        }
+        leaderBroadcastCamera.position.copy(leaderCamCurrentPos);
+        leaderBroadcastCamera.lookAt(leaderCamCurrentLook);
+
+        const prevTarget = renderer.getRenderTarget ? renderer.getRenderTarget() : null;
+        renderer.setRenderTarget(leaderRenderTarget);
+        renderer.render(scene, leaderBroadcastCamera);
+        renderer.setRenderTarget(prevTarget);
       }
 
+      // --------------------------------------------------------------------------
+      // K. PARTICLES, CINEMATIC CAMERA RIG & WINDOW RESIZE
+      // --------------------------------------------------------------------------
       function updateParticles(dt) {
         for (let i = 0; i < smokePool.length; i++) {
           const s = smokePool[i];
-          if (!s.mesh.visible) continue;
-          s.life -= dt;
-          if (s.life <= 0) {
-            s.mesh.visible = false;
-          } else {
-            s.mesh.position.x += s.vx * dt;
-            s.mesh.position.y += s.vy * dt;
-            s.mesh.position.z += s.vz * dt;
-            const prog = 1 - s.life / s.maxLife;
-            s.mesh.scale.setScalar(0.5 + prog * 1.4);
-            s.mat.opacity = 0.42 * (1 - prog);
+          if (s.life > 0) {
+            s.life -= dt;
+            if (s.life <= 0) {
+              s.mesh.visible = false;
+            } else {
+              s.mesh.position.x += s.vx * dt;
+              s.mesh.position.y += s.vy * dt;
+              s.mesh.position.z += s.vz * dt;
+              s.mesh.scale.addScalar(dt * 1.4);
+              s.mat.opacity = (s.life / s.maxLife) * 0.4;
+            }
           }
         }
-
         for (let i = 0; i < skidPool.length; i++) {
           const sk = skidPool[i];
-          if (!sk.mesh.visible) continue;
-          sk.life -= dt;
-          if (sk.life <= 0) {
-            sk.mesh.visible = false;
-          } else if (sk.life < 1.5) {
-            sk.mat.opacity = 0.52 * (sk.life / 1.5);
+          if (sk.life > 0) {
+            sk.life -= dt;
+            if (sk.life <= 0) sk.mesh.visible = false;
+            else sk.mat.opacity = Math.min(0.5, sk.life * 0.14);
           }
         }
       }
 
-      // --------------------------------------------------------------------------
-      // M. 60 FPS ANIMATION LOOP
-      // --------------------------------------------------------------------------
-      let lastFrameTime = performance.now();
-      let pausedElapsedSec = 0;
+      const camCurrentPos = new THREE.Vector3(0, 6, -12);
+      const camCurrentLook = new THREE.Vector3(0, 1.5, 6);
 
-      function gameLoop(now) {
-        requestAnimationFrame(gameLoop);
-        const dt = Math.min((now - lastFrameTime) / 1000, 0.05);
+      function updateCameraRig(dt, speedKmh) {
+        if (isJumbotronZoomed && isRaceMode && leaderJumbotronScreenMesh) {
+          const alpha = Math.min(1, 9.0 * dt);
+          camCurrentPos.lerp(leaderJumbotronCamPos, alpha);
+          camCurrentLook.lerp(leaderJumbotronFocusPos, alpha);
+          camera.position.copy(camCurrentPos);
+          camera.lookAt(camCurrentLook);
+          camera.fov += (46 - camera.fov) * Math.min(1, 6 * dt);
+          camera.updateProjectionMatrix();
+          return;
+        }
+
+        if (isFreeCam) {
+          const rotSpeed = 2.1;
+          if (input.camLeft) freeCamYaw += rotSpeed * dt;
+          if (input.camRight) freeCamYaw -= rotSpeed * dt;
+          if (input.camUp) freeCamPitch = Math.min(1.45, freeCamPitch + rotSpeed * dt);
+          if (input.camDown) freeCamPitch = Math.max(-1.45, freeCamPitch - rotSpeed * dt);
+
+          const moveSpeed = (input.boost ? 78.0 : 34.0) * dt;
+          const cosP = Math.cos(freeCamPitch);
+          const fwdX = Math.sin(freeCamYaw) * cosP;
+          const fwdY = Math.sin(freeCamPitch);
+          const fwdZ = Math.cos(freeCamYaw) * cosP;
+          const rightX = -Math.cos(freeCamYaw);
+          const rightZ = Math.sin(freeCamYaw);
+
+          if (input.forward) {
+            freeCamPos.x += fwdX * moveSpeed;
+            freeCamPos.y += fwdY * moveSpeed;
+            freeCamPos.z += fwdZ * moveSpeed;
+          }
+          if (input.backward) {
+            freeCamPos.x -= fwdX * moveSpeed;
+            freeCamPos.y -= fwdY * moveSpeed;
+            freeCamPos.z -= fwdZ * moveSpeed;
+          }
+          if (input.left) {
+            freeCamPos.x -= rightX * moveSpeed;
+            freeCamPos.z -= rightZ * moveSpeed;
+          }
+          if (input.right) {
+            freeCamPos.x += rightX * moveSpeed;
+            freeCamPos.z += rightZ * moveSpeed;
+          }
+
+          freeCamPos.y = Math.max(0.6, freeCamPos.y);
+          camera.position.copy(freeCamPos);
+          camera.lookAt(freeCamPos.x + fwdX * 12, freeCamPos.y + fwdY * 12, freeCamPos.z + fwdZ * 12);
+          camera.fov += (65 - camera.fov) * Math.min(1, 6 * dt);
+          camera.updateProjectionMatrix();
+          return;
+        }
+
+        if (isRaceMode && raceCountdownFrozen) {
+          let targetCar = playerCarVisuals.root.position;
+          let targetYaw = playerState.yaw;
+
+          if (countdownFocusIndex < aiBots.length) {
+            const b = aiBots[countdownFocusIndex];
+            targetCar = b.visuals.root.position;
+            targetYaw = b.yaw;
+          }
+
+          const orbitAngle = targetYaw + Math.sin(elapsedSec * 2.2) * 0.55 + 0.35;
+          const desiredPos = new THREE.Vector3(
+            targetCar.x + Math.sin(orbitAngle) * 7.8,
+            targetCar.y + 3.0,
+            targetCar.z + Math.cos(orbitAngle) * 7.8
+          );
+          const desiredLook = new THREE.Vector3(targetCar.x, targetCar.y + 1.0, targetCar.z);
+
+          camCurrentPos.lerp(desiredPos, Math.min(1, 6.5 * dt));
+          camCurrentLook.lerp(desiredLook, Math.min(1, 8.5 * dt));
+          camera.position.copy(camCurrentPos);
+          camera.lookAt(camCurrentLook);
+          camera.fov += (54 - camera.fov) * Math.min(1, 6 * dt);
+          camera.updateProjectionMatrix();
+          return;
+        }
+
+        const arrowTurnSpeed = 2.2;
+        if (input.camLeft) camOrbitYaw += arrowTurnSpeed * dt;
+        if (input.camRight) camOrbitYaw -= arrowTurnSpeed * dt;
+        if (input.camUp) camOrbitPitch = Math.min(0.85, camOrbitPitch + arrowTurnSpeed * 0.75 * dt);
+        if (input.camDown) camOrbitPitch = Math.max(0.06, camOrbitPitch - arrowTurnSpeed * 0.75 * dt);
+
+        if (!isMouseDragging && !input.camLeft && !input.camRight && Math.hypot(playerState.vx, playerState.vz) > 4) {
+          camOrbitYaw *= Math.exp(-2.8 * dt);
+        }
+
+        const effectiveYaw = playerState.yaw + camOrbitYaw;
+        const sinY = Math.sin(effectiveYaw);
+        const cosY = Math.cos(effectiveYaw);
+
+        const targetFov = 60 + Math.min(speedKmh / 165, 1) * 14;
+        camera.fov += (targetFov - camera.fov) * Math.min(1, 6 * dt);
+        camera.updateProjectionMatrix();
+
+        if (cameraMode === 0) {
+          const dist = 8.8;
+          const height = 2.6 + Math.sin(camOrbitPitch) * 3.8;
+          const desiredPos = new THREE.Vector3(
+            playerState.x - sinY * dist,
+            playerState.y + height,
+            playerState.z - cosY * dist
+          );
+          const desiredLook = new THREE.Vector3(
+            playerState.x + sinY * 8.0,
+            playerState.y + 1.35,
+            playerState.z + cosY * 8.0
+          );
+
+          camCurrentPos.lerp(desiredPos, Math.min(1, 11.5 * dt));
+          camCurrentLook.lerp(desiredLook, Math.min(1, 16.0 * dt));
+          camera.position.copy(camCurrentPos);
+          camera.lookAt(camCurrentLook);
+        } else {
+          const carSin = Math.sin(playerState.yaw);
+          const carCos = Math.cos(playerState.yaw);
+          camera.position.set(
+            playerState.x + carSin * 0.45,
+            playerState.y + 1.34,
+            playerState.z + carCos * 0.45
+          );
+          camera.lookAt(
+            playerState.x + sinY * 22.0,
+            playerState.y + 1.15 + (camOrbitPitch - 0.22) * 8.0,
+            playerState.z + cosY * 22.0
+          );
+        }
+      }
+
+      window.addEventListener("resize", () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      // --------------------------------------------------------------------------
+      // L. MAIN 180 FPS ANIMATION LOOP
+      // --------------------------------------------------------------------------
+      const TARGET_FPS = 180;
+      const FRAME_INTERVAL_MS = 1000 / TARGET_FPS;
+      let lastFrameTime = performance.now();
+      let elapsedSec = 0;
+
+      function animateLoop(now) {
+        requestAnimationFrame(animateLoop);
+
+        const rawDeltaMs = now - lastFrameTime;
+        if (rawDeltaMs < FRAME_INTERVAL_MS * 0.88) return;
         lastFrameTime = now;
 
+        const dt = Math.min(rawDeltaMs / 1000, 0.05);
+
+        if (introCtrl && introCtrl.isBlocking()) {
+          introCtrl.update(dt);
+          return;
+        }
+
         if (isGamePaused) {
-          sfx.pause();
-          updateCameraRig(dt, { speedKmh: 0, lateralSpeed: 0, isBoosting: false, isDrifting: false });
           renderer.render(scene, camera);
           return;
         }
 
-        pausedElapsedSec += dt;
-        const elapsedSec = pausedElapsedSec;
+        elapsedSec += dt;
 
-        introCtrl.update(dt);
+        if (arenaFlagLogo) {
+          arenaFlagLogo.update(elapsedSec, dt);
+        }
+        if (renderHudLogo) {
+          renderHudLogo(elapsedSec, dt);
+        }
         radio.updateMarquees(dt);
 
-        if (arenaFlagLogo) arenaFlagLogo.update(elapsedSec, dt);
-        if (renderHudLogo) renderHudLogo(elapsedSec, dt);
-
-        const telemetry = stepPlayerPhysics(dt);
+        const phys = stepPlayerPhysics(dt);
         stepAIBots(dt);
+        stepRemotePlayers(dt, phys.isBoosting);
         updateParticles(dt);
         renderLeaderJumbotronFeed(dt);
-        updateCameraRig(dt, telemetry);
+        updateCameraRig(dt, phys.speedKmh);
+
+        dirLight.position.set(playerState.x + 140, 240, playerState.z + 120);
+        dirLight.target.position.set(playerState.x, 0, playerState.z);
+        if (dirLight.target.updateMatrixWorld) dirLight.target.updateMatrixWorld();
+        skyMesh.position.set(playerState.x, 0, playerState.z);
 
         renderer.render(scene, camera);
       }
 
-      requestAnimationFrame(gameLoop);
+      requestAnimationFrame(animateLoop);
     }
   </script>
 </body>
