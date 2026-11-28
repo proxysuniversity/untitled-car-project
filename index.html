@@ -263,13 +263,13 @@
       color: #ffffff;
     }
 
-    /* Multiplayer Live Room Chat (Bottom-Left) */
+    /* Multiplayer Live Room Chat (Bottom-Left) with Fade-Out & Ping Toggle */
     #mp-chat-box {
       position: fixed;
       bottom: 20px;
       left: 20px;
       z-index: 68;
-      width: min(88vw, 330px);
+      width: min(88vw, 340px);
       display: none;
       flex-direction: column;
       gap: 6px;
@@ -280,8 +280,45 @@
       display: flex;
     }
 
+    #mp-chat-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 10px;
+      border-radius: 10px;
+      background: rgba(9, 13, 24, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      pointer-events: auto;
+      transition: opacity 0.45s ease;
+    }
+
+    #mp-chat-box.chat-faded #mp-chat-header-bar {
+      opacity: 0.25;
+    }
+
+    #mp-chat-box.chat-faded:hover #mp-chat-header-bar,
+    #mp-chat-box:focus-within #mp-chat-header-bar {
+      opacity: 1;
+    }
+
+    #chat-ping-toggle-btn {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 6px;
+      color: #e2e8f0;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      cursor: pointer;
+    }
+
     #mp-chat-messages {
-      max-height: 145px;
+      max-height: 150px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -293,6 +330,19 @@
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       scrollbar-width: thin;
+      transition: opacity 0.6s ease, background 0.4s ease, border-color 0.4s ease;
+    }
+
+    /* 6-4: Chat Fade-Out Mode after 10s until pressing T or hovering */
+    #mp-chat-box.chat-faded #mp-chat-messages {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #mp-chat-box.chat-faded:hover #mp-chat-messages,
+    #mp-chat-box:focus-within #mp-chat-messages {
+      opacity: 1;
+      pointer-events: auto;
     }
 
     .chat-msg-line {
@@ -301,6 +351,7 @@
       color: #f1f5f9;
       word-break: break-word;
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+      transition: opacity 0.5s ease;
     }
 
     .chat-msg-sender {
@@ -311,7 +362,7 @@
 
     .chat-msg-sys {
       color: #fde047;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 11px;
     }
 
@@ -351,6 +402,57 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
       cursor: pointer;
+    }
+
+    /* Live Room Voice Chat Floating Pill (Top-Left under Logo when in a Room) */
+    #voice-chat-bar {
+      position: fixed;
+      top: 152px;
+      left: 20px;
+      z-index: 68;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(11, 16, 29, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      pointer-events: auto;
+    }
+
+    #voice-chat-bar.visible {
+      display: inline-flex;
+    }
+
+    #voice-mic-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(30, 41, 59, 0.9);
+      color: #f8fafc;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    #voice-mic-btn.mic-live {
+      background: #16a34a;
+      border-color: #4ade80;
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.6);
+    }
+
+    #voice-status-text {
+      font-size: 11px;
+      font-weight: 700;
+      color: #94a3b8;
     }
 
     /* Top-Right Image Race Button */
@@ -1582,6 +1684,7 @@
         </div>
         <div style="display:flex; align-items:center; gap:8px;">
           <span id="mp-conn-status" style="color:#4ade80; font-weight:700;">Connecting...</span>
+          <button id="copy-invite-link-btn" type="button" class="rooms-action-btn" style="display:none; padding:5px 10px; font-size:10px;" title="Copy Direct Room Invite Link (?room=CODE)">🔗 Copy Invite Link</button>
           <button id="modal-leave-room-btn" type="button" class="rooms-action-btn secondary" style="display:none; padding:5px 10px; font-size:10px; border-color:rgba(248,113,113,0.6); color:#fca5a5;">Leave Room</button>
         </div>
       </div>
@@ -1651,13 +1754,23 @@
       <span id="leave-room-quick-btn" style="display:none;" title="Leave Current Room">LEAVE</span>
     </button>
 
-    <!-- Bottom-Left Live Room Chat -->
+    <!-- Bottom-Left Live Room Chat (Includes 6-3 Ping Toggle, 6-4 10s Fade-Out, 6-5 Filter, 6-6 Join/Leave Notices) -->
     <div id="mp-chat-box">
+      <div id="mp-chat-header-bar">
+        <span>💬 ROOM CHAT (PRESS T)</span>
+        <button id="chat-ping-toggle-btn" type="button" title="Toggle Chat Notification Ping Sound">🔔 PING: ON</button>
+      </div>
       <div id="mp-chat-messages"></div>
       <div id="mp-chat-input-row">
         <input id="mp-chat-input" type="text" maxlength="120" placeholder="Press T or click to chat..." />
         <button id="mp-chat-send-btn" type="button">Send</button>
       </div>
+    </div>
+
+    <!-- Live Room Voice Chat Bar -->
+    <div id="voice-chat-bar">
+      <button id="voice-mic-btn" type="button" title="Toggle Voice Chat Mic (V)">🎙️ MIC: OFF (V)</button>
+      <span id="voice-status-text">Room Voice Ready</span>
     </div>
 
     <!-- Top-Right Race Image Button (Appears right when the game starts) -->
@@ -2406,7 +2519,7 @@
       }
 
       // --------------------------------------------------------------------------
-      // B. REAL CROSSFADED CAR DRIVING & ACCELERATION SFX
+      // B. REAL CROSSFADED CAR DRIVING & ACCELERATION SFX + CHAT PING SOUND
       // --------------------------------------------------------------------------
       class CarDrivingSFX {
         constructor() {
@@ -2468,6 +2581,29 @@
             this.unlock();
           }
           return this.muted;
+        }
+
+        playChatPing() {
+          try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            if (!this.pingCtx) this.pingCtx = new AudioCtx();
+            if (this.pingCtx.state === "suspended") this.pingCtx.resume();
+            const now = this.pingCtx.currentTime;
+
+            const osc = this.pingCtx.createOscillator();
+            const gain = this.pingCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(880, now);
+            osc.frequency.exponentialRampToValueAtTime(1320, now + 0.08);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.12, now + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+            osc.connect(gain);
+            gain.connect(this.pingCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.24);
+          } catch (e) {}
         }
 
         update(speedKmh, isDrifting, isBoosting, throttleActive) {
@@ -4537,9 +4673,13 @@
       const roomsBtnCode = document.getElementById("rooms-btn-code");
       const leaveRoomQuickBtn = document.getElementById("leave-room-quick-btn");
       const mpChatBox = document.getElementById("mp-chat-box");
+      const chatPingToggleBtn = document.getElementById("chat-ping-toggle-btn");
       const mpChatMessagesEl = document.getElementById("mp-chat-messages");
       const mpChatInput = document.getElementById("mp-chat-input");
       const mpChatSendBtn = document.getElementById("mp-chat-send-btn");
+      const voiceChatBar = document.getElementById("voice-chat-bar");
+      const voiceMicBtn = document.getElementById("voice-mic-btn");
+      const voiceStatusText = document.getElementById("voice-status-text");
       const raceImageBtn = document.getElementById("race-image-btn");
       const raceModeBtn = document.getElementById("race-mode-btn");
       const freeCamBtn = document.getElementById("freecam-btn");
@@ -4583,6 +4723,7 @@
       const roomsCloseBtn = document.getElementById("rooms-close-btn");
       const modalCurRoomName = document.getElementById("modal-cur-room-name");
       const modalCurRoomCode = document.getElementById("modal-cur-room-code");
+      const copyInviteLinkBtn = document.getElementById("copy-invite-link-btn");
       const modalLeaveRoomBtn = document.getElementById("modal-leave-room-btn");
       const mpConnStatus = document.getElementById("mp-conn-status");
       const playerNameInput = document.getElementById("player-name-input");
@@ -4851,6 +4992,10 @@
           if (mpChatBox) {
             if (currentRoomCode !== "PUBLIC") mpChatBox.classList.add("visible");
             else mpChatBox.classList.remove("visible");
+          }
+          if (voiceChatBar) {
+            if (currentRoomCode !== "PUBLIC") voiceChatBar.classList.add("visible");
+            else voiceChatBar.classList.remove("visible");
           }
           sfx.unlock();
           radio.play();
@@ -5514,6 +5659,7 @@
           dismissStartPrompt();
           if (mpChatBox && mpChatInput) {
             mpChatBox.classList.add("visible");
+            revealChatWindow();
             mpChatInput.focus();
           }
           return;
@@ -5544,6 +5690,9 @@
           }
           if (e.code === "KeyE" || e.code === "KeyF") {
             if (isSoccerMode) triggerSoccerJump();
+          }
+          if (e.code === "KeyV") {
+            if (currentRoomCode !== "PUBLIC") toggleVoiceChatMic();
           }
           if (e.code === "KeyH") toggleHUD();
           if (e.code === "KeyL") toggleAllUI();
@@ -6688,184 +6837,1031 @@
       let lastMpBroadcastMs = 0;
       let lastRoomHeartbeatMs = 0;
 
-      if (playerNameInput) playerNameInput.value = myPlayerName;
+      // --------------------------------------------------------------------------
+      // M1. LIVE WEBRTC ROOM VOICE CHAT (PEER-TO-PEER AUDIO OVER ROOM RELAY)
+      // --------------------------------------------------------------------------
+      let localVoiceStream = null;
+      let isMicEnabled = false;
+      const voicePeers = new Map(); // peerId -> { pc, audioEl }
+      const RTC_CONFIG = {
+        iceServers: [
+          { urls: "stun:stun.l.google.com:19302" },
+          { urls: "stun:stun1.l.google.com:19302" }
+        ]
+      };
 
-      function createNametagTexture(labelText, roomTag = "") {
+      function updateVoiceUi() {
+        if (!voiceMicBtn || !voiceStatusText) return;
+        if (isMicEnabled) {
+          voiceMicBtn.classList.add("mic-live");
+          voiceMicBtn.textContent = "🎙️ MIC: LIVE (V)";
+          const connectedCount = voicePeers.size;
+          voiceStatusText.textContent = connectedCount > 0
+            ? `Voice Connected (${connectedCount} peer${connectedCount === 1 ? "" : "s"})`
+            : "Mic Live • Waiting for peers";
+          voiceStatusText.style.color = "#4ade80";
+        } else {
+          voiceMicBtn.classList.remove("mic-live");
+          voiceMicBtn.textContent = "🎙️ MIC: OFF (V)";
+          voiceStatusText.textContent = currentRoomCode === "PUBLIC" ? "Join a room for voice" : "Click Mic or press V to talk";
+          voiceStatusText.style.color = "#94a3b8";
+        }
+      }
+
+      function cleanupAllVoicePeers() {
+        voicePeers.forEach((entry) => {
+          try { entry.pc.close(); } catch (e) {}
+          if (entry.audioEl && entry.audioEl.parentNode) {
+            entry.audioEl.parentNode.removeChild(entry.audioEl);
+          }
+        });
+        voicePeers.clear();
+      }
+
+      function stopVoiceChatCompletely() {
+        isMicEnabled = false;
+        if (localVoiceStream) {
+          localVoiceStream.getTracks().forEach((t) => {
+            try { t.stop(); } catch (e) {}
+          });
+          localVoiceStream = null;
+        }
+        cleanupAllVoicePeers();
+        updateVoiceUi();
+      }
+
+      function getOrCreateVoicePeerConnection(targetPeerId) {
+        if (voicePeers.has(targetPeerId)) {
+          return voicePeers.get(targetPeerId).pc;
+        }
+        const pc = new RTCPeerConnection(RTC_CONFIG);
+        const audioEl = document.createElement("audio");
+        audioEl.autoplay = true;
+        audioEl.playsInline = true;
+        audioEl.style.display = "none";
+        document.body.appendChild(audioEl);
+
+        if (localVoiceStream) {
+          localVoiceStream.getTracks().forEach((track) => {
+            pc.addTrack(track, localVoiceStream);
+          });
+        }
+
+        pc.ontrack = (event) => {
+          if (event.streams && event.streams[0]) {
+            audioEl.srcObject = event.streams[0];
+            audioEl.play().catch(() => {});
+          }
+        };
+
+        pc.onicecandidate = (event) => {
+          if (event.candidate && currentRoomCode !== "PUBLIC") {
+            publishMultiplayerPacket({
+              type: "VOICE_SIGNAL",
+              roomCode: currentRoomCode,
+              senderId: mpUserId,
+              targetId: targetPeerId,
+              signal: { candidate: event.candidate }
+            });
+          }
+        };
+
+        pc.onconnectionstatechange = () => {
+          if (pc.connectionState === "failed" || pc.connectionState === "closed") {
+            voicePeers.delete(targetPeerId);
+            if (audioEl.parentNode) audioEl.parentNode.removeChild(audioEl);
+          }
+          updateVoiceUi();
+        };
+
+        voicePeers.set(targetPeerId, { pc, audioEl });
+        updateVoiceUi();
+        return pc;
+      }
+
+      async function initiateVoiceCallToPeer(targetPeerId) {
+        if (!localVoiceStream || currentRoomCode === "PUBLIC") return;
+        try {
+          const pc = getOrCreateVoicePeerConnection(targetPeerId);
+          const offer = await pc.createOffer();
+          await pc.setLocalDescription(offer);
+          publishMultiplayerPacket({
+            type: "VOICE_SIGNAL",
+            roomCode: currentRoomCode,
+            senderId: mpUserId,
+            targetId: targetPeerId,
+            signal: { sdp: pc.localDescription }
+          });
+        } catch (e) {}
+      }
+
+      async function handleIncomingVoiceSignal(msg) {
+        if (!msg || msg.roomCode !== currentRoomCode || msg.targetId !== mpUserId) return;
+        const fromId = msg.senderId;
+        if (!fromId || fromId === mpUserId) return;
+
+        try {
+          const pc = getOrCreateVoicePeerConnection(fromId);
+          if (msg.signal && msg.signal.sdp) {
+            await pc.setRemoteDescription(new RTCSessionDescription(msg.signal.sdp));
+            if (msg.signal.sdp.type === "offer") {
+              const answer = await pc.createAnswer();
+              await pc.setLocalDescription(answer);
+              publishMultiplayerPacket({
+                type: "VOICE_SIGNAL",
+                roomCode: currentRoomCode,
+                senderId: mpUserId,
+                targetId: fromId,
+                signal: { sdp: pc.localDescription }
+              });
+            }
+          } else if (msg.signal && msg.signal.candidate) {
+            await pc.addIceCandidate(new RTCIceCandidate(msg.signal.candidate));
+          }
+        } catch (e) {}
+      }
+
+      async function toggleVoiceChatMic() {
+        if (currentRoomCode === "PUBLIC") {
+          showToast("🔒 JOIN A ROOM TO USE VOICE CHAT!");
+          return;
+        }
+        if (isMicEnabled) {
+          stopVoiceChatCompletely();
+          showToast("🎙️ VOICE MIC MUTED");
+          return;
+        }
+        try {
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            showToast("⚠️ MICROPHONE NOT SUPPORTED");
+            return;
+          }
+          localVoiceStream = await navigator.mediaDevices.getUserMedia({
+            audio: {
+              echoCancellation: true,
+              noiseSuppression: true,
+              autoGainControl: true
+            }
+          });
+          isMicEnabled = true;
+          updateVoiceUi();
+          showToast("🎙️ VOICE CHAT LIVE!");
+
+          remotePlayers.forEach((_rp, peerId) => {
+            initiateVoiceCallToPeer(peerId);
+          });
+        } catch (err) {
+          isMicEnabled = false;
+          updateVoiceUi();
+          showToast("⚠️ MIC PERMISSION DENIED");
+        }
+      }
+
+      if (voiceMicBtn) {
+        voiceMicBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleVoiceChatMic();
+        });
+      }
+
+      // --------------------------------------------------------------------------
+      // M2. FRIEND CAR OUTLINE HIGHLIGHTER (VISIBLE THROUGH WALLS & RAMPS)
+      // --------------------------------------------------------------------------
+      function attachFriendOutlineHighlight(visuals) {
+        const outlineMat = new THREE.MeshBasicMaterial({
+          color: 0x38bdf8,
+          side: THREE.BackSide,
+          transparent: true,
+          opacity: 0.72,
+          depthTest: false
+        });
+
+        const partsToOutline = [visuals.mainBody, visuals.cabinGlass, visuals.roofPanel];
+        partsToOutline.forEach((mesh) => {
+          if (!mesh || !mesh.geometry) return;
+          const shell = new THREE.Mesh(mesh.geometry, outlineMat);
+          shell.position.copy(mesh.position);
+          shell.rotation.copy(mesh.rotation);
+          shell.scale.set(mesh.scale.x * 1.07, mesh.scale.y * 1.09, mesh.scale.z * 1.04);
+          shell.renderOrder = 999;
+          visuals.root.add(shell);
+        });
+      }
+
+      // --------------------------------------------------------------------------
+      // M3. ROOM CHAT: 6-3 PING SOUND, 6-4 10S FADE-OUT, 6-5 FILTER, 6-6 JOIN/LEAVE
+      // --------------------------------------------------------------------------
+      let chatPingEnabled = true;
+      let chatFadeTimeout = null;
+      const chatSendTimestamps = [];
+
+      const BANNED_CHAT_WORDS = [
+        "fuck", "shit", "bitch", "asshole", "bastard", "dick", "pussy",
+        "cunt", "nigger", "nigga", "faggot", "retard", "slut", "whore"
+      ];
+
+      function filterProfanityText(rawText) {
+        let clean = rawText;
+        for (let i = 0; i < BANNED_CHAT_WORDS.length; i++) {
+          const word = BANNED_CHAT_WORDS[i];
+          const regex = new RegExp(`\\b${word}\\b`, "gi");
+          clean = clean.replace(regex, "*".repeat(word.length));
+        }
+        return clean;
+      }
+
+      function revealChatWindow() {
+        if (!mpChatBox) return;
+        mpChatBox.classList.remove("chat-faded");
+        if (chatFadeTimeout) {
+          clearTimeout(chatFadeTimeout);
+          chatFadeTimeout = null;
+        }
+        chatFadeTimeout = setTimeout(() => {
+          if (mpChatBox && document.activeElement !== mpChatInput) {
+            mpChatBox.classList.add("chat-faded");
+          }
+        }, 10000);
+      }
+
+      if (chatPingToggleBtn) {
+        chatPingToggleBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          chatPingEnabled = !chatPingEnabled;
+          chatPingToggleBtn.textContent = chatPingEnabled ? "🔔 PING: ON" : "🔕 PING: OFF";
+          showToast(chatPingEnabled ? "🔔 CHAT PING ON" : "🔕 CHAT PING MUTED");
+        });
+      }
+
+      function appendRoomChatLine(senderName, text, isSystem = false, isIncomingRemote = false) {
+        if (!mpChatMessagesEl) return;
+        revealChatWindow();
+
+        if (isIncomingRemote && !isSystem && chatPingEnabled) {
+          sfx.playChatPing();
+        }
+
+        const line = document.createElement("div");
+        line.className = "chat-msg-line";
+        if (isSystem) {
+          line.classList.add("chat-msg-sys");
+          line.textContent = `★ ${text}`;
+        } else {
+          const senderSpan = document.createElement("span");
+          senderSpan.className = "chat-msg-sender";
+          senderSpan.textContent = `${senderName}:`;
+          const bodySpan = document.createElement("span");
+          bodySpan.textContent = text;
+          line.appendChild(senderSpan);
+          line.appendChild(bodySpan);
+        }
+        mpChatMessagesEl.appendChild(line);
+        while (mpChatMessagesEl.children.length > 32) {
+          mpChatMessagesEl.removeChild(mpChatMessagesEl.firstChild);
+        }
+        mpChatMessagesEl.scrollTop = mpChatMessagesEl.scrollHeight;
+      }
+
+      function sendRoomChatMessage() {
+        if (!mpChatInput) return;
+        const raw = mpChatInput.value.trim();
+        if (!raw) {
+          mpChatInput.blur();
+          return;
+        }
+        if (currentRoomCode === "PUBLIC") {
+          showToast("🔒 JOIN OR CREATE A ROOM TO CHAT!");
+          mpChatInput.value = "";
+          mpChatInput.blur();
+          return;
+        }
+
+        // 6-5: Spam Rate-Limit Filter (max 4 messages per 6 seconds)
+        const now = performance.now();
+        while (chatSendTimestamps.length > 0 && now - chatSendTimestamps[0] > 6000) {
+          chatSendTimestamps.shift();
+        }
+        if (chatSendTimestamps.length >= 4) {
+          showToast("⏳ SLOW DOWN! CHAT RATE LIMIT");
+          return;
+        }
+        chatSendTimestamps.push(now);
+
+        // 6-5: Profanity Filter
+        const filteredText = filterProfanityText(raw);
+
+        mpChatInput.value = "";
+        mpChatInput.blur();
+        appendRoomChatLine(myPlayerName, filteredText, false, false);
+        publishMultiplayerPacket({
+          type: "ROOM_CHAT",
+          roomCode: currentRoomCode,
+          senderId: mpUserId,
+          senderName: myPlayerName,
+          text: filteredText,
+          ts: Date.now()
+        });
+      }
+
+      if (mpChatSendBtn) {
+        mpChatSendBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          sendRoomChatMessage();
+        });
+      }
+      if (mpChatInput) {
+        mpChatInput.addEventListener("keydown", (e) => {
+          e.stopPropagation();
+          if (e.key === "Enter") {
+            e.preventDefault();
+            sendRoomChatMessage();
+          } else if (e.key === "Escape") {
+            e.preventDefault();
+            mpChatInput.blur();
+          }
+        });
+      }
+
+      // 6-8: Copy Room Invite Link (?room=CODE)
+      if (copyInviteLinkBtn) {
+        copyInviteLinkBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (currentRoomCode === "PUBLIC") return;
+          try {
+            const url = new URL(window.location.href);
+            url.searchParams.set("room", currentRoomCode);
+            const inviteStr = url.toString();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(inviteStr).then(() => {
+                showToast(`🔗 INVITE LINK COPIED (${currentRoomCode})!`);
+              }).catch(() => {
+                showToast(`CODE: ${currentRoomCode}`);
+              });
+            } else {
+              showToast(`INVITE CODE: ${currentRoomCode}`);
+            }
+          } catch (err) {
+            showToast(`ROOM CODE: ${currentRoomCode}`);
+          }
+        });
+      }
+
+      function generateRoomCode() {
+        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        let code = "";
+        for (let i = 0; i < 6; i++) {
+          code += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return code;
+      }
+
+      function createPlayerNameTag(nameStr, colorHex = "#ffffff") {
         const c = document.createElement("canvas");
         c.width = 512;
         c.height = 128;
         const ctx = c.getContext("2d");
         ctx.clearRect(0, 0, 512, 128);
 
-        ctx.fillStyle = "rgba(9, 13, 24, 0.85)";
-        ctx.strokeStyle = "rgba(56, 189, 248, 0.88)";
+        ctx.fillStyle = "rgba(8, 12, 24, 0.84)";
+        ctx.strokeStyle = colorHex;
         ctx.lineWidth = 4;
         ctx.beginPath();
-        if (ctx.roundRect) ctx.roundRect(24, 18, 464, 92, 24);
-        else ctx.rect(24, 18, 464, 92);
+        ctx.roundRect(28, 22, 456, 84, 42);
         ctx.fill();
         ctx.stroke();
 
         ctx.fillStyle = "#ffffff";
-        ctx.font = "900 34px sans-serif";
+        ctx.font = "900 40px -apple-system, BlinkMacSystemFont, sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText(labelText, 256, roomTag ? 52 : 64);
-
-        if (roomTag) {
-          ctx.fillStyle = "#fde047";
-          ctx.font = "800 20px sans-serif";
-          ctx.fillText(roomTag, 256, 86);
-        }
+        ctx.fillText(nameStr.slice(0, 16), 256, 65);
 
         const tex = new THREE.CanvasTexture(c);
         tex.needsUpdate = true;
-        return tex;
+        const mesh = new THREE.Mesh(
+          new THREE.PlaneGeometry(3.8, 0.95),
+          new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide })
+        );
+        mesh.position.set(0, 2.25, 0);
+        return mesh;
       }
 
-      function generateRoomCode() {
-        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-        let out = "";
-        for (let i = 0; i < 6; i++) {
-          out += chars[Math.floor(Math.random() * chars.length)];
-        }
-        return out;
-      }
-
-      function updateRoomsHudBadge() {
-        const isPublic = currentRoomCode === "PUBLIC";
-        const roomPlayerCount = 1 + remotePlayers.size;
-
-        if (mpChatBox) {
-          if (isPublic || !gameStarted) {
-            mpChatBox.classList.remove("visible");
-            if (mpChatInput && document.activeElement === mpChatInput) {
-              mpChatInput.blur();
-            }
-          } else {
-            mpChatBox.classList.add("visible");
-          }
-        }
+      function updateRoomHudDisplay() {
+        const inCustomRoom = currentRoomCode !== "PUBLIC";
 
         if (roomsOpenBtn) {
-          if (isPublic) {
+          if (inCustomRoom) {
+            roomsOpenBtn.classList.remove("online-image-mode");
+            if (onlineBtn3DWrap) onlineBtn3DWrap.style.display = "none";
+            if (roomsBadgeDot) roomsBadgeDot.style.display = "inline-block";
+            if (roomsBtnLabel) {
+              roomsBtnLabel.style.display = "inline";
+              roomsBtnLabel.textContent = currentRoomName;
+            }
+            if (roomsBtnCode) {
+              roomsBtnCode.style.display = "inline";
+              roomsBtnCode.textContent = `[${currentRoomCode}]`;
+            }
+            if (leaveRoomQuickBtn) leaveRoomQuickBtn.style.display = "inline-block";
+          } else {
             roomsOpenBtn.classList.add("online-image-mode");
             if (onlineBtn3DWrap) onlineBtn3DWrap.style.display = "flex";
             if (roomsBadgeDot) roomsBadgeDot.style.display = "none";
             if (roomsBtnLabel) roomsBtnLabel.style.display = "none";
             if (roomsBtnCode) roomsBtnCode.style.display = "none";
             if (leaveRoomQuickBtn) leaveRoomQuickBtn.style.display = "none";
-          } else {
-            roomsOpenBtn.classList.remove("online-image-mode");
-            if (onlineBtn3DWrap) onlineBtn3DWrap.style.display = "none";
-            if (roomsBadgeDot) roomsBadgeDot.style.display = "inline-block";
-            if (roomsBtnLabel) {
-              roomsBtnLabel.style.display = "inline";
-              roomsBtnLabel.textContent = `${currentRoomName} • ${roomPlayerCount} IN ROOM •`;
-            }
-            if (roomsBtnCode) {
-              roomsBtnCode.style.display = "inline";
-              roomsBtnCode.textContent = currentRoomCode;
-            }
-            if (leaveRoomQuickBtn) leaveRoomQuickBtn.style.display = "inline-block";
           }
         }
 
         if (modalCurRoomName) modalCurRoomName.textContent = currentRoomName;
         if (modalCurRoomCode) modalCurRoomCode.textContent = currentRoomCode;
+        if (copyInviteLinkBtn) {
+          copyInviteLinkBtn.style.display = inCustomRoom ? "inline-block" : "none";
+        }
         if (modalLeaveRoomBtn) {
-          modalLeaveRoomBtn.style.display = isPublic ? "none" : "inline-block";
+          modalLeaveRoomBtn.style.display = inCustomRoom ? "inline-block" : "none";
         }
 
+        if (mpChatBox) {
+          if (inCustomRoom && gameStarted) {
+            mpChatBox.classList.add("visible");
+            revealChatWindow();
+          } else {
+            mpChatBox.classList.remove("visible");
+          }
+        }
+
+        if (voiceChatBar) {
+          if (inCustomRoom && gameStarted) {
+            voiceChatBar.classList.add("visible");
+          } else {
+            voiceChatBar.classList.remove("visible");
+            stopVoiceChatCompletely();
+          }
+        }
+        updateVoiceUi();
+
         if (soccerModeLaunchBtn) {
-          if (isPublic) {
+          if (currentRoomCode === "PUBLIC") {
             soccerModeLaunchBtn.disabled = true;
             soccerModeLaunchBtn.className = "rooms-action-btn secondary";
             soccerModeLaunchBtn.textContent = "🔒 LOCKED (JOIN A ROOM)";
           } else {
             soccerModeLaunchBtn.disabled = false;
             soccerModeLaunchBtn.className = "rooms-action-btn";
-            soccerModeLaunchBtn.textContent = "⚽ PLAY 1V1 SOCCER";
+            soccerModeLaunchBtn.textContent = "⚽ PLAY SOCCER 1V1";
           }
         }
+      }
+
+      if (soccerModeLaunchBtn) {
+        soccerModeLaunchBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          enterSoccerMode();
+        });
       }
 
       function renderPublicRoomsList() {
         if (!publicRoomsListEl) return;
-        const nowMs = Date.now();
+        const now = Date.now();
         const visibleRooms = [];
 
         liveRoomsCatalog.forEach((rm, code) => {
-          if (!rm || rm.isPrivate || code === "PUBLIC") return;
-          if (rm.updatedAt && nowMs - rm.updatedAt > 90000) return;
-          let count = 0;
-          allLiveCarsCache.forEach((c) => {
-            if ((c.roomCode || "PUBLIC") === code && nowMs - (c.updatedAt || 0) <= 15000) count++;
+          if (code === "PUBLIC" || rm.isPrivate) return;
+          if (now - (rm.updatedAt || 0) > 60000) return;
+
+          let playerCount = 0;
+          allLiveCarsCache.forEach((car) => {
+            if ((car.roomCode || "PUBLIC") === code && now - (car.updatedAt || 0) <= 15000) {
+              playerCount++;
+            }
           });
-          if (currentRoomCode === code) count = Math.max(1, count);
-          visibleRooms.push({ ...rm, count });
+          if (currentRoomCode === code) {
+            playerCount = Math.max(playerCount, 1);
+          }
+
+          visibleRooms.push({
+            code,
+            name: rm.name || `Room ${code}`,
+            hostName: rm.hostName || "Driver",
+            count: playerCount
+          });
         });
 
         if (publicRoomsCountEl) publicRoomsCountEl.textContent = String(visibleRooms.length);
+        publicRoomsListEl.innerHTML = "";
 
         if (visibleRooms.length === 0) {
-          publicRoomsListEl.innerHTML = `<div style="font-size:12px; color:#94a3b8; padding:8px 4px;">No active public rooms yet — create one above and share its code!</div>`;
+          const empty = document.createElement("div");
+          empty.style.cssText = "padding:12px; text-align:center; color:#94a3b8; font-size:12px;";
+          empty.textContent = "No active public rooms yet — create one above and share your code!";
+          publicRoomsListEl.appendChild(empty);
           return;
         }
 
-        publicRoomsListEl.innerHTML = "";
         visibleRooms.forEach((rm) => {
           const row = document.createElement("div");
           row.className = "room-item-row";
-          const isHere = currentRoomCode === rm.code;
-          row.innerHTML = `
-            <div>
-              <div style="font-size:13px; font-weight:800; color:#ffffff;">${rm.name}</div>
-              <div style="font-size:11px; color:#94a3b8;">CODE: <strong style="color:#fde047;">${rm.code}</strong> • ${rm.count} DRIVER${rm.count === 1 ? "" : "S"}</div>
-            </div>
-            <button type="button" class="rooms-action-btn ${isHere ? "secondary" : ""}">${isHere ? "JOINED" : "JOIN"}</button>
-          `;
-          const btn = row.querySelector("button");
-          if (btn && !isHere) {
-            btn.addEventListener("click", () => {
-              switchRoom(rm.code, rm.name);
-              closeRoomsModal();
-            });
-          }
+
+          const info = document.createElement("div");
+          info.innerHTML = `<div style="font-size:13px; font-weight:800; color:#ffffff;">${rm.name} <span style="color:#fde047;">[${rm.code}]</span></div>
+                            <div style="font-size:11px; color:#94a3b8;">Host: ${rm.hostName} • ${rm.count} Online</div>`;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = currentRoomCode === rm.code ? "rooms-action-btn secondary" : "rooms-action-btn";
+          btn.textContent = currentRoomCode === rm.code ? "JOINED" : "JOIN";
+          btn.disabled = currentRoomCode === rm.code;
+          btn.addEventListener("click", () => {
+            joinRoomByCode(rm.code, rm.name);
+          });
+
+          row.appendChild(info);
+          row.appendChild(btn);
           publicRoomsListEl.appendChild(row);
         });
       }
 
-      function openRoomsModal() {
-        if (!roomsModalOverlay) return;
-        updateRoomsHudBadge();
+      function syncRoomRemoteCars() {
+        const now = Date.now();
+        const activeIdsInMyRoom = new Set();
+
+        allLiveCarsCache.forEach((d, id) => {
+          if (id === mpUserId) return;
+          if (!d || now - (d.updatedAt || 0) > 15000) return;
+
+          const carRoom = (d.roomCode || "PUBLIC").toUpperCase();
+          if (carRoom !== currentRoomCode) return;
+
+          activeIdsInMyRoom.add(id);
+          let rp = remotePlayers.get(id);
+          if (!rp) {
+            const visuals = createGTSupercar(d.color || "#38bdf8", null);
+            attachFriendOutlineHighlight(visuals);
+            const tagMesh = createPlayerNameTag(d.name || "Driver", d.color || "#38bdf8");
+            visuals.root.add(tagMesh);
+
+            const rFlameMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0 });
+            const rFlameL = new THREE.Mesh(flameGeo, rFlameMat);
+            rFlameL.position.set(-0.48, 0.17, -2.78);
+            const rFlameR = rFlameL.clone();
+            rFlameR.position.x = 0.48;
+            visuals.root.add(rFlameL, rFlameR);
+
+            scene.add(visuals.root);
+            rp = {
+              id,
+              name: d.name || "Driver",
+              color: d.color || "#38bdf8",
+              visuals,
+              tagMesh,
+              flameMat: rFlameMat,
+              x: d.x || 0,
+              y: d.y || 0,
+              z: d.z || 0,
+              yaw: d.yaw || 0,
+              targetX: d.x || 0,
+              targetY: d.y || 0,
+              targetZ: d.z || 0,
+              targetYaw: d.yaw || 0,
+              speed: d.speed || 0,
+              lap: d.lap || 1,
+              boosting: Boolean(d.boosting),
+              wheelSpin: 0
+            };
+            remotePlayers.set(id, rp);
+
+            if (currentRoomCode !== "PUBLIC") {
+              // 6-6: System Join Announcement in room chat
+              appendRoomChatLine("SYSTEM", `${rp.name} joined the room`, true, false);
+              if (isMicEnabled && localVoiceStream) {
+                initiateVoiceCallToPeer(id);
+              }
+            }
+          }
+
+          rp.targetX = Number(d.x) || 0;
+          rp.targetY = Number(d.y) || 0;
+          rp.targetZ = Number(d.z) || 0;
+          rp.targetYaw = Number(d.yaw) || 0;
+          rp.speed = Number(d.speed) || 0;
+          rp.lap = Number(d.lap) || 1;
+          rp.boosting = Boolean(d.boosting);
+
+          if (d.color && d.color !== rp.color) {
+            rp.color = d.color;
+            rp.visuals.paintMat.color.set(d.color);
+          }
+          if (d.name && d.name !== rp.name) {
+            rp.name = d.name;
+            rp.visuals.root.remove(rp.tagMesh);
+            rp.tagMesh = createPlayerNameTag(rp.name, rp.color);
+            rp.visuals.root.add(rp.tagMesh);
+          }
+        });
+
+        remotePlayers.forEach((rp, id) => {
+          if (!activeIdsInMyRoom.has(id)) {
+            if (currentRoomCode !== "PUBLIC") {
+              // 6-6: System Leave Announcement in room chat
+              appendRoomChatLine("SYSTEM", `${rp.name} left the room`, true, false);
+            }
+            scene.remove(rp.visuals.root);
+            remotePlayers.delete(id);
+            const vp = voicePeers.get(id);
+            if (vp) {
+              try { vp.pc.close(); } catch (e) {}
+              if (vp.audioEl && vp.audioEl.parentNode) vp.audioEl.parentNode.removeChild(vp.audioEl);
+              voicePeers.delete(id);
+              updateVoiceUi();
+            }
+          }
+        });
+      }
+
+      // --------------------------------------------------------------------------
+      // CROSS-DEVICE MULTIPLAYER RELAY (MQTT WSS + BROADCASTCHANNEL + LOCALSTORAGE)
+      // --------------------------------------------------------------------------
+      let mqttClient = null;
+      let localChannel = null;
+      const ROOM_REGISTRY_KEY = "untitled_car_game_rooms_registry_v1";
+      const MQTT_ROOM_TOPIC_PREFIX = "ucg_live_net_v2/room/";
+      const MQTT_DIRECTORY_TOPIC = "ucg_live_net_v2/directory";
+      let subscribedMqttRoomTopic = null;
+
+      function readStoredRoomsRegistry() {
+        try {
+          const raw = window.localStorage.getItem(ROOM_REGISTRY_KEY);
+          if (!raw) return {};
+          const parsed = JSON.parse(raw);
+          return parsed && typeof parsed === "object" ? parsed : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function writeRoomToRegistry(code, meta) {
+        if (!code || code === "PUBLIC") return;
+        liveRoomsCatalog.set(code, meta);
+        try {
+          const reg = readStoredRoomsRegistry();
+          reg[code] = meta;
+          const now = Date.now();
+          Object.keys(reg).forEach((k) => {
+            if (now - (reg[k].updatedAt || 0) > 3600000) delete reg[k];
+          });
+          window.localStorage.setItem(ROOM_REGISTRY_KEY, JSON.stringify(reg));
+        } catch (e) {}
+      }
+
+      function syncRegistryFromStorage() {
+        const reg = readStoredRoomsRegistry();
+        Object.keys(reg).forEach((code) => {
+          const existing = liveRoomsCatalog.get(code);
+          if (!existing || (reg[code].updatedAt || 0) >= (existing.updatedAt || 0)) {
+            liveRoomsCatalog.set(code, reg[code]);
+          }
+        });
+      }
+
+      function subscribeToRoomMqttTopic(code) {
+        if (!mqttClient || !mqttClient.connected) return;
+        const targetTopic = MQTT_ROOM_TOPIC_PREFIX + code;
+        if (subscribedMqttRoomTopic && subscribedMqttRoomTopic !== targetTopic) {
+          try { mqttClient.unsubscribe(subscribedMqttRoomTopic); } catch (e) {}
+        }
+        subscribedMqttRoomTopic = targetTopic;
+        try {
+          mqttClient.subscribe(targetTopic, { qos: 0 });
+        } catch (e) {}
+      }
+
+      function publishMultiplayerPacket(payload, forceDirectory = false) {
+        if (!payload) return;
+        const jsonStr = JSON.stringify(payload);
+        if (localChannel) {
+          try { localChannel.postMessage(payload); } catch (e) {}
+        }
+        if (mqttClient && mqttClient.connected) {
+          try {
+            if (forceDirectory || payload.type === "ROOM_META" || payload.type === "ROOM_CLOSE") {
+              mqttClient.publish(MQTT_DIRECTORY_TOPIC, jsonStr, { qos: 0 });
+            } else {
+              const targetCode = (payload.roomCode || currentRoomCode || "PUBLIC").toUpperCase();
+              mqttClient.publish(MQTT_ROOM_TOPIC_PREFIX + targetCode, jsonStr, { qos: 0 });
+            }
+          } catch (e) {}
+        }
+      }
+
+      function handleIncomingMultiplayerPacket(msg) {
+        if (!msg || typeof msg !== "object") return;
+        const now = Date.now();
+
+        if (msg.type === "CAR_STATE" && msg.id && msg.id !== mpUserId) {
+          allLiveCarsCache.set(msg.id, {
+            name: msg.name || "Driver",
+            roomCode: (msg.roomCode || "PUBLIC").toUpperCase(),
+            x: Number(msg.x) || 0,
+            y: Number(msg.y) || 0,
+            z: Number(msg.z) || 0,
+            yaw: Number(msg.yaw) || 0,
+            speed: Number(msg.speed) || 0,
+            lap: Number(msg.lap) || 1,
+            boosting: Boolean(msg.boosting),
+            color: msg.color || "#38bdf8",
+            updatedAt: now
+          });
+          syncRoomRemoteCars();
+        } else if (msg.type === "CAR_LEAVE" && msg.id) {
+          allLiveCarsCache.delete(msg.id);
+          syncRoomRemoteCars();
+        } else if (msg.type === "ROOM_META" && msg.code) {
+          const code = String(msg.code).toUpperCase();
+          writeRoomToRegistry(code, {
+            code,
+            name: msg.name || `Room ${code}`,
+            hostName: msg.hostName || "Driver",
+            isPrivate: Boolean(msg.isPrivate),
+            updatedAt: now
+          });
+          renderPublicRoomsList();
+        } else if (msg.type === "ROOM_CHAT" && msg.roomCode === currentRoomCode && msg.senderId !== mpUserId) {
+          const safeIncoming = filterProfanityText(String(msg.text || ""));
+          appendRoomChatLine(msg.senderName || "Driver", safeIncoming, false, true);
+        } else if (msg.type === "VOICE_SIGNAL") {
+          handleIncomingVoiceSignal(msg);
+        } else if (msg.type === "SOCCER_BALL_SYNC" && msg.roomCode === currentRoomCode && msg.senderId !== mpUserId && msg.ball) {
+          if (isSoccerMode && performance.now() > soccerLocalAuthorityUntil) {
+            const b = msg.ball;
+            soccerBallState.x += ((Number(b.x) || 0) - soccerBallState.x) * 0.65;
+            soccerBallState.y += ((Number(b.y) || SOCCER_BALL_RADIUS) - soccerBallState.y) * 0.65;
+            soccerBallState.z += ((Number(b.z) || 0) - soccerBallState.z) * 0.65;
+            soccerBallState.vx = Number(b.vx) || 0;
+            soccerBallState.vy = Number(b.vy) || 0;
+            soccerBallState.vz = Number(b.vz) || 0;
+            if (typeof b.blueScore === "number") soccerBallState.blueScore = b.blueScore;
+            if (typeof b.orangeScore === "number") soccerBallState.orangeScore = b.orangeScore;
+            if (soccerBlueScoreEl) soccerBlueScoreEl.textContent = String(soccerBallState.blueScore);
+            if (soccerOrangeScoreEl) soccerOrangeScoreEl.textContent = String(soccerBallState.orangeScore);
+          }
+        } else if (msg.type === "RACE_START_SYNC" && msg.roomCode === currentRoomCode && msg.senderId !== mpUserId) {
+          if (!isRaceMode) {
+            toggleRaceMode(true, false);
+          } else {
+            spawnRaceGrid(false);
+          }
+          showToast(`🏁 ${msg.senderName || "HOST"} STARTED THE RACE!`);
+        }
+      }
+
+      function broadcastImmediatePresence() {
+        const speedKmh = Math.round(Math.hypot(playerState.vx, playerState.vz) * 3.6);
+        publishMultiplayerPacket({
+          type: "CAR_STATE",
+          id: mpUserId,
+          name: myPlayerName,
+          roomCode: currentRoomCode,
+          x: Number(playerState.x.toFixed(2)),
+          y: Number(playerState.y.toFixed(2)),
+          z: Number(playerState.z.toFixed(2)),
+          yaw: Number(playerState.yaw.toFixed(3)),
+          speed: speedKmh,
+          lap: playerLap,
+          boosting: false,
+          color: myCarColorHex,
+          ts: Date.now()
+        });
+      }
+
+      function createCustomRoom(isPrivate) {
+        const rawName = (createRoomNameInput && createRoomNameInput.value.trim()) || `${myPlayerName}'s Room`;
+        const code = generateRoomCode();
+        currentRoomCode = code;
+        currentRoomName = rawName;
+        if (mpChatMessagesEl) mpChatMessagesEl.innerHTML = "";
+        updateRoomHudDisplay();
+        subscribeToRoomMqttTopic(code);
+
+        writeRoomToRegistry(code, {
+          code,
+          name: rawName,
+          hostName: myPlayerName,
+          isPrivate: Boolean(isPrivate),
+          updatedAt: Date.now()
+        });
+
+        publishMultiplayerPacket({
+          type: "ROOM_META",
+          code,
+          name: rawName,
+          hostName: myPlayerName,
+          isPrivate: Boolean(isPrivate)
+        }, true);
+
+        broadcastImmediatePresence();
+        syncRoomRemoteCars();
         renderPublicRoomsList();
-        roomsModalOverlay.classList.add("active");
+        appendRoomChatLine("SYSTEM", `Created ${isPrivate ? "Private" : "Public"} Room [${code}]. Share code or Invite Link with friends!`, true, false);
+        showToast(`${isPrivate ? "🔒 PRIVATE" : "🌐 PUBLIC"} ROOM CREATED: ${code}`);
+      }
+
+      function joinRoomByCode(rawCode, knownName = null) {
+        const cleanCode = (rawCode || "").trim().toUpperCase();
+        if (!cleanCode) {
+          showToast("⚠️ ENTER A ROOM CODE FIRST");
+          return;
+        }
+        syncRegistryFromStorage();
+        const catalogEntry = liveRoomsCatalog.get(cleanCode);
+        const resolvedName = knownName || (catalogEntry && catalogEntry.name) || (cleanCode === "PUBLIC" ? "Public Lobby" : `Room ${cleanCode}`);
+
+        if (isSoccerMode && cleanCode === "PUBLIC") {
+          exitSoccerMode(false);
+        }
+
+        stopVoiceChatCompletely();
+        currentRoomCode = cleanCode;
+        currentRoomName = resolvedName;
+        if (mpChatMessagesEl) mpChatMessagesEl.innerHTML = "";
+        updateRoomHudDisplay();
+        subscribeToRoomMqttTopic(cleanCode);
+
+        broadcastImmediatePresence();
+        syncRoomRemoteCars();
+        renderPublicRoomsList();
+        closeRoomsModal();
+
+        if (cleanCode !== "PUBLIC") {
+          appendRoomChatLine("SYSTEM", `You joined ${resolvedName} [${cleanCode}]`, true, false);
+        }
+        showToast(`✅ JOINED ${resolvedName} [${cleanCode}]`);
+      }
+
+      function initOnlineMultiplayer() {
+        syncRegistryFromStorage();
+        try {
+          if (typeof BroadcastChannel !== "undefined") {
+            localChannel = new BroadcastChannel("untitled_car_game_mp_v1");
+            localChannel.onmessage = (ev) => handleIncomingMultiplayerPacket(ev.data);
+          }
+        } catch (e) {}
+
+        const mqttScript = document.createElement("script");
+        mqttScript.src = "https://unpkg.com/mqtt@4.3.7/dist/mqtt.min.js";
+        mqttScript.async = true;
+        mqttScript.onload = () => {
+          if (!window.mqtt) return;
+          try {
+            mqttClient = window.mqtt.connect("wss://broker.emqx.io:8084/mqtt", {
+              clientId: "ucg_" + mpUserId + "_" + Math.floor(Math.random() * 10000),
+              clean: true,
+              reconnectPeriod: 2500,
+              connectTimeout: 8000
+            });
+            mqttClient.on("connect", () => {
+              if (mpConnStatus) {
+                mpConnStatus.textContent = "Online • Cross-Device Ready";
+                mpConnStatus.style.color = "#4ade80";
+              }
+              mqttClient.subscribe(MQTT_DIRECTORY_TOPIC, { qos: 0 });
+              subscribeToRoomMqttTopic(currentRoomCode);
+              broadcastImmediatePresence();
+            });
+            mqttClient.on("message", (_topic, payloadBuf) => {
+              try {
+                const parsed = JSON.parse(payloadBuf.toString());
+                handleIncomingMultiplayerPacket(parsed);
+              } catch (e) {}
+            });
+            mqttClient.on("offline", () => {
+              if (mpConnStatus) {
+                mpConnStatus.textContent = "Reconnecting...";
+                mpConnStatus.style.color = "#fbbf24";
+              }
+            });
+          } catch (e) {
+            if (mpConnStatus) {
+              mpConnStatus.textContent = "Local Room Mode Ready";
+              mpConnStatus.style.color = "#38bdf8";
+            }
+          }
+        };
+        mqttScript.onerror = () => {
+          if (mpConnStatus) {
+            mpConnStatus.textContent = "Local Room Mode Ready";
+            mpConnStatus.style.color = "#38bdf8";
+          }
+        };
+        document.head.appendChild(mqttScript);
+      }
+
+      function stepRemotePlayers(dt, isBoosting) {
+        const nowMs = performance.now();
+
+        if (nowMs - lastMpBroadcastMs >= 60) {
+          lastMpBroadcastMs = nowMs;
+          const speedKmh = Math.round(Math.hypot(playerState.vx, playerState.vz) * 3.6);
+          publishMultiplayerPacket({
+            type: "CAR_STATE",
+            id: mpUserId,
+            name: myPlayerName,
+            roomCode: currentRoomCode,
+            x: Number(playerState.x.toFixed(2)),
+            y: Number(playerState.y.toFixed(2)),
+            z: Number(playerState.z.toFixed(2)),
+            yaw: Number(playerState.yaw.toFixed(3)),
+            speed: speedKmh,
+            lap: playerLap,
+            boosting: Boolean(isBoosting),
+            color: myCarColorHex,
+            ts: Date.now()
+          });
+
+          if (currentRoomCode !== "PUBLIC" && nowMs - lastRoomHeartbeatMs >= 4500) {
+            lastRoomHeartbeatMs = nowMs;
+            const existingMeta = liveRoomsCatalog.get(currentRoomCode);
+            if (existingMeta) {
+              existingMeta.updatedAt = Date.now();
+              writeRoomToRegistry(currentRoomCode, existingMeta);
+              publishMultiplayerPacket({
+                type: "ROOM_META",
+                code: currentRoomCode,
+                name: existingMeta.name,
+                hostName: existingMeta.hostName,
+                isPrivate: existingMeta.isPrivate
+              }, true);
+            }
+          }
+        }
+
+        remotePlayers.forEach((rp) => {
+          const lerpAmt = Math.min(1, 18 * dt);
+          rp.x += (rp.targetX - rp.x) * lerpAmt;
+          rp.y += (rp.targetY - rp.y) * lerpAmt;
+          rp.z += (rp.targetZ - rp.z) * lerpAmt;
+
+          let yawDiff = rp.targetYaw - rp.yaw;
+          while (yawDiff > Math.PI) yawDiff -= Math.PI * 2;
+          while (yawDiff < -Math.PI) yawDiff += Math.PI * 2;
+          rp.yaw += yawDiff * lerpAmt;
+
+          rp.wheelSpin += ((rp.speed / 3.6) * dt) / 0.44;
+          for (let w = 0; w < 4; w++) {
+            rp.visuals.wheelSpinners[w].rotation.x = rp.wheelSpin;
+          }
+
+          rp.flameMat.opacity = rp.boosting ? 0.85 : 0;
+          rp.visuals.root.position.set(rp.x, rp.y, rp.z);
+          rp.visuals.root.rotation.y = rp.yaw;
+          rp.tagMesh.lookAt(camera.position);
+
+          const dx = playerState.x - rp.x;
+          const dz = playerState.z - rp.z;
+          const dist = Math.hypot(dx, dz);
+          const minDist = 2.75;
+          if (dist < minDist && dist > 0.001 && Math.abs(playerState.y - rp.y) < 1.8) {
+            const nx = dx / dist;
+            const nz = dz / dist;
+            playerState.x = rp.x + nx * minDist;
+            playerState.z = rp.z + nz * minDist;
+            playerState.vx += nx * 8.5;
+            playerState.vz += nz * 8.5;
+          }
+        });
+      }
+
+      function openRoomsModal() {
+        dismissStartPrompt();
+        syncRegistryFromStorage();
+        if (playerNameInput) playerNameInput.value = myPlayerName;
+        updateRoomHudDisplay();
+        renderPublicRoomsList();
+        if (roomsModalOverlay) roomsModalOverlay.classList.add("active");
       }
 
       function closeRoomsModal() {
-        if (!roomsModalOverlay) return;
-        roomsModalOverlay.classList.remove("active");
+        if (roomsModalOverlay) roomsModalOverlay.classList.remove("active");
       }
 
-      if (roomsOpenBtn) {
-        roomsOpenBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          dismissStartPrompt();
-          openRoomsModal();
-        });
-      }
       if (leaveRoomQuickBtn) {
         leaveRoomQuickBtn.addEventListener("click", (e) => {
           e.stopPropagation();
-          switchRoom("PUBLIC", "Public Lobby");
+          joinRoomByCode("PUBLIC", "Public Lobby");
         });
       }
       if (modalLeaveRoomBtn) {
         modalLeaveRoomBtn.addEventListener("click", (e) => {
           e.stopPropagation();
-          switchRoom("PUBLIC", "Public Lobby");
+          joinRoomByCode("PUBLIC", "Public Lobby");
           closeRoomsModal();
+        });
+      }
+
+      if (roomsOpenBtn) {
+        roomsOpenBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openRoomsModal();
         });
       }
       if (roomsCloseBtn) {
@@ -6879,645 +7875,66 @@
           if (e.target === roomsModalOverlay) closeRoomsModal();
         });
       }
-      if (soccerModeLaunchBtn) {
-        soccerModeLaunchBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          enterSoccerMode();
-        });
-      }
 
-      const GLOBAL_RELAY_TOPIC = "untitled-car-game-chromebook-sync-v3";
-      const localTabChannel = typeof BroadcastChannel !== "undefined"
-        ? new BroadcastChannel("untitled-car-game-local-bridge-v3")
-        : null;
-
-      let activeCloudPublishCar = null;
-      let activeCloudPublishRoom = null;
-      let activeCloudPublishSoccer = null;
-      let activeCloudPublishRaceEvent = null;
-      let activeCloudPublishChat = null;
-      let mqttClient = null;
-      let mqttConnected = false;
-      const seenChatMsgIds = new Set();
-
-      function appendChatMessage(sender, text, isSystem = false, msgId = null) {
-        if (!mpChatMessagesEl) return;
-        if (msgId) {
-          if (seenChatMsgIds.has(msgId)) return;
-          seenChatMsgIds.add(msgId);
-        }
-        const row = document.createElement("div");
-        row.className = "chat-msg-line";
-        if (isSystem) {
-          row.innerHTML = `<span class="chat-msg-sys">• ${text.replace(/</g, "&lt;")}</span>`;
-        } else {
-          const safeSender = (sender || "Driver").replace(/</g, "&lt;");
-          const safeText = (text || "").replace(/</g, "&lt;");
-          row.innerHTML = `<span class="chat-msg-sender">[${safeSender}]:</span><span>${safeText}</span>`;
-        }
-        mpChatMessagesEl.appendChild(row);
-        while (mpChatMessagesEl.children.length > 40) {
-          mpChatMessagesEl.removeChild(mpChatMessagesEl.firstChild);
-        }
-        mpChatMessagesEl.scrollTop = mpChatMessagesEl.scrollHeight;
-      }
-
-      function sendChatMessage() {
-        if (!mpChatInput) return;
-        const text = mpChatInput.value.trim();
-        mpChatInput.value = "";
-        mpChatInput.blur();
-        if (!text) return;
-        const msgId = `${mpUserId}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-        appendChatMessage(myPlayerName, text, false, msgId);
-        publishMultiplayerPacket({
-          type: "CHAT_MSG",
-          msgId,
-          roomCode: currentRoomCode,
-          senderId: mpUserId,
-          senderName: myPlayerName,
-          text
-        });
-      }
-
-      if (mpChatSendBtn) {
-        mpChatSendBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          sendChatMessage();
-        });
-      }
-      if (mpChatInput) {
-        mpChatInput.addEventListener("keydown", (e) => {
-          e.stopPropagation();
-          if (e.code === "Enter") {
-            e.preventDefault();
-            sendChatMessage();
-          } else if (e.code === "Escape") {
-            e.preventDefault();
-            mpChatInput.blur();
-          }
-        });
-      }
-
-      appendChatMessage("", "Welcome! Press T to chat with drivers in your room.", true);
-
-      function handleIncomingMultiplayerPacket(msg) {
-        if (!msg || typeof msg !== "object") return;
-        if (msg.type === "CAR_UPDATE" && msg.data && msg.data.id && msg.data.id !== mpUserId) {
-          allLiveCarsCache.set(msg.data.id, { ...msg.data, updatedAt: Date.now() });
-          syncRoomRemoteCars();
-        } else if (msg.type === "CAR_LEAVE" && msg.id && msg.id !== mpUserId) {
-          allLiveCarsCache.delete(msg.id);
-          syncRoomRemoteCars();
-        } else if (msg.type === "CHAT_MSG" && msg.roomCode === currentRoomCode && msg.text) {
-          appendChatMessage(msg.senderName || "Driver", msg.text, false, msg.msgId);
-        } else if (msg.type === "ROOM_UPSERT" && msg.room && msg.room.code) {
-          liveRoomsCatalog.set(msg.room.code, { ...msg.room, updatedAt: Date.now() });
-          renderPublicRoomsList();
-        } else if (msg.type === "SOCCER_BALL_SYNC" && msg.roomCode === currentRoomCode && msg.ball) {
-          if (msg.senderId === mpUserId) return;
-          if (performance.now() < soccerLocalAuthorityUntil) {
-            if (typeof msg.ball.blueScore === "number") {
-              soccerBallState.blueScore = msg.ball.blueScore;
-              if (soccerBlueScoreEl) soccerBlueScoreEl.textContent = String(soccerBallState.blueScore);
-            }
-            if (typeof msg.ball.orangeScore === "number") {
-              soccerBallState.orangeScore = msg.ball.orangeScore;
-              if (soccerOrangeScoreEl) soccerOrangeScoreEl.textContent = String(soccerBallState.orangeScore);
-            }
-            return;
-          }
-          soccerBallState.x = Number(msg.ball.x) || 0;
-          soccerBallState.y = Number(msg.ball.y) || SOCCER_BALL_RADIUS;
-          soccerBallState.z = Number(msg.ball.z) || 0;
-          soccerBallState.vx = Number(msg.ball.vx) || 0;
-          soccerBallState.vy = Number(msg.ball.vy) || 0;
-          soccerBallState.vz = Number(msg.ball.vz) || 0;
-          if (typeof msg.ball.blueScore === "number") {
-            soccerBallState.blueScore = msg.ball.blueScore;
-            if (soccerBlueScoreEl) soccerBlueScoreEl.textContent = String(soccerBallState.blueScore);
-          }
-          if (typeof msg.ball.orangeScore === "number") {
-            soccerBallState.orangeScore = msg.ball.orangeScore;
-            if (soccerOrangeScoreEl) soccerOrangeScoreEl.textContent = String(soccerBallState.orangeScore);
-          }
-        } else if (msg.type === "RACE_START_SYNC" && msg.senderId !== mpUserId && msg.roomCode === currentRoomCode) {
-          showToast(`🏁 ${msg.senderName || "A DRIVER"} STARTED A ROOM RACE!`);
-          if (!isRaceMode) {
-            toggleRaceMode(true, false);
-          } else {
-            spawnRaceGrid(false);
-          }
-        }
-      }
-
-      if (localTabChannel) {
-        localTabChannel.onmessage = (ev) => handleIncomingMultiplayerPacket(ev.data);
-      }
-
-      function publishMultiplayerPacket(packet) {
-        if (localTabChannel) {
-          try { localTabChannel.postMessage(packet); } catch (e) {}
-        }
-        if (mqttClient && mqttConnected) {
-          try {
-            mqttClient.publish(GLOBAL_RELAY_TOPIC, JSON.stringify(packet), { qos: 0 });
-          } catch (e) {}
-        }
-        if (packet.type === "CAR_UPDATE" && activeCloudPublishCar) {
-          activeCloudPublishCar(packet.data);
-        } else if (packet.type === "ROOM_UPSERT" && activeCloudPublishRoom) {
-          activeCloudPublishRoom(packet.room);
-        } else if (packet.type === "SOCCER_BALL_SYNC" && activeCloudPublishSoccer) {
-          activeCloudPublishSoccer(packet.roomCode, { ...packet.ball, senderId: mpUserId });
-        } else if (packet.type === "RACE_START_SYNC" && activeCloudPublishRaceEvent) {
-          activeCloudPublishRaceEvent(packet);
-        } else if (packet.type === "CHAT_MSG" && activeCloudPublishChat) {
-          activeCloudPublishChat(packet);
-        }
-      }
-
-      function broadcastImmediatePresence() {
-        const payload = {
-          id: mpUserId,
-          name: myPlayerName,
-          roomCode: currentRoomCode,
-          x: Number(playerState.x.toFixed(2)),
-          y: Number(playerState.y.toFixed(2)),
-          z: Number(playerState.z.toFixed(2)),
-          yaw: Number(playerState.yaw.toFixed(3)),
-          speed: Math.round(Math.hypot(playerState.vx, playerState.vz) * 3.6),
-          boosting: false,
-          color: myCarColorHex,
-          mode: isSoccerMode ? "soccer" : (isRaceMode ? "race" : "arena"),
-          lap: playerLap,
-          updatedAt: Date.now()
-        };
-        publishMultiplayerPacket({ type: "CAR_UPDATE", data: payload });
-      }
-
-      function switchRoom(newCode, newName = null) {
-        const cleanCode = (newCode || "PUBLIC").trim().toUpperCase();
-        const prevRoomCode = currentRoomCode;
-        currentRoomCode = cleanCode || "PUBLIC";
-        const knownRoom = liveRoomsCatalog.get(currentRoomCode);
-        currentRoomName = newName || (knownRoom ? knownRoom.name : (currentRoomCode === "PUBLIC" ? "Public Lobby" : `Room ${currentRoomCode}`));
-
-        if (currentRoomCode === "PUBLIC" && isSoccerMode) {
-          exitSoccerMode(false);
-        }
-
-        if (mpChatMessagesEl) mpChatMessagesEl.innerHTML = "";
-        appendChatMessage("", `Joined ${currentRoomName} (${currentRoomCode})`, true);
-
-        syncRoomRemoteCars();
-        updateRoomsHudBadge();
-        renderPublicRoomsList();
-        broadcastImmediatePresence();
-        if (prevRoomCode !== currentRoomCode) {
-          showToast(currentRoomCode === "PUBLIC" ? "🌐 LEFT ROOM • BACK IN PUBLIC LOBBY" : `🌐 JOINED: ${currentRoomName} (${currentRoomCode})`);
-        }
-      }
-
-      if (saveNameBtn && playerNameInput) {
+      if (saveNameBtn) {
         saveNameBtn.addEventListener("click", () => {
-          const val = playerNameInput.value.trim();
+          const val = (playerNameInput && playerNameInput.value.trim()) || "";
           if (val) {
-            myPlayerName = val;
+            myPlayerName = val.slice(0, 16);
             broadcastImmediatePresence();
-            showToast(`✅ NAME SET: ${myPlayerName}`);
+            showToast(`DRIVER NAME: ${myPlayerName}`);
           }
         });
       }
 
-      function handleCreateRoom(isPrivate) {
-        const code = generateRoomCode();
-        const rawName = createRoomNameInput ? createRoomNameInput.value.trim() : "";
-        const roomTitle = rawName || `${myPlayerName}'s Room`;
-        const roomObj = {
-          code,
-          name: roomTitle,
-          hostId: mpUserId,
-          hostName: myPlayerName,
-          isPrivate: Boolean(isPrivate),
-          updatedAt: Date.now()
-        };
-        liveRoomsCatalog.set(code, roomObj);
-        publishMultiplayerPacket({ type: "ROOM_UPSERT", room: roomObj });
-        switchRoom(code, roomTitle);
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(code).catch(() => {});
-        }
-        showToast(`🔑 CREATED ${isPrivate ? "PRIVATE" : "PUBLIC"} ROOM • CODE: ${code}`);
-      }
-
-      if (createPublicRoomBtn) createPublicRoomBtn.addEventListener("click", () => handleCreateRoom(false));
-      if (createPrivateRoomBtn) createPrivateRoomBtn.addEventListener("click", () => handleCreateRoom(true));
-
-      if (joinCodeBtn && joinCodeInput) {
-        joinCodeBtn.addEventListener("click", () => {
-          const code = joinCodeInput.value.trim().toUpperCase();
-          if (code.length < 3) {
-            showToast("⚠️ ENTER A VALID ROOM CODE");
-            return;
-          }
-          switchRoom(code);
+      if (createPublicRoomBtn) {
+        createPublicRoomBtn.addEventListener("click", () => {
+          createCustomRoom(false);
           closeRoomsModal();
         });
       }
-
+      if (createPrivateRoomBtn) {
+        createPrivateRoomBtn.addEventListener("click", () => {
+          createCustomRoom(true);
+          closeRoomsModal();
+        });
+      }
+      if (joinCodeBtn) {
+        joinCodeBtn.addEventListener("click", () => {
+          joinRoomByCode(joinCodeInput ? joinCodeInput.value : "");
+        });
+      }
       if (leaveToPublicBtn) {
         leaveToPublicBtn.addEventListener("click", () => {
-          switchRoom("PUBLIC", "Public Lobby");
+          joinRoomByCode("PUBLIC", "Public Lobby");
           closeRoomsModal();
         });
       }
 
-      function syncRoomRemoteCars() {
-        const nowMs = Date.now();
-        const activeIdsInRoom = new Set();
-
-        allLiveCarsCache.forEach((d, id) => {
-          if (!d || id === mpUserId) return;
-          if (nowMs - (d.updatedAt || 0) > 15000) return;
-          if ((d.roomCode || "PUBLIC") !== currentRoomCode) return;
-
-          activeIdsInRoom.add(id);
-          let rp = remotePlayers.get(id);
-          const nextName = d.name || "Driver";
-          const nextColor = d.color || "#38bdf8";
-
-          if (!rp) {
-            const visuals = createGTSupercar(nextColor, null);
-            const rFlameMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0 });
-            const rFlameL = new THREE.Mesh(flameGeo, rFlameMat);
-            rFlameL.position.set(-0.48, 0.17, -2.78);
-            const rFlameR = rFlameL.clone();
-            rFlameR.position.x = 0.48;
-            visuals.root.add(rFlameL, rFlameR);
-
-            const beaconRing = new THREE.Mesh(
-              new THREE.RingGeometry(2.05, 2.45, 28),
-              new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.72 })
-            );
-            beaconRing.rotation.x = -Math.PI / 2;
-            beaconRing.position.y = 0.08;
-            visuals.root.add(beaconRing);
-
-            const tagTex = createNametagTexture(nextName, currentRoomCode);
-            const tagMesh = new THREE.Mesh(
-              new THREE.PlaneGeometry(3.4, 0.85),
-              new THREE.MeshBasicMaterial({ map: tagTex, transparent: true, side: THREE.DoubleSide, depthTest: false })
-            );
-            tagMesh.position.set(0, 2.15, 0);
-            visuals.root.add(tagMesh);
-
-            visuals.root.position.set(Number(d.x) || 0, Number(d.y) || 0, Number(d.z) || 0);
-            visuals.root.rotation.y = Number(d.yaw) || 0;
-            scene.add(visuals.root);
-
-            rp = {
-              id,
-              name: nextName,
-              color: nextColor,
-              visuals,
-              flameMat: rFlameMat,
-              tagMesh,
-              x: Number(d.x) || 0,
-              y: Number(d.y) || 0,
-              z: Number(d.z) || 0,
-              targetX: Number(d.x) || 0,
-              targetY: Number(d.y) || 0,
-              targetZ: Number(d.z) || 0,
-              yaw: Number(d.yaw) || 0,
-              targetYaw: Number(d.yaw) || 0,
-              speed: Number(d.speed) || 0,
-              boosting: Boolean(d.boosting),
-              lap: Number(d.lap) || 1,
-              wheelSpin: 0
-            };
-            remotePlayers.set(id, rp);
-            showToast(`🚗 ${nextName} JOINED!`);
-          } else {
-            if (rp.color !== nextColor) {
-              rp.color = nextColor;
-              rp.visuals.paintMat.color.set(nextColor);
-            }
-            if (rp.name !== nextName) {
-              rp.name = nextName;
-              rp.tagMesh.material.map = createNametagTexture(nextName, currentRoomCode);
-              rp.tagMesh.material.needsUpdate = true;
-            }
-            rp.targetX = Number(d.x) || 0;
-            rp.targetY = Number(d.y) || 0;
-            rp.targetZ = Number(d.z) || 0;
-            rp.targetYaw = Number(d.yaw) || 0;
-            rp.speed = Number(d.speed) || 0;
-            rp.boosting = Boolean(d.boosting);
-            rp.lap = Number(d.lap) || 1;
-          }
+      window.addEventListener("beforeunload", () => {
+        publishMultiplayerPacket({
+          type: "CAR_LEAVE",
+          id: mpUserId,
+          roomCode: currentRoomCode
         });
+      });
 
-        remotePlayers.forEach((rp, id) => {
-          if (!activeIdsInRoom.has(id)) {
-            scene.remove(rp.visuals.root);
-            remotePlayers.delete(id);
-          }
-        });
-
-        updateRoomsHudBadge();
-      }
-
-      function initCrossDeviceRelay() {
-        const mqttCdns = [
-          "https://cdn.jsdelivr.net/npm/mqtt@4.3.7/dist/mqtt.min.js",
-          "https://unpkg.com/mqtt@4.3.7/dist/mqtt.min.js",
-          "https://cdnjs.cloudflare.com/ajax/libs/mqtt/4.3.7/mqtt.min.js"
-        ];
-        const brokers = [
-          "wss://broker.hivemq.com:8884/mqtt",
-          "wss://broker.emqx.io:8084/mqtt",
-          "wss://test.mosquitto.org:8081/mqtt"
-        ];
-
-        function connectBroker(bIdx) {
-          if (!window.mqtt || bIdx >= brokers.length) return;
-          try {
-            const client = window.mqtt.connect(brokers[bIdx], {
-              clientId: "ucg_" + mpUserId + "_" + Math.floor(Math.random() * 9999),
-              clean: true,
-              connectTimeout: 4500,
-              reconnectPeriod: 3000
-            });
-            client.on("connect", () => {
-              mqttClient = client;
-              mqttConnected = true;
-              client.subscribe(GLOBAL_RELAY_TOPIC);
-              if (mpConnStatus) {
-                mpConnStatus.textContent = "Online Cross-Device Connected";
-                mpConnStatus.style.color = "#4ade80";
-              }
-              broadcastImmediatePresence();
-              if (currentRoomCode !== "PUBLIC" && liveRoomsCatalog.has(currentRoomCode)) {
-                publishMultiplayerPacket({ type: "ROOM_UPSERT", room: liveRoomsCatalog.get(currentRoomCode) });
-              }
-            });
-            client.on("message", (_topic, payloadBuf) => {
-              try {
-                const parsed = JSON.parse(payloadBuf.toString());
-                handleIncomingMultiplayerPacket(parsed);
-              } catch (e) {}
-            });
-            client.on("error", () => {
-              if (!mqttConnected) {
-                try { client.end(true); } catch (e) {}
-                connectBroker(bIdx + 1);
-              }
-            });
-          } catch (e) {
-            connectBroker(bIdx + 1);
-          }
-        }
-
-        let cdnIdx = 0;
-        function loadMqttScript() {
-          if (window.mqtt) {
-            connectBroker(0);
-            return;
-          }
-          if (cdnIdx >= mqttCdns.length) return;
-          const s = document.createElement("script");
-          s.src = mqttCdns[cdnIdx++];
-          s.async = true;
-          s.onload = () => connectBroker(0);
-          s.onerror = () => loadMqttScript();
-          document.head.appendChild(s);
-        }
-        loadMqttScript();
-      }
-
-      async function initOnlineMultiplayer() {
-        initCrossDeviceRelay();
-        try {
-          if (typeof __firebase_config === "undefined") {
-            if (mpConnStatus && !mqttConnected) {
-              mpConnStatus.textContent = "Cross-Device Relay Ready";
-              mpConnStatus.style.color = "#38bdf8";
-            }
-            return;
-          }
-          const firebaseConfig = typeof __firebase_config === "string"
-            ? JSON.parse(__firebase_config)
-            : __firebase_config;
-
-          const { initializeApp } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js");
-          const { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js");
-          const { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
-
-          const app = initializeApp(firebaseConfig);
-          const auth = getAuth(app);
-          const db = getFirestore(app);
-          const appId = "untitled-car-game-global-v1";
-
-          if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
-            await signInWithCustomToken(auth, __initial_auth_token);
-          } else {
-            await signInAnonymously(auth);
-          }
-
-          onAuthStateChanged(auth, (user) => {
-            if (!user) return;
-            mpUserId = `${user.uid.slice(0, 8)}-${TAB_SUFFIX}`;
-            if (mpConnStatus) {
-              mpConnStatus.textContent = "Cloud + Relay Connected";
-              mpConnStatus.style.color = "#4ade80";
-            }
-
-            const carsColRef = collection(db, "artifacts", appId, "public", "data", "multiplayer_cars");
-            const roomsColRef = collection(db, "artifacts", appId, "public", "data", "multiplayer_rooms");
-            const soccerColRef = collection(db, "artifacts", appId, "public", "data", "multiplayer_soccer");
-            const raceColRef = collection(db, "artifacts", appId, "public", "data", "multiplayer_races");
-            const chatColRef = collection(db, "artifacts", appId, "public", "data", "multiplayer_chat");
-
-            activeCloudPublishCar = (data) => {
-              const myDocRef = doc(db, "artifacts", appId, "public", "data", "multiplayer_cars", mpUserId);
-              setDoc(myDocRef, { ...data, id: mpUserId, updatedAt: Date.now() }, { merge: true }).catch(() => {});
-            };
-
-            activeCloudPublishRoom = (roomObj) => {
-              const roomDocRef = doc(db, "artifacts", appId, "public", "data", "multiplayer_rooms", roomObj.code);
-              setDoc(roomDocRef, { ...roomObj, updatedAt: Date.now() }, { merge: true }).catch(() => {});
-            };
-
-            activeCloudPublishSoccer = (rCode, ballObj) => {
-              if (!rCode || rCode === "PUBLIC") return;
-              const sDocRef = doc(db, "artifacts", appId, "public", "data", "multiplayer_soccer", rCode);
-              setDoc(sDocRef, { ...ballObj, updatedAt: Date.now() }, { merge: true }).catch(() => {});
-            };
-
-            activeCloudPublishRaceEvent = (evt) => {
-              if (!evt.roomCode || evt.roomCode === "PUBLIC") return;
-              const rDocRef = doc(db, "artifacts", appId, "public", "data", "multiplayer_races", evt.roomCode);
-              setDoc(rDocRef, { ...evt, triggeredAt: Date.now() }, { merge: true }).catch(() => {});
-            };
-
-            activeCloudPublishChat = (chatPacket) => {
-              if (!chatPacket.msgId) return;
-              const cDocRef = doc(db, "artifacts", appId, "public", "data", "multiplayer_chat", chatPacket.msgId);
-              setDoc(cDocRef, { ...chatPacket, sentAt: Date.now() }, { merge: true }).catch(() => {});
-            };
-
-            activeCloudPublishRoom = (roomObj) => {
-              const roomDocRef = doc(db, "artifacts", appId, "public", "data", "multiplayer_rooms", roomObj.code);
-              setDoc(roomDocRef, { ...roomObj, updatedAt: Date.now() }, { merge: true }).catch(() => {});
-            };
-
-            activeCloudPublishSoccer = (rCode, ballObj) => {
-              if (!rCode || rCode === "PUBLIC") return;
-              const sDocRef = doc(db, "artifacts", appId, "public", "data", "multiplayer_soccer", rCode);
-              setDoc(sDocRef, { ...ballObj, updatedAt: Date.now() }, { merge: true }).catch(() => {});
-            };
-
-            activeCloudPublishRaceEvent = (evt) => {
-              if (!evt.roomCode || evt.roomCode === "PUBLIC") return;
-              const rDocRef = doc(db, "artifacts", appId, "public", "data", "multiplayer_races", evt.roomCode);
-              setDoc(rDocRef, { ...evt, triggeredAt: Date.now() }, { merge: true }).catch(() => {});
-            };
-
-            onSnapshot(roomsColRef, (snapshot) => {
-              snapshot.forEach((docSnap) => {
-                const rm = docSnap.data();
-                if (rm && rm.code) liveRoomsCatalog.set(rm.code, rm);
-              });
-              renderPublicRoomsList();
-            }, () => {});
-
-            onSnapshot(carsColRef, (snapshot) => {
-              snapshot.forEach((docSnap) => {
-                if (docSnap.id !== mpUserId) {
-                  allLiveCarsCache.set(docSnap.id, docSnap.data());
-                }
-              });
-              syncRoomRemoteCars();
-            }, () => {});
-
-            onSnapshot(soccerColRef, (snapshot) => {
-              snapshot.forEach((docSnap) => {
-                if (docSnap.id === currentRoomCode && currentRoomCode !== "PUBLIC") {
-                  const b = docSnap.data();
-                  if (b && b.senderId !== mpUserId) {
-                    handleIncomingMultiplayerPacket({ type: "SOCCER_BALL_SYNC", roomCode: docSnap.id, senderId: b.senderId, ball: b });
-                  }
-                }
-              });
-            }, () => {});
-
-            onSnapshot(raceColRef, (snapshot) => {
-              snapshot.forEach((docSnap) => {
-                if (docSnap.id === currentRoomCode && currentRoomCode !== "PUBLIC") {
-                  const rEvt = docSnap.data();
-                  if (rEvt && rEvt.senderId !== mpUserId && Date.now() - (rEvt.triggeredAt || 0) < 6000) {
-                    handleIncomingMultiplayerPacket(rEvt);
-                  }
-                }
-              });
-            }, () => {});
-
-            onSnapshot(chatColRef, (snapshot) => {
-              snapshot.forEach((docSnap) => {
-                const cMsg = docSnap.data();
-                if (cMsg && cMsg.roomCode === currentRoomCode && Date.now() - (cMsg.sentAt || 0) < 25000) {
-                  handleIncomingMultiplayerPacket(cMsg);
-                }
-              });
-            }, () => {});
-
-            broadcastImmediatePresence();
-
-            window.addEventListener("beforeunload", () => {
-              publishMultiplayerPacket({ type: "CAR_LEAVE", id: mpUserId });
-              const myDocRef = doc(db, "artifacts", appId, "public", "data", "multiplayer_cars", mpUserId);
-              deleteDoc(myDocRef).catch(() => {});
-            });
-          });
-        } catch (err) {}
-      }
-
+      updateRoomHudDisplay();
       initOnlineMultiplayer();
-      updateRoomsHudBadge();
 
-      function stepRemotePlayers(dt, isBoosting) {
-        const nowMs = performance.now();
-        if (nowMs - lastMpBroadcastMs >= 85) {
-          lastMpBroadcastMs = nowMs;
-          const payload = {
-            id: mpUserId,
-            name: myPlayerName,
-            roomCode: currentRoomCode,
-            x: Number(playerState.x.toFixed(2)),
-            y: Number(playerState.y.toFixed(2)),
-            z: Number(playerState.z.toFixed(2)),
-            yaw: Number(playerState.yaw.toFixed(3)),
-            speed: Math.round(Math.hypot(playerState.vx, playerState.vz) * 3.6),
-            boosting: Boolean(isBoosting),
-            color: myCarColorHex,
-            mode: isSoccerMode ? "soccer" : (isRaceMode ? "race" : "arena"),
-            lap: playerLap,
-            updatedAt: Date.now()
-          };
-          publishMultiplayerPacket({ type: "CAR_UPDATE", data: payload });
+      // 6-8: Auto-join room from URL parameter (?room=CODE) if shared via Invite Link
+      try {
+        const urlParams = new URLSearchParams(window.location.search);
+        const inviteRoomCode = urlParams.get("room");
+        if (inviteRoomCode && inviteRoomCode.trim().length >= 3) {
+          setTimeout(() => {
+            joinRoomByCode(inviteRoomCode.trim().toUpperCase());
+          }, 450);
         }
-
-        if (currentRoomCode !== "PUBLIC" && nowMs - lastRoomHeartbeatMs >= 8000) {
-          lastRoomHeartbeatMs = nowMs;
-          const curRoomObj = liveRoomsCatalog.get(currentRoomCode);
-          if (curRoomObj) {
-            curRoomObj.updatedAt = Date.now();
-            publishMultiplayerPacket({ type: "ROOM_UPSERT", room: curRoomObj });
-          }
-        }
-
-        remotePlayers.forEach((rp) => {
-          const smooth = Math.min(1, 14 * dt);
-          rp.x += (rp.targetX - rp.x) * smooth;
-          rp.y += (rp.targetY - rp.y) * smooth;
-          rp.z += (rp.targetZ - rp.z) * smooth;
-
-          let yawDiff = rp.targetYaw - rp.yaw;
-          while (yawDiff > Math.PI) yawDiff -= Math.PI * 2;
-          while (yawDiff < -Math.PI) yawDiff += Math.PI * 2;
-          rp.yaw += yawDiff * smooth;
-
-          rp.visuals.root.position.set(rp.x, rp.y, rp.z);
-          rp.visuals.root.rotation.y = rp.yaw;
-
-          rp.wheelSpin += ((rp.speed / 3.6) * dt) / 0.44;
-          for (let w = 0; w < 4; w++) {
-            rp.visuals.wheelSpinners[w].rotation.x = rp.wheelSpin;
-          }
-          rp.flameMat.opacity = rp.boosting ? 0.85 : 0;
-
-          if (rp.tagMesh && rp.tagMesh.lookAt) {
-            rp.tagMesh.lookAt(camera.position);
-          }
-
-          const dx = rp.x - playerState.x;
-          const dz = rp.z - playerState.z;
-          const dist = Math.hypot(dx, dz);
-          const minDist = 2.75;
-          if (dist < minDist && dist > 0.001) {
-            const nx = dx / dist;
-            const nz = dz / dist;
-            playerState.x -= nx * (minDist - dist) * 0.65;
-            playerState.z -= nz * (minDist - dist) * 0.65;
-            playerState.vx -= nx * 6.0;
-            playerState.vz -= nz * 6.0;
-          }
-        });
-      }
+      } catch (e) {}
 
       // --------------------------------------------------------------------------
-      // N. MAIN 60+ FPS ANIMATION LOOP & RESIZE HANDLER
+      // N. WINDOW RESIZE & MAIN 60+ FPS ANIMATION LOOP
       // --------------------------------------------------------------------------
       window.addEventListener("resize", () => {
         camera.aspect = window.innerWidth / window.innerHeight;
@@ -7525,38 +7942,40 @@
         renderer.setSize(window.innerWidth, window.innerHeight);
       });
 
-      let lastFrameTime = performance.now();
-      let elapsedSec = 0;
+      let prevTime = performance.now();
+      let elapsedTotal = 0;
 
       function animateLoop(now) {
         requestAnimationFrame(animateLoop);
-        const dt = Math.min((now - lastFrameTime) / 1000, 0.05);
-        lastFrameTime = now;
+        const rawDt = Math.min((now - prevTime) / 1000, 0.05);
+        prevTime = now;
+
+        if (introCtrl) {
+          introCtrl.update(rawDt);
+        }
 
         if (isGamePaused) {
+          renderer.render(scene, camera);
           return;
         }
 
-        if (introCtrl) {
-          introCtrl.update(dt);
-          if (introCtrl.isBlocking && introCtrl.isBlocking()) {
-            return;
-          }
+        const dt = rawDt;
+        elapsedTotal += dt;
+
+        if (arenaFlagLogo) {
+          arenaFlagLogo.update(elapsedTotal, dt);
         }
-
-        elapsedSec += dt;
-
+        if (renderHudLogo) {
+          renderHudLogo(elapsedTotal, dt);
+        }
         radio.updateMarquees(dt);
 
-        if (arenaFlagLogo) arenaFlagLogo.update(elapsedSec, dt);
-        if (renderHudLogo) renderHudLogo(elapsedSec, dt);
-
-        const isBoosting = stepPlayerPhysics(dt, elapsedSec);
-        stepDynamicPropsAndSpinners(dt, elapsedSec);
+        const isBoosting = stepPlayerPhysics(dt, elapsedTotal);
         stepSoccerPhysics(dt);
-        stepRaceBots(dt, elapsedSec);
-        stepParticles(dt);
+        stepDynamicPropsAndSpinners(dt, elapsedTotal);
+        stepRaceBots(dt, elapsedTotal);
         stepRemotePlayers(dt, isBoosting);
+        stepParticles(dt);
         updateCamera(dt);
         updateJumbotronBroadcast(dt);
 
