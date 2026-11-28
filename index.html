@@ -5365,6 +5365,11 @@
           if (e.code === "Escape") closeRoomsModal();
           return;
         }
+        if (!e.repeat && (e.code === "Enter" || e.code === "Escape")) {
+          e.preventDefault();
+          setGamePaused(!isGamePaused);
+          return;
+        }
         if (isGamePaused) {
           e.preventDefault();
           return;
