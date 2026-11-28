@@ -243,6 +243,116 @@
       font-weight: 900;
     }
 
+    #leave-room-quick-btn {
+      margin-left: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.25);
+      border: 1px solid rgba(248, 113, 113, 0.65);
+      color: #fca5a5;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    #leave-room-quick-btn:hover {
+      background: rgba(239, 68, 68, 0.48);
+      color: #ffffff;
+    }
+
+    /* Multiplayer Live Room Chat (Bottom-Left) */
+    #mp-chat-box {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 68;
+      width: min(88vw, 330px);
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    #mp-chat-box.visible {
+      display: flex;
+    }
+
+    #mp-chat-messages {
+      max-height: 145px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(9, 13, 24, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      scrollbar-width: thin;
+    }
+
+    .chat-msg-line {
+      font-size: 12px;
+      line-height: 1.35;
+      color: #f1f5f9;
+      word-break: break-word;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+    }
+
+    .chat-msg-sender {
+      font-weight: 800;
+      color: #38bdf8;
+      margin-right: 5px;
+    }
+
+    .chat-msg-sys {
+      color: #fde047;
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    #mp-chat-input-row {
+      display: flex;
+      gap: 6px;
+      pointer-events: auto;
+    }
+
+    #mp-chat-input {
+      flex: 1;
+      min-width: 0;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      background: rgba(11, 16, 29, 0.84);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      outline: none;
+      backdrop-filter: blur(10px);
+    }
+
+    #mp-chat-input:focus {
+      border-color: #38bdf8;
+      background: rgba(11, 16, 29, 0.96);
+    }
+
+    #mp-chat-send-btn {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      background: #0284c7;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
     /* Top-Right Image Race Button */
     #race-image-btn {
       position: fixed;
@@ -1470,7 +1580,10 @@
           <span id="modal-cur-room-name">Public Lobby</span>
           (<span id="modal-cur-room-code" style="color:#fde047; font-weight:800;">PUBLIC</span>)
         </div>
-        <div id="mp-conn-status" style="color:#4ade80; font-weight:700;">Connecting...</div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span id="mp-conn-status" style="color:#4ade80; font-weight:700;">Connecting...</span>
+          <button id="modal-leave-room-btn" type="button" class="rooms-action-btn secondary" style="display:none; padding:5px 10px; font-size:10px; border-color:rgba(248,113,113,0.6); color:#fca5a5;">Leave Room</button>
+        </div>
       </div>
 
       <div class="rooms-section-label">Your Driver Name</div>
@@ -1490,7 +1603,7 @@
       <div class="rooms-input-row">
         <input id="join-code-input" type="text" maxlength="8" class="rooms-input" placeholder="Enter 6-Letter Room Code..." style="text-transform:uppercase;" />
         <button id="join-code-btn" type="button" class="rooms-action-btn">Join Code</button>
-        <button id="leave-to-public-btn" type="button" class="rooms-action-btn secondary">Public Lobby</button>
+        <button id="leave-to-public-btn" type="button" class="rooms-action-btn secondary">Leave Room</button>
       </div>
 
       <!-- Exclusive Game Mode: Soccer Multiplayer 1v1 -->
@@ -1535,7 +1648,17 @@
       <span id="rooms-badge-dot" class="rooms-dot" style="display:none;"></span>
       <span id="rooms-btn-label" style="display:none;">ROOM</span>
       <span id="rooms-btn-code" style="display:none;"></span>
+      <span id="leave-room-quick-btn" style="display:none;" title="Leave Current Room">LEAVE</span>
     </button>
+
+    <!-- Bottom-Left Live Room Chat -->
+    <div id="mp-chat-box">
+      <div id="mp-chat-messages"></div>
+      <div id="mp-chat-input-row">
+        <input id="mp-chat-input" type="text" maxlength="120" placeholder="Press T or click to chat..." />
+        <button id="mp-chat-send-btn" type="button">Send</button>
+      </div>
+    </div>
 
     <!-- Top-Right Race Image Button (Appears right when the game starts) -->
     <button id="race-image-btn" type="button" title="Start Circuit Race">
@@ -4412,6 +4535,11 @@
       const roomsBadgeDot = document.getElementById("rooms-badge-dot");
       const roomsBtnLabel = document.getElementById("rooms-btn-label");
       const roomsBtnCode = document.getElementById("rooms-btn-code");
+      const leaveRoomQuickBtn = document.getElementById("leave-room-quick-btn");
+      const mpChatBox = document.getElementById("mp-chat-box");
+      const mpChatMessagesEl = document.getElementById("mp-chat-messages");
+      const mpChatInput = document.getElementById("mp-chat-input");
+      const mpChatSendBtn = document.getElementById("mp-chat-send-btn");
       const raceImageBtn = document.getElementById("race-image-btn");
       const raceModeBtn = document.getElementById("race-mode-btn");
       const freeCamBtn = document.getElementById("freecam-btn");
@@ -4455,6 +4583,7 @@
       const roomsCloseBtn = document.getElementById("rooms-close-btn");
       const modalCurRoomName = document.getElementById("modal-cur-room-name");
       const modalCurRoomCode = document.getElementById("modal-cur-room-code");
+      const modalLeaveRoomBtn = document.getElementById("modal-leave-room-btn");
       const mpConnStatus = document.getElementById("mp-conn-status");
       const playerNameInput = document.getElementById("player-name-input");
       const saveNameBtn = document.getElementById("save-name-btn");
@@ -4719,6 +4848,10 @@
           showUiBtn.style.display = "none";
           if (raceImageBtn) raceImageBtn.style.display = "block";
           if (roomsOpenBtn) roomsOpenBtn.style.display = "inline-flex";
+          if (mpChatBox) {
+            if (currentRoomCode !== "PUBLIC") mpChatBox.classList.add("visible");
+            else mpChatBox.classList.remove("visible");
+          }
           sfx.unlock();
           radio.play();
         }
@@ -5361,8 +5494,28 @@
         if (introCtrl && introCtrl.isBlocking && introCtrl.isBlocking()) {
           return;
         }
+        const activeTag = document.activeElement ? document.activeElement.tagName : "";
+        if (activeTag === "INPUT" || activeTag === "TEXTAREA") {
+          if (e.code === "Escape") {
+            document.activeElement.blur();
+            if (roomsModalOverlay && roomsModalOverlay.classList.contains("active")) {
+              closeRoomsModal();
+            }
+          }
+          return;
+        }
         if (roomsModalOverlay && roomsModalOverlay.classList.contains("active")) {
           if (e.code === "Escape") closeRoomsModal();
+          return;
+        }
+        if (!e.repeat && e.code === "KeyT") {
+          if (currentRoomCode === "PUBLIC") return;
+          e.preventDefault();
+          dismissStartPrompt();
+          if (mpChatBox && mpChatInput) {
+            mpChatBox.classList.add("visible");
+            mpChatInput.focus();
+          }
           return;
         }
         if (!e.repeat && (e.code === "Enter" || e.code === "Escape")) {
@@ -6583,6 +6736,17 @@
         const isPublic = currentRoomCode === "PUBLIC";
         const roomPlayerCount = 1 + remotePlayers.size;
 
+        if (mpChatBox) {
+          if (isPublic || !gameStarted) {
+            mpChatBox.classList.remove("visible");
+            if (mpChatInput && document.activeElement === mpChatInput) {
+              mpChatInput.blur();
+            }
+          } else {
+            mpChatBox.classList.add("visible");
+          }
+        }
+
         if (roomsOpenBtn) {
           if (isPublic) {
             roomsOpenBtn.classList.add("online-image-mode");
@@ -6590,6 +6754,7 @@
             if (roomsBadgeDot) roomsBadgeDot.style.display = "none";
             if (roomsBtnLabel) roomsBtnLabel.style.display = "none";
             if (roomsBtnCode) roomsBtnCode.style.display = "none";
+            if (leaveRoomQuickBtn) leaveRoomQuickBtn.style.display = "none";
           } else {
             roomsOpenBtn.classList.remove("online-image-mode");
             if (onlineBtn3DWrap) onlineBtn3DWrap.style.display = "none";
@@ -6602,11 +6767,15 @@
               roomsBtnCode.style.display = "inline";
               roomsBtnCode.textContent = currentRoomCode;
             }
+            if (leaveRoomQuickBtn) leaveRoomQuickBtn.style.display = "inline-block";
           }
         }
 
         if (modalCurRoomName) modalCurRoomName.textContent = currentRoomName;
         if (modalCurRoomCode) modalCurRoomCode.textContent = currentRoomCode;
+        if (modalLeaveRoomBtn) {
+          modalLeaveRoomBtn.style.display = isPublic ? "none" : "inline-block";
+        }
 
         if (soccerModeLaunchBtn) {
           if (isPublic) {
@@ -6686,6 +6855,19 @@
           openRoomsModal();
         });
       }
+      if (leaveRoomQuickBtn) {
+        leaveRoomQuickBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          switchRoom("PUBLIC", "Public Lobby");
+        });
+      }
+      if (modalLeaveRoomBtn) {
+        modalLeaveRoomBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          switchRoom("PUBLIC", "Public Lobby");
+          closeRoomsModal();
+        });
+      }
       if (roomsCloseBtn) {
         roomsCloseBtn.addEventListener("click", (e) => {
           e.stopPropagation();
@@ -6713,8 +6895,71 @@
       let activeCloudPublishRoom = null;
       let activeCloudPublishSoccer = null;
       let activeCloudPublishRaceEvent = null;
+      let activeCloudPublishChat = null;
       let mqttClient = null;
       let mqttConnected = false;
+      const seenChatMsgIds = new Set();
+
+      function appendChatMessage(sender, text, isSystem = false, msgId = null) {
+        if (!mpChatMessagesEl) return;
+        if (msgId) {
+          if (seenChatMsgIds.has(msgId)) return;
+          seenChatMsgIds.add(msgId);
+        }
+        const row = document.createElement("div");
+        row.className = "chat-msg-line";
+        if (isSystem) {
+          row.innerHTML = `<span class="chat-msg-sys">• ${text.replace(/</g, "&lt;")}</span>`;
+        } else {
+          const safeSender = (sender || "Driver").replace(/</g, "&lt;");
+          const safeText = (text || "").replace(/</g, "&lt;");
+          row.innerHTML = `<span class="chat-msg-sender">[${safeSender}]:</span><span>${safeText}</span>`;
+        }
+        mpChatMessagesEl.appendChild(row);
+        while (mpChatMessagesEl.children.length > 40) {
+          mpChatMessagesEl.removeChild(mpChatMessagesEl.firstChild);
+        }
+        mpChatMessagesEl.scrollTop = mpChatMessagesEl.scrollHeight;
+      }
+
+      function sendChatMessage() {
+        if (!mpChatInput) return;
+        const text = mpChatInput.value.trim();
+        mpChatInput.value = "";
+        mpChatInput.blur();
+        if (!text) return;
+        const msgId = `${mpUserId}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+        appendChatMessage(myPlayerName, text, false, msgId);
+        publishMultiplayerPacket({
+          type: "CHAT_MSG",
+          msgId,
+          roomCode: currentRoomCode,
+          senderId: mpUserId,
+          senderName: myPlayerName,
+          text
+        });
+      }
+
+      if (mpChatSendBtn) {
+        mpChatSendBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          sendChatMessage();
+        });
+      }
+      if (mpChatInput) {
+        mpChatInput.addEventListener("keydown", (e) => {
+          e.stopPropagation();
+          if (e.code === "Enter") {
+            e.preventDefault();
+            sendChatMessage();
+          } else if (e.code === "Escape") {
+            e.preventDefault();
+            mpChatInput.blur();
+          }
+        });
+      }
+
+      appendChatMessage("", "Welcome! Press T to chat with drivers in your room.", true);
 
       function handleIncomingMultiplayerPacket(msg) {
         if (!msg || typeof msg !== "object") return;
@@ -6724,6 +6969,8 @@
         } else if (msg.type === "CAR_LEAVE" && msg.id && msg.id !== mpUserId) {
           allLiveCarsCache.delete(msg.id);
           syncRoomRemoteCars();
+        } else if (msg.type === "CHAT_MSG" && msg.roomCode === currentRoomCode && msg.text) {
+          appendChatMessage(msg.senderName || "Driver", msg.text, false, msg.msgId);
         } else if (msg.type === "ROOM_UPSERT" && msg.room && msg.room.code) {
           liveRoomsCatalog.set(msg.room.code, { ...msg.room, updatedAt: Date.now() });
           renderPublicRoomsList();
@@ -6785,6 +7032,8 @@
           activeCloudPublishSoccer(packet.roomCode, { ...packet.ball, senderId: mpUserId });
         } else if (packet.type === "RACE_START_SYNC" && activeCloudPublishRaceEvent) {
           activeCloudPublishRaceEvent(packet);
+        } else if (packet.type === "CHAT_MSG" && activeCloudPublishChat) {
+          activeCloudPublishChat(packet);
         }
       }
 
@@ -6809,6 +7058,7 @@
 
       function switchRoom(newCode, newName = null) {
         const cleanCode = (newCode || "PUBLIC").trim().toUpperCase();
+        const prevRoomCode = currentRoomCode;
         currentRoomCode = cleanCode || "PUBLIC";
         const knownRoom = liveRoomsCatalog.get(currentRoomCode);
         currentRoomName = newName || (knownRoom ? knownRoom.name : (currentRoomCode === "PUBLIC" ? "Public Lobby" : `Room ${currentRoomCode}`));
@@ -6817,11 +7067,16 @@
           exitSoccerMode(false);
         }
 
+        if (mpChatMessagesEl) mpChatMessagesEl.innerHTML = "";
+        appendChatMessage("", `Joined ${currentRoomName} (${currentRoomCode})`, true);
+
         syncRoomRemoteCars();
         updateRoomsHudBadge();
         renderPublicRoomsList();
         broadcastImmediatePresence();
-        showToast(`🌐 JOINED: ${currentRoomName} (${currentRoomCode})`);
+        if (prevRoomCode !== currentRoomCode) {
+          showToast(currentRoomCode === "PUBLIC" ? "🌐 LEFT ROOM • BACK IN PUBLIC LOBBY" : `🌐 JOINED: ${currentRoomName} (${currentRoomCode})`);
+        }
       }
 
       if (saveNameBtn && playerNameInput) {
@@ -7082,10 +7337,34 @@
             const roomsColRef = collection(db, "artifacts", appId, "public", "data", "multiplayer_rooms");
             const soccerColRef = collection(db, "artifacts", appId, "public", "data", "multiplayer_soccer");
             const raceColRef = collection(db, "artifacts", appId, "public", "data", "multiplayer_races");
+            const chatColRef = collection(db, "artifacts", appId, "public", "data", "multiplayer_chat");
 
             activeCloudPublishCar = (data) => {
               const myDocRef = doc(db, "artifacts", appId, "public", "data", "multiplayer_cars", mpUserId);
               setDoc(myDocRef, { ...data, id: mpUserId, updatedAt: Date.now() }, { merge: true }).catch(() => {});
+            };
+
+            activeCloudPublishRoom = (roomObj) => {
+              const roomDocRef = doc(db, "artifacts", appId, "public", "data", "multiplayer_rooms", roomObj.code);
+              setDoc(roomDocRef, { ...roomObj, updatedAt: Date.now() }, { merge: true }).catch(() => {});
+            };
+
+            activeCloudPublishSoccer = (rCode, ballObj) => {
+              if (!rCode || rCode === "PUBLIC") return;
+              const sDocRef = doc(db, "artifacts", appId, "public", "data", "multiplayer_soccer", rCode);
+              setDoc(sDocRef, { ...ballObj, updatedAt: Date.now() }, { merge: true }).catch(() => {});
+            };
+
+            activeCloudPublishRaceEvent = (evt) => {
+              if (!evt.roomCode || evt.roomCode === "PUBLIC") return;
+              const rDocRef = doc(db, "artifacts", appId, "public", "data", "multiplayer_races", evt.roomCode);
+              setDoc(rDocRef, { ...evt, triggeredAt: Date.now() }, { merge: true }).catch(() => {});
+            };
+
+            activeCloudPublishChat = (chatPacket) => {
+              if (!chatPacket.msgId) return;
+              const cDocRef = doc(db, "artifacts", appId, "public", "data", "multiplayer_chat", chatPacket.msgId);
+              setDoc(cDocRef, { ...chatPacket, sentAt: Date.now() }, { merge: true }).catch(() => {});
             };
 
             activeCloudPublishRoom = (roomObj) => {
@@ -7140,6 +7419,15 @@
                   if (rEvt && rEvt.senderId !== mpUserId && Date.now() - (rEvt.triggeredAt || 0) < 6000) {
                     handleIncomingMultiplayerPacket(rEvt);
                   }
+                }
+              });
+            }, () => {});
+
+            onSnapshot(chatColRef, (snapshot) => {
+              snapshot.forEach((docSnap) => {
+                const cMsg = docSnap.data();
+                if (cMsg && cMsg.roomCode === currentRoomCode && Date.now() - (cMsg.sentAt || 0) < 25000) {
+                  handleIncomingMultiplayerPacket(cMsg);
                 }
               });
             }, () => {});
